@@ -2,6 +2,10 @@
   "trailingSlash": true,
   "rewrites": [
     {
+      "source": "/admin/config.yml",
+      "destination": "/api/cms-config"
+    },
+    {
       "source": "/admin",
       "destination": "/admin/index.html"
     }
@@ -9,6 +13,9 @@
   "functions": {
     "api/content.js": {
       "includeFiles": "content/**"
+    },
+    "api/cms-config.js": {
+      "includeFiles": "admin/config.yml"
     }
   },
   "headers": [
