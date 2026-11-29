@@ -123,7 +123,7 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
   assert.ok(html.includes(homepageSupplyLabels[language][0]), file + ': homepage supply status label must be localized');
   assert.ok(html.includes(homepageSupplyLabels[language][1]), file + ': homepage supply status value must be localized');
 }
-assert.match(homepage, /parsed\.meta\.specifications[\s\S]*?\.\.\.parsed\.meta\.specifications/, 'Dynamic homepage catalog must flatten nested CMS specifications');
+assert.match(homepage, /parsed\.meta\.specifications\s*&&\s*typeof parsed\.meta\.specifications === 'object'[\s\S]*?\? parsed\.meta\.specifications/, 'Dynamic homepage catalog must flatten nested CMS specifications');
 assert.match(homepage, /productTitleTranslations\[slug\]\?\.\[language\]/, 'Dynamic homepage catalog must use the shared product translation records');
 assert.match(homepage, /meta\.supply_status/, 'Dynamic homepage cards must render the supplied supply status');
 assert.match(homepage, /font-size:clamp\(1\.875rem,4vw,3\.75rem\)/, 'Hero heading must scale progressively across viewport sizes');
