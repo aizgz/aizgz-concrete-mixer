@@ -50,6 +50,7 @@ function renderInquiryForm(locale) {
 function renderPage(language, allContent) {
   const locale = allContent[language];
   const page = locale.page;
+  const homeRoute = language === 'en' ? '/' : `/${language}/`;
   const canonical = SITE_URL + routeFor(language);
   const alternates = LANGUAGE_CODES.map((code) =>
     `<link rel="alternate" hreflang="${allContent[code].htmlLang}" href="${SITE_URL}${routeFor(code)}">`
@@ -176,16 +177,16 @@ function renderPage(language, allContent) {
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/">AIZGZ <span>MACHINERY</span></a>
+      <a class="brand" href="${homeRoute}">AIZGZ <span>MACHINERY</span></a>
       <nav class="top-nav" aria-label="Main navigation">
-        <a href="/">${escapeHtml(page.home)}</a>
-        <a href="/#products">${escapeHtml(page.products)}</a>
+        <a href="${homeRoute}">${escapeHtml(page.home)}</a>
+        <a href="${homeRoute}#products">${escapeHtml(page.products)}</a>
       </nav>
       <nav class="languages" aria-label="Available languages">${renderLinks(language, allContent)}</nav>
     </div>
   </header>
   <main class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">${escapeHtml(page.home)}</a> / <span>${escapeHtml(page.title)}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${homeRoute}">${escapeHtml(page.home)}</a> / <span>${escapeHtml(page.title)}</span></nav>
     <section class="hero">
       <p class="eyebrow">AIZGZ Machinery</p>
       <h1>${escapeHtml(page.title)}</h1>
@@ -221,7 +222,7 @@ function renderPage(language, allContent) {
     ${renderInquiryForm(locale)}
     ${contactMethods}
   </main>
-  <footer><a href="/">AIZGZ Machinery</a></footer>
+  <footer><a href="${homeRoute}">AIZGZ Machinery</a></footer>
   <script>
     (() => {
       const form = document.getElementById('custom-inquiry-form');
