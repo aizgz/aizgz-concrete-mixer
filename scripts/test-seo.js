@@ -102,6 +102,30 @@ for (const [language, labels] of Object.entries(homepageUiTranslations)) {
   }
   assert.match(html, /id="product-filters" class="mb-8 flex flex-wrap gap-3"/, file + ': category filters must wrap on narrow screens');
 }
+const homepageSupplyLabels = {
+  en: ['Supply Status', 'Available for Supply'],
+  es: ['Disponibilidad', 'Disponible para suministro'],
+  ar: ['حالة التوريد', 'متاح للتوريد'],
+  ru: ['Статус поставки', 'Доступно для поставки']
+};
+for (const [language, route] of Object.entries(homepageRoutes)) {
+  const file = path.join(ROOT, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
+  const html = await readFile(file, 'utf8');
+  assert.match(html, /id="product-title-translations" type="application\/json"/, file + ': product title translations must be embedded for dynamic catalog rendering');
+  for (const [slug, languageEntries] of Object.entries(productTranslations)) {
+    const translatedTitle = language === 'en'
+      ? (html.match(new RegExp('<h3 class="text-xl font-bold text-slate-800">([^<]+)<\\/h3>'))?.[1] || '')
+      : languageEntries[language]?.title;
+    if (language !== 'en') assert.ok(translatedTitle && html.includes(translatedTitle), file + ': translated product title must appear in static homepage cards for ' + slug);
+    const productPath = language === 'en' ? '/products/' + slug + '/' : '/' + language + '/products/' + slug + '/';
+    assert.ok(html.includes('href="' + productPath + '"'), file + ': product card must link to the matching ' + language + ' detail page for ' + slug);
+  }
+  assert.ok(html.includes(homepageSupplyLabels[language][0]), file + ': homepage supply status label must be localized');
+  assert.ok(html.includes(homepageSupplyLabels[language][1]), file + ': homepage supply status value must be localized');
+}
+assert.match(homepage, /parsed\.meta\.specifications[\s\S]*?\.\.\.parsed\.meta\.specifications/, 'Dynamic homepage catalog must flatten nested CMS specifications');
+assert.match(homepage, /productTitleTranslations\[slug\]\?\.\[language\]/, 'Dynamic homepage catalog must use the shared product translation records');
+assert.match(homepage, /meta\.supply_status/, 'Dynamic homepage cards must render the supplied supply status');
 assert.match(homepage, /font-size:clamp\(1\.875rem,4vw,3\.75rem\)/, 'Hero heading must scale progressively across viewport sizes');
 const customMachineryPages = [];
 for (const language of LANGUAGES) {
