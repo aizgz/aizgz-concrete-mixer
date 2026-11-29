@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 
-const DEFAULT_CMS_ORIGIN = 'https://aizgz.com';
+const DEFAULT_CMS_ORIGIN = 'https://www.aizgz.com';
 const STATE_COOKIE = 'aizgz_oauth_state';
 
 function getCmsOrigin() {
