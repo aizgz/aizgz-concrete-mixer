@@ -191,23 +191,35 @@ function isDisplayableHomepageValue(value) {
     !/^(["']{2}|null|undefined|n\/a)$/i.test(String(value).trim()) &&
     !/[\u3400-\u9fff]/.test(String(value));
 }
-function renderHomepageProductCard(meta, slug) {
-  const title = escapeHtml(meta.title || 'Industrial Equipment');
+function renderHomepageProductCard(meta, slug, language = 'en', translations = {}) {
+  const localizedTitle = language === 'en' ? meta.title : (translations[slug]?.[language]?.title || meta.title);
+  const title = escapeHtml(localizedTitle || 'Industrial Equipment');
+  const detailPath = language === 'en' || !translations[slug]?.[language]?.title
+    ? `/products/${slug}/`
+    : `/${language}/products/${slug}/`;
   const image = safeImagePath(meta.image);
   const imageHtml = image
     ? `<picture class="block"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" class="h-full w-full object-cover" onerror="this.parentElement.querySelector('source').remove();this.onerror=null;"></picture>`
     : '';
+  const labels = {
+    en: { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status', available: 'Available for Supply' },
+    es: { model: 'Modelo', capacity: 'Capacidad', internal: 'Capacidad interna', supply: 'Disponibilidad', available: 'Disponible para suministro' },
+    ar: { model: 'الطراز', capacity: 'الطاقة الإنتاجية', internal: 'السعة الداخلية', supply: 'حالة التوريد', available: 'متاح للتوريد' },
+    ru: { model: 'Модель', capacity: 'Производительность', internal: 'Внутренняя вместимость', supply: 'Статус поставки', available: 'Доступно для поставки' }
+  }[language] || { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status', available: 'Available for Supply' };
   const model = isDisplayableHomepageValue(meta.model)
-    ? `<p class="mt-1 font-mono text-xs text-slate-600">Model: ${escapeHtml(meta.model)}</p>` : '';
+    ? `<p class="mt-1 font-mono text-xs text-slate-600">${labels.model}: ${escapeHtml(meta.model)}</p>` : '';
   const capacity = isDisplayableHomepageValue(meta.capacity)
-    ? `<p class="mt-2 text-sm text-slate-600"><strong>Capacity: </strong>${escapeHtml(meta.capacity)}</p>` : '';
+    ? `<p class="mt-2 text-sm text-slate-600"><strong>${labels.capacity}: </strong>${escapeHtml(meta.capacity)}</p>` : '';
   const internalCapacity = isDisplayableHomepageValue(meta.internal_capacity)
-    ? `<p class="mt-2 text-sm text-slate-600"><strong>Internal Capacity: </strong>${escapeHtml(meta.internal_capacity)}</p>` : '';
+    ? `<p class="mt-2 text-sm text-slate-600"><strong>${labels.internal}: </strong>${escapeHtml(meta.internal_capacity)}</p>` : '';
+  const supplyStatus = isDisplayableHomepageValue(meta.supply_status)
+    ? `<p class="mt-2 text-xs font-semibold text-emerald-700">${labels.supply}: ${labels.available}</p>` : '';
   return [
     '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-md transition duration-300 hover:shadow-xl">',
-    `<a href="/products/${slug}/" class="block flex-1 text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-700">`,
+    `<a href="${detailPath}" class="block flex-1 text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-700">`,
     `<div class="relative h-48 overflow-hidden bg-slate-100">${imageHtml}</div>`,
-    `<div class="p-6"><h3 class="text-xl font-bold text-slate-800">${title}</h3>${model}${capacity}${internalCapacity}</div>`,
+    `<div class="p-6"><h3 class="text-xl font-bold text-slate-800">${title}</h3>${model}${capacity}${internalCapacity}${supplyStatus}</div>`,
     '</a>',
     '<div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 p-6 pt-4">',
     `<a href="#contact" class="rounded bg-amber-500 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-amber-600" aria-label="Inquire: ${title}">Inquire →</a>`,
@@ -370,13 +382,30 @@ async function main() {
   if (!homepage.includes(startMarker) || !homepage.includes(endMarker)) {
     throw new Error('index.html is missing the PRODUCT_CARDS markers');
   }
-  const homepageCards = products.filter(({ meta }) => meta.catalog_visible !== false).map(({ meta, slug }) => renderHomepageProductCard(meta, slug)).join('\n');
-  const markerPattern = /<!-- PRODUCT_CARDS_START -->[\s\S]*?<!-- PRODUCT_CARDS_END -->/;
+  const visibleProducts = products.filter(({ meta }) => meta.catalog_visible !== false);
+  const renderHomepageCards = (language) => visibleProducts
+    .map(({ meta, slug }) => renderHomepageProductCard(meta, slug, language, translations))
+    .join('\\n');
+  const homepageCards = renderHomepageCards('en');
+  const titleTranslations = Object.fromEntries(visibleProducts.map(({ meta, slug }) => [
+    slug,
+    Object.fromEntries(['en', 'es', 'ar', 'ru'].map((language) => [
+      language,
+      language === 'en' ? String(meta.title || '') : String(translations[slug]?.[language]?.title || '')
+    ]))
+  ]));
+  const translationsMarker = '<!-- PRODUCT_TITLE_TRANSLATIONS_DATA -->';
+  if (!homepage.includes(translationsMarker)) throw new Error('index.html is missing the product title translations marker');
+  const translationsScript = '<script id="product-title-translations" type="application/json">' +
+    JSON.stringify(titleTranslations).replace(/</g, '\\\\u003c') +
+    '</script>';
+  const homepageWithTranslations = homepage.replace(translationsMarker, translationsScript);
+  const markerPattern = /<!-- PRODUCT_CARDS_START -->[\\s\\S]*?<!-- PRODUCT_CARDS_END -->/;
   const homepageAlternateTags = homepageAlternates.map(({ hreflang, href }) =>
     '<link rel="alternate" hreflang="' + hreflang + '" href="' + href + '">'
   ).join('\n  ');
-  const updatedHomepage = homepage
-    .replace(markerPattern, `${startMarker}\n${homepageCards}\n        ${endMarker}`)
+  const updatedHomepage = homepageWithTranslations
+    .replace(markerPattern, `${startMarker}\\n${homepageCards}\\n        ${endMarker}`)
     .replace('<!-- HOMEPAGE_HREFLANG -->', homepageAlternateTags);
   await writeFile(homepagePath, updatedHomepage, 'utf8');
 
@@ -386,7 +415,9 @@ async function main() {
     ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Линии сухих строительных смесей | AIZGZ', description: 'Сухие строительные смеси: производственные линии, смесители порошков и клапанные фасовочные машины от китайского поставщика промышленных решений.' }
   };
   for (const [language, config] of Object.entries(localizedHomepages)) {
+    const localizedCards = renderHomepageCards(language);
     const localized = updatedHomepage
+      .replace(markerPattern, `${startMarker}\\n${localizedCards}\\n        ${endMarker}`)
       .replace('<html lang="en" class="scroll-smooth">', `<html lang="${config.htmlLang}"${language === 'ar' ? ' dir="rtl"' : ''} class="scroll-smooth">`)
       .replace('<title>Dry Mix Mortar Production Lines | AIZGZ Machinery</title>', `<title>${config.title}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${config.description}">`)
