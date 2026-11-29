@@ -223,7 +223,7 @@ try {
     cookie: STATE_COOKIE + '=' + previewAuthState + '; ' + ORIGIN_COOKIE + '=' + encodeURIComponent(PREVIEW_ORIGIN)
   });
   assert.equal(previewSuccess.statusCode, 200);
-  assert.match(previewSuccess.body, new RegExp(PREVIEW_ORIGIN.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  console.log('OAuth regression checks passed: authorization redirect/state/cookie, invalid callbacks, missing configuration, token exchange, safe messaging headers, GitHub errors, network failures, and method restrictions. All GitHub requests were mocked; no real OAuth authorization was performed.');')));
+  assert.ok(previewSuccess.body.includes(PREVIEW_ORIGIN));
 
   console.log('OAuth regression checks passed: production and allowlisted preview origins, state/cookie validation, invalid callbacks, token exchange, safe messaging headers, GitHub errors, network failures, and method restrictions. All GitHub requests were mocked; no real OAuth authorization was performed.');
 } finally {
