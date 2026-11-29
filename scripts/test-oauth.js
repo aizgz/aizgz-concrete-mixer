@@ -175,7 +175,7 @@ try {
   assert.equal(success.headers['referrer-policy'], 'no-referrer');
   assert.match(success.headers['content-security-policy'], /frame-ancestors 'none'/);
   assert.match(success.headers['content-type'], /text\/html/);
-  assert.match(success.body, /https:\/\/aizgz\.vercel\.app/);
+  assert.match(success.body, /https:\/\/www\.aizgz\.com/);
   assert.match(success.body, /event\.source !== opener/);
   assert.match(success.body, /event\.origin !== allowedOrigin/);
   assert.match(success.body, /mock-access-token/);
