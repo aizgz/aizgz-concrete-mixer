@@ -385,7 +385,7 @@ async function main() {
   const visibleProducts = products.filter(({ meta }) => meta.catalog_visible !== false);
   const renderHomepageCards = (language) => visibleProducts
     .map(({ meta, slug }) => renderHomepageProductCard(meta, slug, language, translations))
-    .join('\\n');
+    .join('\n');
   const homepageCards = renderHomepageCards('en');
   const titleTranslations = Object.fromEntries(visibleProducts.map(({ meta, slug }) => [
     slug,
@@ -397,15 +397,15 @@ async function main() {
   const translationsMarker = '<!-- PRODUCT_TITLE_TRANSLATIONS_DATA -->';
   if (!homepage.includes(translationsMarker)) throw new Error('index.html is missing the product title translations marker');
   const translationsScript = '<script id="product-title-translations" type="application/json">' +
-    JSON.stringify(titleTranslations).replace(/</g, '\\\\u003c') +
+    JSON.stringify(titleTranslations).replace(/</g, '\\u003c') +
     '</script>';
   const homepageWithTranslations = homepage.replace(translationsMarker, translationsScript);
-  const markerPattern = /<!-- PRODUCT_CARDS_START -->[\\s\\S]*?<!-- PRODUCT_CARDS_END -->/;
+  const markerPattern = /<!-- PRODUCT_CARDS_START -->[\s\S]*?<!-- PRODUCT_CARDS_END -->/;
   const homepageAlternateTags = homepageAlternates.map(({ hreflang, href }) =>
     '<link rel="alternate" hreflang="' + hreflang + '" href="' + href + '">'
   ).join('\n  ');
   const updatedHomepage = homepageWithTranslations
-    .replace(markerPattern, `${startMarker}\\n${homepageCards}\\n        ${endMarker}`)
+    .replace(markerPattern, `${startMarker}\n${homepageCards}\n        ${endMarker}`)
     .replace('<!-- HOMEPAGE_HREFLANG -->', homepageAlternateTags);
   await writeFile(homepagePath, updatedHomepage, 'utf8');
 
@@ -417,7 +417,7 @@ async function main() {
   for (const [language, config] of Object.entries(localizedHomepages)) {
     const localizedCards = renderHomepageCards(language);
     const localized = updatedHomepage
-      .replace(markerPattern, `${startMarker}\\n${localizedCards}\\n        ${endMarker}`)
+      .replace(markerPattern, `${startMarker}\n${localizedCards}\n        ${endMarker}`)
       .replace('<html lang="en" class="scroll-smooth">', `<html lang="${config.htmlLang}"${language === 'ar' ? ' dir="rtl"' : ''} class="scroll-smooth">`)
       .replace('<title>Dry Mix Mortar Production Lines | AIZGZ Machinery</title>', `<title>${config.title}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${config.description}">`)
