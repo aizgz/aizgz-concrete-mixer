@@ -5,6 +5,8 @@ import callbackHandler from '../api/callback.js';
 const STATE_COOKIE = 'aizgz_oauth_state';
 const originalEnv = {
   CMS_ORIGIN: process.env.CMS_ORIGIN,
+  VERCEL_ENV: process.env.VERCEL_ENV,
+  VERCEL_GIT_COMMIT_REF: process.env.VERCEL_GIT_COMMIT_REF,
   OAUTH_CLIENT_ID: process.env.OAUTH_CLIENT_ID,
   OAUTH_CLIENT_SECRET: process.env.OAUTH_CLIENT_SECRET
 };
@@ -53,7 +55,9 @@ function restoreEnvironment() {
 }
 
 try {
-  process.env.CMS_ORIGIN = 'https://aizgz.vercel.app';
+  process.env.CMS_ORIGIN = 'https://www.aizgz.com';
+  process.env.VERCEL_ENV = 'production';
+  process.env.VERCEL_GIT_COMMIT_REF = 'main';
   process.env.OAUTH_CLIENT_ID = 'test-client-id';
   process.env.OAUTH_CLIENT_SECRET = 'test-client-secret';
 
@@ -61,13 +65,24 @@ try {
   assert.equal(wrongAuthMethod.statusCode, 405);
   assert.equal(wrongAuthMethod.headers.allow, 'GET');
 
+  process.env.VERCEL_ENV = 'preview';
+  const previewAuth = await invoke(authHandler);
+  assert.equal(previewAuth.statusCode, 403);
+  assert.equal(previewAuth.redirectLocation, undefined);
+  const previewCallback = await invoke(callbackHandler, {
+    query: { code: 'preview-code', state: '0'.repeat(64) }
+  });
+  assert.equal(previewCallback.statusCode, 403);
+  assert.equal(fetchCalls, 0);
+  process.env.VERCEL_ENV = 'production';
+
   const authOne = await invoke(authHandler);
   assert.equal(authOne.statusCode, 302);
   const authorizeUrl = new URL(authOne.redirectLocation);
   assert.equal(authorizeUrl.origin + authorizeUrl.pathname, 'https://github.com/login/oauth/authorize');
   assert.equal(authorizeUrl.searchParams.get('client_id'), 'test-client-id');
   assert.equal(authorizeUrl.searchParams.get('scope'), 'public_repo read:user');
-  assert.equal(authorizeUrl.searchParams.get('redirect_uri'), 'https://aizgz.vercel.app/api/callback');
+  assert.equal(authorizeUrl.searchParams.get('redirect_uri'), 'https://www.aizgz.com/api/callback');
   const stateOne = cookieValue(authOne.headers['set-cookie']);
   assert.equal(authorizeUrl.searchParams.get('state'), stateOne);
   assert.match(authOne.headers['set-cookie'], /HttpOnly/);
@@ -127,7 +142,7 @@ try {
   const invalidOrigin = await invoke(authHandler);
   assert.equal(invalidOrigin.statusCode, 500);
   assert.equal(invalidOrigin.redirectLocation, undefined);
-  process.env.CMS_ORIGIN = 'https://aizgz.vercel.app';
+  process.env.CMS_ORIGIN = 'https://www.aizgz.com';
 
   let exchangeRequest;
   globalThis.fetch = async (url, options) => {
