@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PREVIEW_OAUTH_ORIGIN = 'https://aizgz-mixer-git-admin-simplified-product-entry-aimr2.vercel.app';
-
 export default function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -21,11 +19,9 @@ export default function handler(req, res) {
   try {
     let config = readFileSync(join(process.cwd(), 'admin', 'config.yml'), 'utf8');
     if (isApprovedPreview) {
+      // Preview writes are isolated to a dedicated content branch. OAuth uses
+      // branch-scoped Vercel credentials and CMS_ORIGIN for this preview host.
       config = config.replace(/^  branch: main$/m, '  branch: cms-preview-content');
-      config = config.replace(
-        '  auth_endpoint: /api/auth',
-        '  auth_endpoint: /api/auth?origin=' + encodeURIComponent(PREVIEW_OAUTH_ORIGIN)
-      );
     }
     res.setHeader('Cache-Control', 'no-store, max-age=0');
     res.setHeader('Content-Type', 'text/yaml; charset=utf-8');
