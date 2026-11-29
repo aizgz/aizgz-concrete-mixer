@@ -3,6 +3,11 @@ import { timingSafeEqual } from 'node:crypto';
 const DEFAULT_CMS_ORIGIN = 'https://www.aizgz.com';
 const STATE_COOKIE = 'aizgz_oauth_state';
 
+function isProductionDeployment() {
+  return process.env.VERCEL_ENV === 'production'
+    && process.env.VERCEL_GIT_COMMIT_REF === 'main';
+}
+
 function getCmsOrigin() {
   const configured = process.env.CMS_ORIGIN || DEFAULT_CMS_ORIGIN;
   const url = new URL(configured);
@@ -33,6 +38,9 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).send('Method not allowed');
+  }
+  if (!isProductionDeployment()) {
+    return res.status(403).send('CMS authorization is available only on the production deployment.');
   }
   const code = typeof req.query.code === 'string' ? req.query.code : '';
   const returnedState = typeof req.query.state === 'string' ? req.query.state : '';
