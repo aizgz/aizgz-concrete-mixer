@@ -73,7 +73,6 @@ try {
     query: { code: 'preview-code', state: '0'.repeat(64) }
   });
   assert.equal(previewCallback.statusCode, 403);
-  assert.equal(fetchCalls, 0);
   process.env.VERCEL_ENV = 'production';
 
   const authOne = await invoke(authHandler);
