@@ -140,6 +140,13 @@ for (const language of LANGUAGES) {
   assert.ok(description.length <= 160, file + ': homepage meta description should be concise (160 characters or fewer)');
   assert.equal(canonical, SITE_URL + route, file + ': canonical must match its language route');
   assert.match(html, new RegExp('<html lang="' + language + '" dir="' + (language === 'ar' ? 'rtl' : 'ltr') + '">'), file + ': language and text direction must be correct');
+  const localizedHome = language === 'en' ? '/' : '/' + language + '/';
+  const homeLabel = { en: 'Home', es: 'Inicio', ar: 'الرئيسية', ru: 'Главная' }[language];
+  assert.ok(html.includes('<a class="brand" href="' + localizedHome + '">'), file + ': brand link must return to the current language homepage');
+  assert.ok(html.includes('<a href="' + localizedHome + '">' + homeLabel + '</a>'), file + ': header home link must use the current language');
+  assert.ok(html.includes('<a href="' + localizedHome + '#products">'), file + ': product navigation must use the current language homepage');
+  assert.ok(html.includes('<footer><a href="' + localizedHome + '">AIZGZ Machinery</a></footer>'), file + ': footer home link must use the current language homepage');
+  assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
   assert.match(html, /<section id="inquiry"/, file + ': an on-page inquiry section is required');
   assert.match(html, /<form id="custom-inquiry-form"/, file + ': an on-page inquiry form is required');
