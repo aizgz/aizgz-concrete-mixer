@@ -3,6 +3,8 @@ import authHandler from '../api/auth.js';
 import callbackHandler from '../api/callback.js';
 
 const STATE_COOKIE = 'aizgz_oauth_state';
+const ORIGIN_COOKIE = 'aizgz_oauth_origin';
+const PREVIEW_ORIGIN = 'https://aizgz-mixer-git-admin-simplified-product-entry-aimr2.vercel.app';
 const originalEnv = {
   CMS_ORIGIN: process.env.CMS_ORIGIN,
   OAUTH_CLIENT_ID: process.env.OAUTH_CLIENT_ID,
@@ -34,14 +36,25 @@ async function invoke(handler, { method = 'GET', query = {}, cookie = '' } = {})
   return res;
 }
 
+function cookieHeaders(header) {
+  return Array.isArray(header) ? header : [header || ''];
+}
+
 function cookieValue(header) {
-  const match = /^aizgz_oauth_state=([a-f0-9]{64});/.exec(header || '');
+  const stateHeader = cookieHeaders(header).find((value) => value.startsWith(STATE_COOKIE + '='));
+  const match = /^aizgz_oauth_state=([a-f0-9]{64});/.exec(stateHeader || '');
   assert.ok(match, 'OAuth state cookie should contain a 64-character hex state');
   return match[1];
 }
 
+function cookieByName(header, name) {
+  return cookieHeaders(header).find((value) => value.startsWith(name + '=')) || '';
+}
+
 function assertClearedCookie(res) {
-  assert.match(res.headers['set-cookie'] || '', /^aizgz_oauth_state=; Path=\/api\/callback; Max-Age=0;/);
+  const headers = cookieHeaders(res.headers['set-cookie']);
+  assert.ok(headers.some((value) => value.startsWith('aizgz_oauth_state=; Path=/api/callback; Max-Age=0;')));
+  assert.ok(headers.some((value) => value.startsWith('aizgz_oauth_origin=; Path=/api/callback; Max-Age=0;')));
 }
 
 function restoreEnvironment() {
@@ -70,15 +83,27 @@ try {
   assert.equal(authorizeUrl.searchParams.get('redirect_uri'), 'https://aizgz.vercel.app/api/callback');
   const stateOne = cookieValue(authOne.headers['set-cookie']);
   assert.equal(authorizeUrl.searchParams.get('state'), stateOne);
-  assert.match(authOne.headers['set-cookie'], /HttpOnly/);
-  assert.match(authOne.headers['set-cookie'], /Secure/);
-  assert.match(authOne.headers['set-cookie'], /SameSite=Lax/);
-  assert.match(authOne.headers['set-cookie'], /Max-Age=600/);
+  const authCookies = cookieHeaders(authOne.headers['set-cookie']).join('\n');
+  assert.match(authCookies, /HttpOnly/);
+  assert.match(authCookies, /Secure/);
+  assert.match(authCookies, /SameSite=Lax/);
+  assert.match(authCookies, /Max-Age=600/);
+  const productionOriginCookie = cookieByName(authOne.headers['set-cookie'], ORIGIN_COOKIE);
+  assert.match(productionOriginCookie, /https%3A%2F%2Faizgz\.vercel\.app/);
   assert.equal(authOne.headers['cache-control'], 'no-store');
 
   const authTwo = await invoke(authHandler);
   const stateTwo = cookieValue(authTwo.headers['set-cookie']);
   assert.notEqual(stateOne, stateTwo, 'each authorization attempt should use a fresh state');
+
+  const previewAuth = await invoke(authHandler, { query: { origin: PREVIEW_ORIGIN } });
+  assert.equal(previewAuth.statusCode, 302);
+  const previewOriginCookie = cookieByName(previewAuth.headers['set-cookie'], ORIGIN_COOKIE);
+  assert.match(previewOriginCookie, /aizgz-mixer-git-admin-simplified-product-entry-aimr2\.vercel\.app/);
+  const previewAuthState = cookieValue(previewAuth.headers['set-cookie']);
+  const rejectedPreviewAuth = await invoke(authHandler, { query: { origin: 'https://attacker.example' } });
+  assert.equal(rejectedPreviewAuth.statusCode, 400);
+  assert.equal(rejectedPreviewAuth.redirectLocation, undefined);
 
   let fetchCalls = 0;
   globalThis.fetch = async () => {
@@ -97,7 +122,7 @@ try {
 
   const mismatchedState = await invoke(callbackHandler, {
     query: { code: 'test-code', state: '0'.repeat(64) },
-    cookie: STATE_COOKIE + '=' + stateOne
+    cookie: STATE_COOKIE + '=' + stateOne + '; ' + ORIGIN_COOKIE + '=' + encodeURIComponent('https://aizgz.vercel.app')
   });
   assert.equal(mismatchedState.statusCode, 400);
   assertClearedCookie(mismatchedState);
@@ -125,7 +150,7 @@ try {
 
   process.env.CMS_ORIGIN = 'http://aizgz.vercel.app';
   const invalidOrigin = await invoke(authHandler);
-  assert.equal(invalidOrigin.statusCode, 500);
+  assert.equal(invalidOrigin.statusCode, 400);
   assert.equal(invalidOrigin.redirectLocation, undefined);
   process.env.CMS_ORIGIN = 'https://aizgz.vercel.app';
 
@@ -193,7 +218,19 @@ try {
   assert.equal(wrongCallbackMethod.statusCode, 405);
   assert.equal(wrongCallbackMethod.headers.allow, 'GET');
 
-  console.log('OAuth regression checks passed: authorization redirect/state/cookie, invalid callbacks, missing configuration, token exchange, safe messaging headers, GitHub errors, network failures, and method restrictions. All GitHub requests were mocked; no real OAuth authorization was performed.');
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    async json() { return { access_token: 'preview-mock-access-token' }; }
+  });
+  const previewSuccess = await invoke(callbackHandler, {
+    query: { code: 'mock-auth-code', state: previewAuthState },
+    cookie: STATE_COOKIE + '=' + previewAuthState + '; ' + ORIGIN_COOKIE + '=' + encodeURIComponent(PREVIEW_ORIGIN)
+  });
+  assert.equal(previewSuccess.statusCode, 200);
+  assert.ok(previewSuccess.body.includes(PREVIEW_ORIGIN));
+
+  console.log('OAuth regression checks passed: production and allowlisted preview origins, state/cookie validation, invalid callbacks, token exchange, safe messaging headers, GitHub errors, network failures, and method restrictions. All GitHub requests were mocked; no real OAuth authorization was performed.');
 } finally {
   restoreEnvironment();
 }
