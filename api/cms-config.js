@@ -18,7 +18,7 @@ export default function handler(req, res) {
 
   try {
     let config = readFileSync(join(process.cwd(), 'admin', 'config.yml'), 'utf8');
-    config = config.replace(/^  base_url:.*$/m, `  base_url: ${isProduction ? 'https://aizgz.com' : `https://${process.env.VERCEL_URL || ''}`}`);
+    config = config.replace(/^  base_url:.*$/m, `  base_url: ${isProduction ? 'https://www.aizgz.com' : `https://${process.env.VERCEL_URL || ''}`}`);
     if (isApprovedPreview) {
       // Preview writes are isolated to a dedicated content branch. OAuth uses
       // branch-scoped Vercel credentials and CMS_ORIGIN for this preview host.
