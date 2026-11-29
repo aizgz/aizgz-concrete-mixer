@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 
-const DEFAULT_CMS_ORIGIN = 'https://aizgz.vercel.app';
+const DEFAULT_CMS_ORIGIN = 'https://aizgz.com';
 const STATE_COOKIE = 'aizgz_oauth_state';
 
 function getCmsOrigin() {
