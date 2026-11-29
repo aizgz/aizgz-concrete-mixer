@@ -214,7 +214,7 @@ function renderHomepageProductCard(meta, slug, language = 'en', translations = {
   const internalCapacity = isDisplayableHomepageValue(meta.internal_capacity)
     ? `<p class="mt-2 text-sm text-slate-600"><strong>${labels.internal}: </strong>${escapeHtml(meta.internal_capacity)}</p>` : '';
   const supplyStatus = isDisplayableHomepageValue(meta.supply_status)
-    ? `<p class="mt-2 text-xs font-semibold text-emerald-700">${labels.supply}: ${labels.available}</p>` : '';
+    ? `<p class="mt-2 text-xs font-semibold text-slate-600">${labels.supply}: ${labels.available}</p>` : '';
   return [
     '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-md transition duration-300 hover:shadow-xl">',
     `<a href="${detailPath}" class="block flex-1 text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-700">`,
