@@ -1,9 +1,11 @@
 import { timingSafeEqual } from 'node:crypto';
 
 const DEFAULT_CMS_ORIGIN = 'https://aizgz.vercel.app';
+const PREVIEW_CMS_ORIGIN = 'https://aizgz-mixer-git-admin-simplified-product-entry-aimr2.vercel.app';
 const STATE_COOKIE = 'aizgz_oauth_state';
+const ORIGIN_COOKIE = 'aizgz_oauth_origin';
 
-function getCmsOrigin() {
+function getProductionCmsOrigin() {
   const configured = process.env.CMS_ORIGIN || DEFAULT_CMS_ORIGIN;
   const url = new URL(configured);
   if (url.protocol !== 'https:' || url.origin !== configured.replace(/\/$/, '')) {
@@ -18,12 +20,33 @@ function readCookie(req, name) {
   return entry ? entry.slice(name.length + 1) : '';
 }
 
-function clearStateCookie(res) {
-  res.setHeader('Set-Cookie', STATE_COOKIE + '=; Path=/api/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
+function getMessageOrigin(req) {
+  const encodedOrigin = readCookie(req, ORIGIN_COOKIE);
+  if (!encodedOrigin) return getProductionCmsOrigin();
+  let requested;
+  try {
+    requested = decodeURIComponent(encodedOrigin);
+  } catch {
+    throw new Error('Invalid CMS origin cookie.');
+  }
+  const url = new URL(requested);
+  const productionOrigin = getProductionCmsOrigin();
+  if (url.protocol !== 'https:' || url.origin !== requested
+    || (requested !== productionOrigin && requested !== PREVIEW_CMS_ORIGIN)) {
+    throw new Error('The CMS origin is not allowed.');
+  }
+  return requested;
+}
+
+function clearStateCookies(res) {
+  res.setHeader('Set-Cookie', [
+    STATE_COOKIE + '=; Path=/api/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax',
+    ORIGIN_COOKIE + '=; Path=/api/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax'
+  ]);
 }
 
 function sendError(res, status, message) {
-  clearStateCookie(res);
+  clearStateCookies(res);
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   return res.status(status).send(message);
@@ -40,12 +63,12 @@ export default async function handler(req, res) {
   const clientId = process.env.OAUTH_CLIENT_ID;
   const clientSecret = process.env.OAUTH_CLIENT_SECRET;
 
-  let cmsOrigin;
+  let messageOrigin;
   try {
-    cmsOrigin = getCmsOrigin();
+    messageOrigin = getMessageOrigin(req);
   } catch (error) {
     console.error('OAuth origin configuration error:', error);
-    return sendError(res, 500, 'OAuth is not configured correctly.');
+    return sendError(res, 400, 'The CMS authorization origin is invalid.');
   }
 
   const validStateFormat = /^[a-f0-9]{64}$/.test(expectedState)
@@ -68,7 +91,7 @@ export default async function handler(req, res) {
       return sendError(res, 502, 'GitHub authorization could not be completed. Please try again.');
     }
 
-    clearStateCookie(res);
+    clearStateCookies(res);
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
@@ -77,7 +100,7 @@ export default async function handler(req, res) {
 
     const message = 'authorization:github:success:' + JSON.stringify({ token: data.access_token, provider: 'github' });
     const safeMessage = JSON.stringify(message).replace(/</g, '\\u003c');
-    const safeOrigin = JSON.stringify(cmsOrigin);
+    const safeOrigin = JSON.stringify(messageOrigin);
     const html = [
       '<!doctype html>',
       '<html lang="en"><head><meta charset="utf-8"><title>GitHub Authorization</title></head><body>',
