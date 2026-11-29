@@ -218,6 +218,11 @@ try {
   assert.equal(wrongCallbackMethod.statusCode, 405);
   assert.equal(wrongCallbackMethod.headers.allow, 'GET');
 
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    async json() { return { access_token: 'preview-mock-access-token' }; }
+  });
   const previewSuccess = await invoke(callbackHandler, {
     query: { code: 'mock-auth-code', state: previewAuthState },
     cookie: STATE_COOKIE + '=' + previewAuthState + '; ' + ORIGIN_COOKIE + '=' + encodeURIComponent(PREVIEW_ORIGIN)
