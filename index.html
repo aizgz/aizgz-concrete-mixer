@@ -370,7 +370,7 @@
   <script>
     'use strict';
 
-    const REPO_OWNER = 'aizgz';
+<!-- PRODUCT_TITLE_TRANSLATIONS_DATA -->\n      const REPO_OWNER = 'aizgz';
     const REPO_NAME = 'aizgz-concrete-mixer';
     let REPO_BRANCH = 'main';
     const PLACEHOLDER_IMAGE = 'https://placehold.co/800x500?text=AIZGZ+Machinery';
@@ -870,7 +870,14 @@
         const loaded = await Promise.allSettled(markdownFiles.map(async (file) => {
           const parsed = parseFrontMatter(file.content || '');
           if (!parsed.meta || !parsed.meta.title) throw new Error(`Invalid product content: ${file.name}`);
-          return { meta: parsed.meta, body: parsed.body, fileName: file.name };
+          const meta = {
+            ...parsed.meta,
+            ...(parsed.meta.specifications && typeof parsed.meta.specifications === 'object' && !Array.isArray(parsed.meta.specifications)
+              ? parsed.meta.specifications
+              : {})
+          };
+          delete meta.specifications;
+          return { meta, body: parsed.body, fileName: file.name };
         }));
         allProducts = loaded.filter((result) => result.status === 'fulfilled').map((result) => result.value).filter((product) => String(product.meta.catalog_visible).toLowerCase() !== 'false');
         loaded.filter((result) => result.status === 'rejected').forEach((result) => console.error('Product failed to load:', result.reason));
@@ -1008,27 +1015,32 @@
 
       return img;
     }
+    const productTitleTranslations = (() => {
+      try {
+        const node = document.getElementById('product-title-translations');
+        return node ? JSON.parse(node.textContent || '{}') : {};
+      } catch (error) {
+        console.error('Could not read product title translations:', error);
+        return {};
+      }
+    })();
+
     function getLocalizedProductTitle(meta = {}, language = 'en') {
-      const fieldByLanguage = { es: 'title_es', ar: 'title_ar', ru: 'title_ru' };
-      const field = fieldByLanguage[language];
-      const localized = field ? String(meta[field] || '').trim() : '';
-      return localized || meta.title || 'Industrial Equipment';
+      const slug = String(meta.url_slug || '').trim();
+      return String(productTitleTranslations[slug]?.[language] || meta.title || 'Industrial Equipment').trim();
     }
 
     function hasLocalizedProductTitle(meta = {}, language = 'en') {
-      const fieldByLanguage = { es: 'title_es', ar: 'title_ar', ru: 'title_ru' };
-      return language === 'en' || Boolean(String(meta[fieldByLanguage[language]] || '').trim());
+      const slug = String(meta.url_slug || '').trim();
+      return language === 'en' || Boolean(String(productTitleTranslations[slug]?.[language] || '').trim());
     }
 
     function getProductDetailPath(meta = {}, language = 'en') {
       const slug = String(meta.url_slug || '').trim();
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return '';
-      const titleFields = { es: 'title_es', ar: 'title_ar', ru: 'title_ru' };
-      const bodyFields = { es: 'body_es', ar: 'body_ar', ru: 'body_ru' };
-      const hasTranslation = language !== 'en' &&
-        String(meta[titleFields[language]] || '').trim() &&
-        String(meta[bodyFields[language]] || '').trim();
-      return hasTranslation ? `/${language}/products/${slug}/` : `/products/${slug}/`;
+      return language !== 'en' && hasLocalizedProductTitle(meta, language)
+        ? `/${language}/products/${slug}/`
+        : `/products/${slug}/`;
     }
 
     function renderProductCard(meta = {}, body = '') {
@@ -1076,6 +1088,24 @@
         label.textContent = currentTexts().label_internal_capacity + ': ';
         internalCapacity.append(label, document.createTextNode(meta.internal_capacity));
         content.appendChild(internalCapacity);
+      }
+      if (isDisplayableCatalogValue(meta.supply_status)) {
+        const statusLabels = {
+          en: 'Supply Status',
+          es: 'Disponibilidad',
+          ar: 'حالة التوريد',
+          ru: 'Статус поставки'
+        };
+        const statusValues = {
+          en: 'Available for Supply',
+          es: 'Disponible para suministro',
+          ar: 'متاح للتوريد',
+          ru: 'Доступно для поставки'
+        };
+        const status = document.createElement('p');
+        status.className = 'mt-2 text-xs font-semibold text-emerald-700';
+        status.textContent = (statusLabels[productLanguage] || statusLabels.en) + ': ' + (statusValues[productLanguage] || meta.supply_status);
+        content.appendChild(status);
       }
       upper.appendChild(content);
       const productLanguagePath = getProductDetailPath(meta, productLanguage);
