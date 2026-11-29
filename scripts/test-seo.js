@@ -146,7 +146,9 @@ for (const language of LANGUAGES) {
   assert.ok(html.includes('<a href="' + localizedHome + '">' + homeLabel + '</a>'), file + ': header home link must use the current language');
   assert.ok(html.includes('<a href="' + localizedHome + '#products">'), file + ': product navigation must use the current language homepage');
   assert.ok(html.includes('<footer><a href="' + localizedHome + '">AIZGZ Machinery</a></footer>'), file + ': footer home link must use the current language homepage');
-  assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
+  if (language !== 'en') {
+    assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
+  }
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
   assert.match(html, /<section id="inquiry"/, file + ': an on-page inquiry section is required');
   assert.match(html, /<form id="custom-inquiry-form"/, file + ': an on-page inquiry form is required');
