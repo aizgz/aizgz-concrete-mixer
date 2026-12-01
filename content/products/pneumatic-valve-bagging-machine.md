@@ -4,7 +4,7 @@ url_slug: pneumatic-valve-bagging-machine
 category: Packaging Equipment
 catalog_visible: true
 summary: Pneumatic valve-bag packing machine for free-flowing powders and
-  granular materials. listed bagging range is 10–50 kg; final
+  granular materials. The bagging range is 10–50 kg; final
   electrical and throughput configuration requires confirmation.
 image: /uploads/粘贴的图像-3-.png
 specifications:
@@ -30,7 +30,7 @@ This machine is intended for powder and granular materials with relatively high 
 - Automatic bag pushing.
 - Can be paired with a belt conveyor.
 
-## Technical parameters listed
+## Technical parameters
 
 | Parameter | Value |
 |---|---:|
