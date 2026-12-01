@@ -16,7 +16,7 @@ specifications:
 ---
 ## Product description and working principle
 
-This production line is built around a twin-shaft paddle gravity-free mixer. The mixer uses a paddle arrangement; at a critical rotational speed, material is thrown through the chamber, creating a temporary weightless mixing effect. High-speed choppers are described for dispersing light materials such as polypropylene fibre and wood fibre, helping address fibre clumping and material separation.
+This production line is built around a twin-shaft paddle gravity-free mixer. The mixer uses a twin-shaft paddle arrangement. During operation, the paddles disperse and circulate the material through the chamber to create a gravity-free mixing effect. High-speed choppers are described for dispersing light materials such as polypropylene fibre and wood fibre, helping address fibre clumping and material separation.
 
 The system is intended for batch production lines; its rapid mixing action is designed to shorten mixing time.
 
@@ -30,7 +30,7 @@ The system is intended for batch production lines; its rapid mixing action is de
 - Packaging machine.
 - Dust collector.
 - Electrical control cabinet.
-- Gas-phase balancing system.
+- Air-balance system.
 
 The line can also include secondary mixing / finished-product storage, a weighing hopper and screw-feeding equipment. Their inclusion depends on the final plant arrangement.
 
