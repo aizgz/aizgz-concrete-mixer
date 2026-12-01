@@ -20,7 +20,7 @@ specifications:
 
 This pre-mixed mortar production line is designed for a nominal annual capacity of 300,000 tons. The listed system includes raw-material storage silos, a batching system, a waiting / pre-mixing bin, a 6 m³ main mixer, conveyors, a computer-controlled automatic weighing and packing machine for valve bags, and an electrical control system.
 
-The line is suitable for ordinary dry-mix masonry mortar, plastering mortar, floor mortar, decorative mortar and waterproof mortar. It describes wear-resistant materials for the mixer liner and components, stable operation, uniform mixing, low energy consumption, relatively low investment, a compact footprint and simple operation.
+The line is suitable for ordinary dry-mix masonry mortar, plastering mortar, floor mortar, decorative mortar and waterproof mortar. The mixer can be fitted with wear-resistant liners and components. Operating performance, energy consumption, footprint and ease of operation depend on the final configuration.
 
 ## Indicative production figures
 
