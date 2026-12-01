@@ -47,7 +47,7 @@ The automatic weighing and quantitative valve-bag packing machine comprises an a
 | Time for 50 kg bag | 10 seconds / bag |
 | Approximate output | Around 8 t/h; varies with material |
 
-The available specifications do not assign every general technical figure separately to the rotor-type and screw-type versions. Confirm the selected feeding arrangement and its applicable values with the supplier.
+Not all technical figures apply to both rotor-type and screw-type versions. Confirm the selected feeding arrangement and its applicable values with the supplier. Confirm the selected feeding arrangement and its applicable values with the supplier.
 
 ## Applicable materials
 
