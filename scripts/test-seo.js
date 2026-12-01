@@ -312,7 +312,9 @@ assert.equal(dynamicRewrites.get('/sitemap.xml'), '/api/product-sitemap', 'Sitem
 const dynamicProductPage = await readFile(path.join(ROOT, 'api', 'product-page.js'), 'utf8');
 assert.match(dynamicProductPage, /Cache-Control.*s-maxage=20/, 'Dynamic product pages must use the short content cache');
 assert.match(dynamicProductPage, /catalog_visible===false/, 'Hidden products must not be served as public detail pages');
-assert.match(dynamicProductPage, /application\/ld\+json/, 'Dynamic product pages must render structured product data');
+const productTemplate = await readFile(path.join(ROOT, 'templates', 'product.html'), 'utf8');
+assert.match(dynamicProductPage, /PRODUCT_JSON:json/, 'Dynamic product pages must inject current product structured data');
+assert.match(productTemplate, /application\/ld\+json/, 'Product template must expose JSON-LD structured data');
 assert.match(dynamicProductPage, /X-Content-Revision/, 'Dynamic product pages must expose the source content revision');
 const dynamicProductSitemap = await readFile(path.join(ROOT, 'api', 'product-sitemap.js'), 'utf8');
 assert.match(dynamicProductSitemap, /catalog_visible:\\s\*false/, 'Dynamic sitemap must exclude hidden products');
