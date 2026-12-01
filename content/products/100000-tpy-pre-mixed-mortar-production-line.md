@@ -6,10 +6,11 @@ catalog_visible: true
 summary: Annual 100,000-ton dry-mix mortar plant with mixing, storage,
   conveying, batching, packing, dust collection and control systems. Drying,
   screening and crushing can be added according to project needs.
-image: /uploads/40f0c731-d040-4be0-95d1-1bade4e26660.png
+image: /uploads/粘贴的图像.png
 specifications:
   supply_status: Available for Supply
-  capacity: 100,000 tons/year (nominal capacity; final output depends on project configuration and operating conditions)
+  capacity: 100,000 tons/year (nominal capacity; final output depends on project
+    configuration and operating conditions)
 ---
 ## Product description
 
