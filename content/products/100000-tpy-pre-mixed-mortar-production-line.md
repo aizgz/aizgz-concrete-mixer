@@ -22,8 +22,8 @@ Large storage silos are generally used for bulk cement, fly ash, dry sand and fi
 ## Main system components and functions
 
 1. **Raw-material storage and feeding:** Silos store cement, fly ash and other bulk materials. Pneumatic tanker trucks load bulk materials into the silos. Silo-top dust collectors and pneumatic arch-breaking devices help reduce bridging and support steady screw feeding and batching.
-2. **Mixing equipment:** The main equipment includes an energy-efficient twin-shaft paddle / gravity-free mixer as the main mixer. The mixer can be configured for automatic feeding and pneumatic discharge. Its design is intended to limit material build-up on the chamber wall and reduce dead zones. A mixing uniformity of up to 99% is stated; the test method and selected mixer model should be confirmed before relying on this figure.
-3. **Sand drying system (optional / project-dependent):** Used to dry damp sand. The listed equipment includes a disc feeder, dryer, conveyors, screening equipment, dust collector and elevator.
+2. **Mixing equipment:** The main equipment includes an energy-efficient twin-shaft paddle / gravity-free mixer as the main mixer. The mixer can be configured for automatic feeding and pneumatic discharge. Its design is intended to limit material build-up on the chamber wall and reduce dead zones. The specified mixing uniformity can reach up to 99%; confirm the test method and selected mixer model for the project.
+3. **Sand drying system (optional / project-dependent):** Used to dry damp sand. The system can include a disc feeder, dryer, conveyors, screening equipment, dust collector and elevator.
 4. **Automatic batching system:** Screw conveyors, weighing hoppers, discharge devices and a control system meter ingredients according to the selected production formula.
 5. **Finished-product packing:** Finished mortar can be conveyed to a finished-product storage silo or packed into bags. Valve-bag packers are commonly used. Computerized weighing and dust extraction can be integrated into the packing system.
 6. **Environmental dust collection:** Pulse bag filters collect dust generated during production.
