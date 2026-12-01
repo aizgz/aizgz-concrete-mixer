@@ -4,13 +4,13 @@
     "ogLocale": "en_US",
     "dir": "ltr",
     "label": "English",
-    "seoTitle": "Custom Machinery Solutions | AIZGZ",
-    "seoDescription": "Custom machinery beyond our catalog and complete production lines. AIZGZ coordinates with manufacturers to meet your project requirements.",
+    "seoTitle": "Custom Equipment Manufacturing | AIZGZ",
+    "seoDescription": "AIZGZ manufactures industrial machinery and custom equipment. Explore selected products or request machinery, drawings and production-line solutions.",
     "home": {
-      "title": "Custom Machinery Solutions",
-      "subtitle": "Beyond Our Product Catalog — Machinery Customized Around Your Requirements.",
-      "intro": "Our online catalog showcases selected machinery, but our sourcing and customization services are not limited to the products listed here.",
-      "detail": "We help international buyers explore machinery options and coordinate customized equipment solutions based on their production needs, technical specifications, and project requirements.",
+      "title": "Custom Equipment Manufacturing",
+      "subtitle": "Beyond Our Online Catalog — Equipment Manufactured to Your Requirements.",
+      "intro": "Our website showcases selected products from our manufacturing range. We manufacture a wider range of industrial machinery, and all displayed products can be customized.",
+      "detail": "Tell us about your equipment, materials, capacity, layout and electrical requirements. We will discuss the design, prepare drawings and confirm a solution for your project.",
       "optionsTitle": "Customization Options",
       "options": [
         "Equipment dimensions and production capacity",
@@ -19,18 +19,18 @@
         "Complete production lines and layouts",
         "Special project requirements"
       ],
-      "note": "Looking for machinery that is not listed in our catalog? Tell us what you need. We welcome inquiries for other machinery and customized production solutions.",
+      "note": "Need equipment that is not shown in our catalog? Contact us to discuss other machinery we can manufacture and customize for your project.",
       "cta": "Explore Custom Machinery Solutions"
     },
     "page": {
       "title": "Custom Machinery Solutions",
       "subtitle": "Machinery Customized Around Your Project Requirements.",
-      "intro": "AIZGZ helps international buyers explore equipment options and coordinate customized machinery solutions based on their project requirements. Our services go beyond the products currently displayed in our online catalog.",
+      "intro": "AIZGZ manufactures a wide range of industrial machinery. Our website showcases selected products, while our manufacturing capabilities extend beyond the models listed in this catalog. All displayed products can be customized.",
       "discuss": "Discuss Your Machinery Requirements",
       "catalogTitle": "Machinery Solutions Beyond Our Catalog",
       "catalog": [
-        "Our online catalog features a selection of machinery. It does not represent the full scope of equipment we can help customers source and customize.",
-        "Whether you need a particular machine, modifications to an existing equipment concept, or a complete production line, you can contact us with your requirements. We will review your inquiry and coordinate with suitable manufacturers to explore possible solutions."
+        "Our online catalog presents selected machinery manufactured by AIZGZ. It is not a complete list of the equipment we can produce.",
+        "If you need a machine that is not listed, a modified configuration, or a complete production line, contact us with your requirements. We will discuss the technical solution and customization possibilities with you."
       ],
       "optionsTitle": "What Can Be Customized?",
       "options": [
@@ -59,27 +59,27 @@
       "steps": [
         [
           "Share Your Requirements",
-          "Tell us what machinery you need, what materials you process, your intended application, and your production goals."
+          "Tell us what equipment you need, the materials you process, the intended application and your production goals."
         ],
         [
-          "Review & Coordinate",
-          "We review your requirements and coordinate with relevant manufacturers to explore suitable equipment configurations and customization options."
+          "Technical Review",
+          "We discuss the operating conditions, capacity, configuration and technical requirements of your equipment."
         ],
         [
-          "Drawings & Technical Review",
-          "Where applicable, the manufacturer can provide equipment drawings and technical proposals for your review and confirmation."
+          "Design & Drawings",
+          "We develop a proposed equipment configuration and prepare drawings for your review and confirmation."
         ],
         [
-          "Confirm the Solution",
-          "Review and confirm the proposed design, equipment configuration, technical specifications, and commercial terms before proceeding."
+          "Confirm Design & Quotation",
+          "Review and confirm the drawings, configuration, specifications and quotation before production."
         ],
         [
-          "Manufacturing & Delivery Coordination",
-          "After the solution and order terms are confirmed, we coordinate the manufacturing and delivery arrangements with the relevant supplier."
+          "Manufacturing",
+          "After the design and order details are confirmed, we arrange production of the customized equipment."
         ]
       ],
       "notListedTitle": "Looking for Machinery Not Listed in Our Catalog?",
-      "notListedBody": "Our current product catalog is only a selection of the machinery available for inquiry. If you cannot find the equipment you need, you are still welcome to contact us. We also welcome inquiries for machinery outside our current online catalog, customized equipment, and complete production solutions.",
+      "notListedBody": "The products shown on this website are only a selection of our manufacturing range. If the equipment you need is not listed, contact us to discuss your requirements and whether we can manufacture a suitable solution.",
       "sendInquiry": "Send Your Inquiry",
       "closingTitle": "Let's Discuss Your Machinery Requirements",
       "closingBody": "Have a project in mind? Start with a brief description of the machinery or production solution you are looking for. You do not need to prepare a complete technical specification before contacting us. We can discuss the details with you during the inquiry process.",
@@ -119,13 +119,13 @@
     "ogLocale": "es_ES",
     "dir": "ltr",
     "label": "Español",
-    "seoTitle": "Maquinaria a Medida | AIZGZ",
-    "seoDescription": "Maquinaria fuera de nuestro catálogo y líneas de producción completas. AIZGZ coordina con fabricantes según los requisitos de su proyecto.",
+    "seoTitle": "Fabricación de maquinaria a medida | AIZGZ",
+    "seoDescription": "AIZGZ fabrica maquinaria industrial y equipos a medida. Descubra productos seleccionados y solicite máquinas, planos y soluciones para líneas de producción.",
     "home": {
-      "title": "Soluciones de Maquinaria a Medida",
-      "subtitle": "Más allá de nuestro catálogo: maquinaria adaptada a sus necesidades.",
-      "intro": "Nuestro catálogo en línea presenta una selección de maquinaria, pero nuestros servicios de búsqueda y personalización no se limitan a los productos que aparecen en él.",
-      "detail": "Ayudamos a compradores internacionales a explorar opciones de maquinaria y coordinamos soluciones de equipos personalizados según sus necesidades de producción, especificaciones técnicas y requisitos del proyecto.",
+      "title": "Fabricación de maquinaria a medida",
+      "subtitle": "Más allá del catálogo: equipos fabricados según sus requisitos.",
+      "intro": "Nuestro sitio web muestra una selección de los equipos que fabricamos. Nuestra gama de fabricación es más amplia y todos los productos mostrados pueden personalizarse.",
+      "detail": "Cuéntenos sus necesidades de equipo, materiales, capacidad, distribución y requisitos eléctricos. Analizaremos el diseño, prepararemos planos y confirmaremos una solución para su proyecto.",
       "optionsTitle": "Opciones de personalización",
       "options": [
         "Dimensiones de los equipos y capacidad de producción",
@@ -134,18 +134,18 @@
         "Líneas de producción completas y distribución",
         "Requisitos específicos del proyecto"
       ],
-      "note": "¿Busca maquinaria que no aparece en nuestro catálogo? Cuéntenos qué necesita. También aceptamos consultas sobre otros tipos de maquinaria y soluciones de producción personalizadas.",
+      "note": "¿Necesita un equipo que no aparece en el catálogo? Contáctenos para hablar sobre otras máquinas que podemos fabricar y personalizar para su proyecto.",
       "cta": "Explorar soluciones de maquinaria a medida"
     },
     "page": {
       "title": "Soluciones de Maquinaria a Medida",
       "subtitle": "Maquinaria adaptada a los requisitos de su proyecto.",
-      "intro": "AIZGZ ayuda a compradores internacionales a explorar opciones de equipos y coordina soluciones de maquinaria personalizadas según los requisitos de cada proyecto. Nuestros servicios van más allá de los productos que aparecen actualmente en nuestro catálogo en línea.",
+      "intro": "AIZGZ fabrica una amplia gama de maquinaria industrial. Nuestro sitio web muestra productos seleccionados; nuestra capacidad de fabricación va más allá de los modelos incluidos en este catálogo. Todos los productos mostrados pueden personalizarse.",
       "discuss": "Consulte sus necesidades de maquinaria",
       "catalogTitle": "Soluciones de maquinaria más allá de nuestro catálogo",
       "catalog": [
-        "Nuestro catálogo en línea presenta una selección de maquinaria. No representa la totalidad de los equipos que podemos ayudarle a buscar y personalizar.",
-        "Tanto si necesita una máquina específica como modificaciones de un concepto de equipo existente o una línea de producción completa, puede ponerse en contacto con nosotros y explicarnos sus necesidades. Revisaremos su consulta y coordinaremos con fabricantes adecuados para explorar posibles soluciones."
+        "Nuestro catálogo presenta una selección de maquinaria fabricada por AIZGZ. No es una lista completa de todos los equipos que podemos producir.",
+        "Si necesita una máquina que no aparece en la lista, una configuración modificada o una línea de producción completa, contáctenos y comparta sus requisitos. Hablaremos con usted sobre la solución técnica y las posibilidades de personalización."
       ],
       "optionsTitle": "¿Qué se puede personalizar?",
       "options": [
@@ -174,27 +174,27 @@
       "steps": [
         [
           "Comparta sus requisitos",
-          "Indíquenos qué maquinaria necesita, qué materiales procesa, cuál será su aplicación y cuáles son sus objetivos de producción."
+          "Indíquenos qué equipo necesita, qué materiales procesa, su aplicación y sus objetivos de producción."
         ],
         [
-          "Evaluación y coordinación",
-          "Revisamos sus requisitos y coordinamos con los fabricantes correspondientes para explorar configuraciones de equipos y opciones de personalización adecuadas."
+          "Revisión técnica",
+          "Analizaremos las condiciones de funcionamiento, la capacidad, la configuración y los requisitos técnicos."
         ],
         [
-          "Planos y revisión técnica",
-          "Cuando corresponda, el fabricante puede proporcionar planos de los equipos y propuestas técnicas para que usted las revise y confirme."
+          "Diseño y planos",
+          "Desarrollaremos una configuración propuesta y prepararemos planos para su revisión y aprobación."
         ],
         [
-          "Confirmación de la solución",
-          "Revise y confirme el diseño propuesto, la configuración del equipo, las especificaciones técnicas y las condiciones comerciales antes de continuar."
+          "Confirmación del diseño y la cotización",
+          "Revise y confirme los planos, la configuración, las especificaciones y la cotización antes de iniciar la producción."
         ],
         [
-          "Coordinación de fabricación y entrega",
-          "Una vez confirmados la solución y los términos del pedido, coordinamos los preparativos de fabricación y entrega con el proveedor correspondiente."
+          "Fabricación",
+          "Una vez confirmados el diseño y los detalles del pedido, organizaremos la fabricación del equipo personalizado."
         ]
       ],
       "notListedTitle": "¿Busca maquinaria que no aparece en nuestro catálogo?",
-      "notListedBody": "Nuestro catálogo actual presenta únicamente una selección de la maquinaria disponible para consulta. Si no encuentra el equipo que necesita, puede ponerse en contacto con nosotros. También aceptamos consultas sobre maquinaria que no aparece en nuestro catálogo, equipos personalizados y soluciones de producción completas.",
+      "notListedBody": "Los productos de este sitio web son solo una selección de nuestra gama de fabricación. Si el equipo que necesita no aparece en el catálogo, contáctenos para analizar sus requisitos y la posibilidad de fabricar una solución adecuada.",
       "sendInquiry": "Enviar una consulta",
       "closingTitle": "Hablemos de sus necesidades de maquinaria",
       "closingBody": "¿Tiene un proyecto en mente? Comience con una breve descripción de la maquinaria o solución de producción que está buscando. No necesita preparar una especificación técnica completa antes de ponerse en contacto con nosotros. Podemos conversar sobre los detalles durante el proceso de consulta.",
@@ -234,13 +234,13 @@
     "ogLocale": "ar_AR",
     "dir": "rtl",
     "label": "العربية",
-    "seoTitle": "حلول مخصصة للآلات والمعدات | AIZGZ",
-    "seoDescription": "اكتشف حلول المعدات المخصصة والآلات غير المدرجة في كتالوجنا وخطوط الإنتاج المتكاملة. تنسق AIZGZ مع المصنّعين وفقًا لمتطلبات مشروعك.",
+    "seoTitle": "تصنيع المعدات الصناعية حسب الطلب | AIZGZ",
+    "seoDescription": "تصنع AIZGZ معدات صناعية حسب الطلب. استكشف منتجات مختارة واطلب الآلات والرسومات الفنية وحلول خطوط الإنتاج.",
     "home": {
-      "title": "حلول مخصصة للآلات والمعدات",
-      "subtitle": "خيارات تتجاوز كتالوج منتجاتنا — معدات مصممة وفقًا لمتطلباتك.",
-      "intro": "يعرض كتالوجنا الإلكتروني مجموعة مختارة من المعدات، لكن خدماتنا في توفير المعدات وتنسيق تخصيصها لا تقتصر على المنتجات المعروضة فيه.",
-      "detail": "نساعد المشترين الدوليين على استكشاف خيارات المعدات وتنسيق حلول مخصصة بناءً على احتياجات الإنتاج والمواصفات الفنية ومتطلبات المشروع.",
+      "title": "تصنيع المعدات حسب الطلب",
+      "subtitle": "قدرات تصنيع تتجاوز المنتجات المعروضة في الكتالوج.",
+      "intro": "يعرض موقعنا مجموعة مختارة من المعدات التي نقوم بتصنيعها. نطاق إنتاجنا أوسع من ذلك، ويمكن تخصيص جميع المنتجات المعروضة.",
+      "detail": "أخبرنا بمتطلبات المعدات والمواد والطاقة الإنتاجية والتخطيط والمعايير الكهربائية. سنناقش التصميم ونعد الرسومات ونحدد الحل المناسب لمشروعك.",
       "optionsTitle": "خيارات التخصيص",
       "options": [
         "أبعاد المعدات والطاقة الإنتاجية",
@@ -249,18 +249,18 @@
         "خطوط الإنتاج المتكاملة وتخطيطها",
         "متطلبات المشروع الخاصة"
       ],
-      "note": "هل تبحث عن معدات غير مدرجة في كتالوجنا؟ أخبرنا بما تحتاج إليه. نرحب أيضًا باستفساراتكم حول أنواع المعدات الأخرى وحلول الإنتاج المخصصة.",
+      "note": "هل تحتاج إلى معدات غير مدرجة في الكتالوج؟ تواصل معنا لمناقشة المعدات الأخرى التي يمكننا تصنيعها وتخصيصها لمشروعك.",
       "cta": "استكشف حلول المعدات المخصصة"
     },
     "page": {
       "title": "حلول مخصصة للآلات والمعدات",
       "subtitle": "معدات مصممة وفقًا لمتطلبات مشروعك.",
-      "intro": "تساعد AIZGZ المشترين الدوليين على استكشاف خيارات المعدات وتنسيق حلول مخصصة للآلات وفقًا لمتطلبات مشاريعهم. تتجاوز خدماتنا المنتجات المعروضة حاليًا في كتالوجنا الإلكتروني.",
+      "intro": "تقوم AIZGZ بتصنيع مجموعة واسعة من المعدات الصناعية. يعرض موقعنا منتجات مختارة، بينما تتجاوز قدراتنا التصنيعية الطرازات المدرجة في هذا الكتالوج. ويمكن تخصيص جميع المنتجات المعروضة.",
       "discuss": "ناقش احتياجاتك من المعدات",
       "catalogTitle": "حلول للمعدات تتجاوز كتالوجنا",
       "catalog": [
-        "يعرض كتالوجنا الإلكتروني مجموعة مختارة من المعدات، ولا يمثل النطاق الكامل للمعدات التي يمكننا مساعدتك في توفيرها وتنسيق تخصيصها.",
-        "سواء كنت بحاجة إلى آلة معينة أو تعديلات على تصميم معدات موجود أو خط إنتاج متكامل، يمكنك التواصل معنا وإبلاغنا بمتطلباتك. سنراجع استفسارك ونتعاون مع المصنّعين المناسبين لاستكشاف الحلول الممكنة."
+        "يعرض كتالوجنا مجموعة مختارة من المعدات التي تصنعها AIZGZ، ولا يمثل القائمة الكاملة للمعدات التي يمكننا إنتاجها.",
+        "إذا كنت بحاجة إلى آلة غير مدرجة أو تكوين معدل أو خط إنتاج متكامل، فتواصل معنا وشاركنا متطلباتك. سنناقش معك الحل الفني وإمكانيات التخصيص."
       ],
       "optionsTitle": "ما الذي يمكن تخصيصه؟",
       "options": [
@@ -289,27 +289,27 @@
       "steps": [
         [
           "شاركنا متطلباتك",
-          "أخبرنا بنوع المعدات التي تحتاج إليها والمواد التي ستقوم بمعالجتها والاستخدام المقصود وأهداف الإنتاج."
+          "أخبرنا بنوع المعدات والمواد التي تعالجها والاستخدام المقصود وأهداف الإنتاج."
         ],
         [
-          "المراجعة والتنسيق",
-          "نراجع متطلباتك ونتعاون مع المصنّعين المعنيين لاستكشاف تكوينات المعدات وخيارات التخصيص المناسبة."
+          "المراجعة الفنية",
+          "نناقش ظروف التشغيل والطاقة الإنتاجية والتكوين والمتطلبات الفنية للمعدات."
         ],
         [
-          "الرسومات والمراجعة الفنية",
-          "عند الاقتضاء، يمكن للمصنّع توفير رسومات المعدات والمقترحات الفنية لمراجعتها واعتمادها من جانبك."
+          "التصميم والرسومات",
+          "نضع تكوينًا مقترحًا للمعدات ونعد الرسومات لمراجعتها واعتمادها."
         ],
         [
-          "اعتماد الحل",
-          "راجع التصميم المقترح وتكوين المعدات والمواصفات الفنية والشروط التجارية واعتمدها قبل المتابعة."
+          "اعتماد التصميم وعرض السعر",
+          "راجع الرسومات والتكوين والمواصفات وعرض السعر واعتمدها قبل بدء الإنتاج."
         ],
         [
-          "تنسيق التصنيع والتسليم",
-          "بعد اعتماد الحل وشروط الطلب، ننسق ترتيبات التصنيع والتسليم مع المورد المعني."
+          "التصنيع",
+          "بعد اعتماد التصميم وتفاصيل الطلب، ننظم تصنيع المعدات المخصصة."
         ]
       ],
       "notListedTitle": "هل تبحث عن معدات غير مدرجة في كتالوجنا؟",
-      "notListedBody": "يعرض كتالوج منتجاتنا الحالي مجموعة مختارة فقط من المعدات المتاحة للاستفسار. إذا لم تجد المعدات التي تحتاج إليها، يمكنك التواصل معنا. نرحب أيضًا بالاستفسارات المتعلقة بالمعدات غير المدرجة في كتالوجنا الحالي والمعدات المخصصة وحلول الإنتاج المتكاملة.",
+      "notListedBody": "المنتجات المعروضة على هذا الموقع هي مجموعة مختارة فقط من إنتاجنا. إذا لم تجد المعدات المطلوبة في الكتالوج، فتواصل معنا لمناقشة متطلباتك وإمكانية تصنيع حل مناسب.",
       "sendInquiry": "إرسال استفسار",
       "closingTitle": "لنتحدث عن متطلبات مشروعك",
       "closingBody": "هل لديك مشروع قيد التخطيط؟ ابدأ بوصف موجز للمعدات أو حل الإنتاج الذي تبحث عنه. لا تحتاج إلى إعداد مواصفات فنية كاملة قبل التواصل معنا. يمكننا مناقشة التفاصيل معك خلال عملية الاستفسار.",
@@ -349,13 +349,13 @@
     "ogLocale": "ru_RU",
     "dir": "ltr",
     "label": "Русский",
-    "seoTitle": "Индивидуальные решения для оборудования | AIZGZ",
-    "seoDescription": "Оборудование по индивидуальным требованиям, включая модели вне каталога и комплексные линии. AIZGZ координирует работу с производителями.",
+    "seoTitle": "Производство промышленного оборудования на заказ | AIZGZ",
+    "seoDescription": "AIZGZ производит промышленное оборудование на заказ. Изучите избранные модели и запросите чертежи и решения для производственных линий.",
     "home": {
-      "title": "Индивидуальные решения для оборудования",
-      "subtitle": "Не ограничиваемся каталогом — подбираем оборудование с учетом ваших требований.",
-      "intro": "В нашем онлайн-каталоге представлена лишь часть оборудования. Наши услуги по подбору и координации индивидуальных решений не ограничиваются представленными в нем моделями.",
-      "detail": "Мы помогаем международным покупателям рассматривать варианты оборудования и координируем подбор индивидуальных решений с учетом производственных задач, технических характеристик и требований проекта.",
+      "title": "Производство оборудования на заказ",
+      "subtitle": "Наши производственные возможности шире представленного каталога.",
+      "intro": "На сайте представлены избранные модели оборудования нашего производства. Фактический ассортимент шире, и все представленные изделия можно изготовить по индивидуальным требованиям.",
+      "detail": "Расскажите о требуемом оборудовании, материалах, производительности, планировке и электрических требованиях. Мы обсудим конструкцию, подготовим чертежи и согласуем решение для вашего проекта.",
       "optionsTitle": "Возможности индивидуальной настройки",
       "options": [
         "Размеры оборудования и производительность",
@@ -364,18 +364,18 @@
         "Комплектные производственные линии и планировка",
         "Особые требования проекта"
       ],
-      "note": "Не нашли нужное оборудование в нашем каталоге? Расскажите нам о своих потребностях. Мы также принимаем запросы на другие виды оборудования и индивидуальные производственные решения.",
+      "note": "Не нашли нужное оборудование в каталоге? Свяжитесь с нами, чтобы обсудить другие машины, которые мы можем изготовить и адаптировать под ваш проект.",
       "cta": "Ознакомиться с индивидуальными решениями"
     },
     "page": {
       "title": "Индивидуальные решения для оборудования",
       "subtitle": "Оборудование с учетом требований вашего проекта.",
-      "intro": "AIZGZ помогает международным покупателям рассматривать варианты оборудования и координирует подбор индивидуальных решений с учетом требований проекта. Наши услуги не ограничиваются продукцией, представленной в текущем онлайн-каталоге.",
+      "intro": "AIZGZ производит широкий спектр промышленного оборудования. На сайте представлены отдельные модели, а наши производственные возможности выходят за рамки этого каталога. Все представленные изделия могут быть изготовлены с учетом индивидуальных требований.",
       "discuss": "Обсудить требования к оборудованию",
       "catalogTitle": "Решения для оборудования за пределами нашего каталога",
       "catalog": [
-        "В нашем онлайн-каталоге представлена лишь часть оборудования. Каталог не отражает весь ассортимент техники, с подбором и индивидуальной настройкой которой мы можем помочь.",
-        "Если вам нужна определенная машина, изменение существующей концепции оборудования или комплексная производственная линия, свяжитесь с нами и расскажите о своих требованиях. Мы рассмотрим ваш запрос и согласуем с подходящими производителями возможные варианты решения."
+        "В каталоге представлена лишь часть оборудования производства AIZGZ. Это не полный перечень техники, которую мы можем выпускать.",
+        "Если вам нужна отсутствующая в каталоге машина, измененная комплектация или целая производственная линия, свяжитесь с нами и опишите требования. Мы обсудим техническое решение и возможности индивидуального изготовления."
       ],
       "optionsTitle": "Что можно настроить индивидуально?",
       "options": [
@@ -403,28 +403,28 @@
       "processTitle": "От ваших требований к индивидуальному решению",
       "steps": [
         [
-          "Расскажите о своих требованиях",
-          "Сообщите, какое оборудование вам нужно, какие материалы вы планируете обрабатывать, для каких задач оно предназначено и какие производственные показатели вам необходимы."
+          "Расскажите о требованиях",
+          "Укажите необходимое оборудование, обрабатываемые материалы, назначение и цели производства."
         ],
         [
-          "Рассмотрение и координация",
-          "Мы изучим ваши требования и согласуем с соответствующими производителями подходящие варианты комплектации и индивидуальной настройки оборудования."
+          "Техническое рассмотрение",
+          "Обсудим условия эксплуатации, производительность, комплектацию и технические требования."
         ],
         [
-          "Чертежи и техническое рассмотрение",
-          "При необходимости производитель может предоставить чертежи оборудования и технические предложения для вашего рассмотрения и согласования."
+          "Проектирование и чертежи",
+          "Подготовим предлагаемую конфигурацию оборудования и чертежи для рассмотрения и согласования."
         ],
         [
-          "Подтверждение решения",
-          "Перед продолжением работ рассмотрите и подтвердите предложенную конструкцию, комплектацию оборудования, технические характеристики и коммерческие условия."
+          "Согласование проекта и цены",
+          "Проверьте и подтвердите чертежи, комплектацию, характеристики и коммерческое предложение до начала производства."
         ],
         [
-          "Координация производства и доставки",
-          "После согласования решения и условий заказа мы координируем вопросы производства и доставки с соответствующим поставщиком."
+          "Изготовление",
+          "После согласования проекта и деталей заказа организуем производство оборудования по индивидуальным требованиям."
         ]
       ],
       "notListedTitle": "Ищете оборудование, которого нет в нашем каталоге?",
-      "notListedBody": "В нашем текущем каталоге представлена только часть оборудования, по которому можно направить запрос. Если вы не нашли нужную технику, свяжитесь с нами. Мы также принимаем запросы на оборудование, отсутствующее в текущем каталоге, индивидуально настраиваемую технику и комплексные производственные решения.",
+      "notListedBody": "На сайте показана только часть нашей продукции. Если нужной техники нет в каталоге, свяжитесь с нами, чтобы обсудить требования и возможность изготовления подходящего решения.",
       "sendInquiry": "Отправить запрос",
       "closingTitle": "Обсудим ваши требования к оборудованию",
       "closingBody": "У вас есть проект? Начните с краткого описания оборудования или производственного решения, которое вы ищете. Вам не нужно заранее готовить полную техническую спецификацию. Мы сможем обсудить детали в процессе рассмотрения вашего запроса.",
