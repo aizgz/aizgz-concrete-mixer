@@ -11,12 +11,12 @@ image: /uploads/粘贴的图像.png.webp
 specifications:
   supply_status: Available for Supply
   capacity: 3–5 tons/hour (indicative; not a guaranteed output)
-  motor_power: 18.5 kW main drive + 4 kW chopper motor (one listed configuration; confirm)
+  motor_power: 18.5 kW main drive + 4 kW chopper motor (one configuration; confirm)
   operator_count: 3–6 people (indicative)
 ---
 ## Product description and working principle
 
-This production line is built around a twin-shaft paddle gravity-free mixer. The mixer uses a twin-shaft paddle arrangement. During operation, the paddles disperse and circulate the material through the chamber to create a gravity-free mixing effect. High-speed choppers are described for dispersing light materials such as polypropylene fibre and wood fibre, helping address fibre clumping and material separation.
+This production line is built around a twin-shaft paddle gravity-free mixer. During operation, the paddles disperse and circulate material through the chamber to create a gravity-free mixing effect. High-speed choppers can help disperse lightweight materials such as polypropylene fibre and wood fibre, reducing fibre clumping and material separation.
 
 The system is intended for batch production lines; its rapid mixing action is designed to shorten mixing time.
 
@@ -63,9 +63,9 @@ The exact mixer model and the correspondence of each value to the final supplied
 ## Other equipment details
 
 - **Secondary mixing / finished-product bin:** one configuration has a 7.5 kW motor, 3 mm chamber plate, 6 mm end plate and 8 mm mixing blades.
-- **Packaging machine:** one system configuration uses a 3 kW motor and approximately 5–6 seconds per 25 kg bag, with a stated error of about 0.2 kg. This is a system-level reference and must not be substituted for the specifications of a separate valve-bagging machine.
+- **Packaging machine:** one system configuration uses a 3 kW motor and approximately 5–6 seconds per 25 kg bag, with an indicated weighing deviation of about 0.2 kg. This is a system-level reference and must not be substituted for the specifications of a separate valve-bagging machine.
 - **Dust collector:** a pulse dust collector is specified with 12 filter bags and a 3 kW fan.
-- **Weighing hopper:** a 3 mm steel plate and a 5.5 kW, six-pole motor are listed; the design includes three sensors supporting the hopper and screw feeding for metered ingredient delivery.
+- **Weighing hopper:** the hopper is specified with a 3 mm steel plate and a 5.5 kW, six-pole motor. Three sensors support weighing, while screw feeding delivers ingredients at a controlled rate.
 - **Bucket elevator:** a 4 kW motor is specified and 3 mm steel plate. Other elevator dimensions and performance details require project confirmation.
 - **Screw feeder:** the design includes horizontal, inclined and combined arrangements for conveying bulk materials between storage bins, mixers and batching equipment.
 
