@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const ALLOWED_COLLECTIONS = new Set(['products', 'cases', 'videos']);
+const ALLOWED_COLLECTIONS = new Set(['products', 'videos']);
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
