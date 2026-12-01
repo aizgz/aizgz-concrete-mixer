@@ -7,7 +7,7 @@ summary: Compact dry-mortar line built around a gravity-free mixer,
   finished-product bin and lifting equipment. The source describes a small
   initial-investment configuration and records a 1-ton batch with a stated daily
   output of 10–20 tons.
-image: /uploads/粘贴的图像.png
+image: /uploads/h9bf60311c3754cdb9f8195497219aa43t.png_300x300.avif
 specifications:
   supply_status: Available for Supply
   capacity: 10–20 tons/day (source-recorded; confirm operating basis)
