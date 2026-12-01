@@ -198,11 +198,16 @@ function renderHomepageProductCard(meta, slug, language = 'en', translations = {
     ? `<picture class="block"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" class="h-full w-full object-cover" onerror="this.parentElement.querySelector('source').remove();this.onerror=null;"></picture>`
     : '';
   const labels = {
-    en: { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status', available: 'Available for Supply' },
-    es: { model: 'Modelo', capacity: 'Capacidad', internal: 'Capacidad interna', supply: 'Disponibilidad', available: 'Disponible para suministro' },
-    ar: { model: 'الطراز', capacity: 'الطاقة الإنتاجية', internal: 'السعة الداخلية', supply: 'حالة التوريد', available: 'متاح للتوريد' },
-    ru: { model: 'Модель', capacity: 'Производительность', internal: 'Внутренняя вместимость', supply: 'Статус поставки', available: 'Доступно для поставки' }
-  }[language] || { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status', available: 'Available for Supply' };
+    en: { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status' },
+    es: { model: 'Modelo', capacity: 'Capacidad', internal: 'Capacidad interna', supply: 'Disponibilidad' },
+    ar: { model: 'الطراز', capacity: 'الطاقة الإنتاجية', internal: 'السعة الداخلية', supply: 'حالة التوريد' },
+    ru: { model: 'Модель', capacity: 'Производительность', internal: 'Внутренняя вместимость', supply: 'Статус поставки' }
+  }[language] || { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status' };
+  const supplyStatusValues = {
+    'Available for Supply': { en: 'Available for Supply', es: 'Disponible para suministro', ar: 'متاح للتوريد', ru: 'Доступно для поставки' },
+    'Sourcing on Request': { en: 'Sourcing on Request', es: 'Suministro bajo solicitud', ar: 'التوريد حسب الطلب', ru: 'Поставка по запросу' },
+    'Temporarily Unavailable': { en: 'Temporarily Unavailable', es: 'No disponible temporalmente', ar: 'غير متاح مؤقتًا', ru: 'Временно недоступно' }
+  };
   const model = isDisplayableHomepageValue(meta.model)
     ? `<p class="mt-1 font-mono text-xs text-slate-600">${labels.model}: ${escapeHtml(meta.model)}</p>` : '';
   const capacity = isDisplayableHomepageValue(meta.capacity)
@@ -210,7 +215,7 @@ function renderHomepageProductCard(meta, slug, language = 'en', translations = {
   const internalCapacity = isDisplayableHomepageValue(meta.internal_capacity)
     ? `<p class="mt-2 text-sm text-slate-600"><strong>${labels.internal}: </strong>${escapeHtml(meta.internal_capacity)}</p>` : '';
   const supplyStatus = isDisplayableHomepageValue(meta.supply_status)
-    ? `<p class="mt-2 text-xs font-semibold text-slate-600">${labels.supply}: ${labels.available}</p>` : '';
+    ? `<p class="mt-2 text-xs font-semibold text-slate-600">${labels.supply}: ${escapeHtml(supplyStatusValues[String(meta.supply_status).trim()]?.[language] || meta.supply_status)}</p>` : '';
   return [
     '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-md transition duration-300 hover:shadow-xl">',
     `<a href="${detailPath}" class="block flex-1 text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-700">`,

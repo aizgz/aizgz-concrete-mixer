@@ -110,6 +110,22 @@ const homepageSupplyLabels = {
   ar: ['حالة التوريد', 'متاح للتوريد'],
   ru: ['Статус поставки', 'Доступно для поставки']
 };
+const expectedSupplyStatusTranslations = [
+  ['Sourcing on Request', 'Suministro bajo solicitud', 'التوريد حسب الطلب', 'Поставка по запросу'],
+  ['Temporarily Unavailable', 'No disponible temporalmente', 'غير متاح مؤقتًا', 'Временно недоступно']
+];
+for (const translation of expectedSupplyStatusTranslations) {
+  for (const value of translation) {
+    assert.ok(homepage.includes(value), 'Dynamic homepage must include the correct localized supply status: ' + value);
+  }
+}
+const productGenerator = await readFile(path.join(ROOT, 'scripts', 'generate-product-pages.js'), 'utf8');
+for (const translation of expectedSupplyStatusTranslations) {
+  for (const value of translation) {
+    assert.ok(productGenerator.includes(value), 'Static product cards must include the correct localized supply status: ' + value);
+  }
+}
+
 for (const [language, route] of Object.entries(homepageRoutes)) {
   const file = path.join(ROOT, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
   const html = await readFile(file, 'utf8');
