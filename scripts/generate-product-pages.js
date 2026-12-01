@@ -430,16 +430,16 @@ async function main() {
   await writeFile(homepagePath, updatedHomepage, 'utf8');
 
   const localizedHomepages = {
-    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Líneas de producción de mortero seco | AIZGZ', description: 'Explore líneas de mortero seco, equipos de mezcla de polvo y máquinas ensacadoras de válvula de un proveedor chino de soluciones y abastecimiento industrial.' },
-    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'خطوط إنتاج الملاط الجاف | AIZGZ Machinery', description: 'اكتشف خطوط إنتاج الملاط الجاف ومعدات خلط المساحيق وآلات تعبئة الأكياس ذات الصمام، مع خدمات توريد وحلول صناعية من الصين.' },
-    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Линии сухих строительных смесей | AIZGZ', description: 'Сухие строительные смеси: производственные линии, смесители порошков и клапанные фасовочные машины от китайского поставщика промышленных решений.' }
+    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Fabricante de maquinaria industrial | AIZGZ', description: 'AIZGZ fabrica maquinaria industrial y equipos a medida. Descubra productos seleccionados y solicite soluciones para sus necesidades de producción.' },
+    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'شركة AIZGZ لتصنيع المعدات الصناعية', description: 'تصنع AIZGZ معدات صناعية حسب الطلب. استكشف منتجات مختارة واطلب معدات ورسومات فنية وحلول خطوط الإنتاج وفق متطلباتك.' },
+    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Производитель промышленного оборудования | AIZGZ', description: 'AIZGZ производит промышленное оборудование и технику на заказ. Ознакомьтесь с избранной продукцией и запросите чертежи и решения для производства.' }
   };
   for (const [language, config] of Object.entries(localizedHomepages)) {
     const localizedCards = renderHomepageCards(language);
     const localized = updatedHomepage
       .replace(markerPattern, `${startMarker}\n${localizedCards}\n        ${endMarker}`)
       .replace('<html lang="en" class="scroll-smooth">', `<html lang="${config.htmlLang}"${language === 'ar' ? ' dir="rtl"' : ''} class="scroll-smooth">`)
-      .replace('<title>Dry Mix Mortar Production Lines | AIZGZ Machinery</title>', `<title>${config.title}</title>`)
+      .replace('<title>Industrial Machinery Manufacturer | AIZGZ Machinery</title>', `<title>${config.title}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${config.description}">`)
       .replace('<link rel="canonical" href="https://www.aizgz.com/">', `<link rel="canonical" href="${SITE_URL}/${language}/">`)
       .replace('<meta property="og:title" content="Dry Mix Mortar Production Lines | AIZGZ Machinery">', `<meta property="og:title" content="${config.title}">`)
