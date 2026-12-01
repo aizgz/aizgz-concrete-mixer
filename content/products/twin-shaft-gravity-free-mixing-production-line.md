@@ -7,7 +7,7 @@ summary: Dry-mix production system arranged around a twin-shaft paddle
   gravity-free mixer, with pre-mixing, minor-ingredient dosing, finished-product
   storage, packing, dust collection and conveying equipment. Capacity and
   component specifications require project confirmation.
-image: /uploads/粘贴的图像.png.webp
+image: /uploads/微信图片_20261201003504_164_812.jpg
 specifications:
   supply_status: Available for Supply
   capacity: 3–5 tons/hour (indicative; not a guaranteed output)
