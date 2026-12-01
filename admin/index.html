@@ -20,16 +20,11 @@
         if (!response.ok) throw new Error('Runtime environment unavailable');
         const runtime = await response.json();
         const isProduction = runtime.environment === 'production' && runtime.branch === 'main';
-        const isApprovedPreview = runtime.environment === 'preview' && runtime.branch === 'admin/simplified-product-entry';
-        if (!isProduction && !isApprovedPreview) {
-          status.textContent = 'The content manager is disabled on this deployment. Only production main and the approved isolated CMS preview are allowed.';
+        if (!isProduction) {
+          status.textContent = 'The content manager is available only on the production website.';
           return;
         }
-        if (isApprovedPreview) {
-          status.textContent = 'Preview mode: product edits are saved only to the isolated cms-preview-content branch.';
-        } else {
-          status.textContent = 'Loading content manager…';
-        }
+        status.textContent = 'Loading content manager…';
         const script = document.createElement('script');
         script.src = 'https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js';
         script.async = true;
