@@ -1,5 +1,5 @@
 ---
-model: HJJ300–HJJ5000 (listed models)
+model: HJJ300–HJJ5000
 summary: Horizontal ribbon mixer with inner and outer spiral ribbons. The
   HJJ300–HJJ5000 models are available with different batch quantities and motor-power
   figures, 95% mixing uniformity and a 5–10 minute mixing time; model mapping
@@ -17,14 +17,14 @@ specifications:
 ---
 ## Product description
 
-This horizontal dry-powder mixer features a horizontal cylindrical body and inner and outer spiral ribbon elements. It is described as operating smoothly, with low noise, reliable quality and a long service life. The mixer is suitable for dry-mix mortar, tile adhesive, coatings, waterproofing materials, chemicals, ceramics and refractory materials.
+This horizontal dry-powder mixer features a horizontal cylindrical body and inner and outer spiral ribbon elements. The design supports stable operation and low-noise performance. Actual service life depends on materials, operating conditions and maintenance. The mixer is suitable for dry-mix mortar, tile adhesive, coatings, waterproofing materials, chemicals, ceramics and refractory materials.
 
 The body includes an access door for cleaning. A screw elevator or bucket elevator can also be configured according to the user's requirements.
 
 ## Features
 
 1. The clearance between the outer ribbon and the inner wall of the chamber can be adjusted; a cleaning door is provided.
-2. Fast mixing and high stated mixing uniformity.
+2. Fast mixing; a mixing uniformity of 95% is specified, subject to test conditions.
 3. The mixer is suitable for free-flowing materials as well as materials with poorer flowability or greater adhesion.
 4. The configuration can include liquid addition up to 10%; confirm the applicable material, process and limit before treating this as a technical specification.
 5. Service life, maintenance requirements and footprint depend on the selected configuration and operating conditions.
@@ -44,7 +44,7 @@ Additional technical values:
 - Mixing uniformity: 95%.
 - Mixing time: 5–10 minutes.
 
-The test method for the uniformity figure and the material and operating conditions for mixing time are not specified. Confirm these values for the selected model and material.
+The test method for the uniformity figure and the material and operating conditions for mixing time should be confirmed for the selected model and material.
 
 ## Applications and materials
 
