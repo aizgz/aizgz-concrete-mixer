@@ -4,8 +4,8 @@ url_slug: automatic-weighing-valve-bagging-machine
 category: Packaging Equipment
 catalog_visible: true
 summary: Automatic quantitative valve-bag packing equipment with rotor-type and
-  screw-type feeding options. Technical figures below are transcribed from the
-  product specifications and depend on material and configuration.
+  screw-type feeding options. Technical figures are indicative and depend on the
+  material and configuration.
 image: /uploads/3.jpeg
 specifications:
   supply_status: Available for Supply
@@ -21,9 +21,9 @@ specifications:
 
 Two valve-bag packing options are available: an impeller / rotor-type valve bag packer and a screw-type valve bag packer. The equipment is used for automatic quantitative packing of fine powder materials, including dry-mix mortar, putty powder and thermal-insulation mortar, as well as other materials with similar properties.
 
-The automatic weighing and quantitative valve-bag packing machine is described as comprising an automatic feeding system, weighing unit, bag-clamping unit, exhaust / return-air system and electrical control unit. The system is designed to that the operator inserts the bag and the machine automatically completes the subsequent packing process, reducing manual gate operation and bag handling.
+The automatic weighing and quantitative valve-bag packing machine comprises an automatic feeding system, weighing unit, bag-clamping unit, exhaust / return-air system and electrical control unit. The operator inserts the bag; the machine then completes the packing process automatically, reducing manual gate operation and bag handling.
 
-## Features and advantages available
+## Features and advantages
 
 1. High automation: an induction switch is used; opening, filling, weighing and bag release are described as automatic operations.
 2. Weighing control: the computer uses fast and slow feeding flow control.
@@ -31,7 +31,7 @@ The automatic weighing and quantitative valve-bag packing machine is described a
 4. Integrated electromechanical control: human-machine control supports parameter adjustment, data recording and storage.
 5. Multi-stage feeding: large, medium and small feeding rates are used to improve working speed.
 6. Enclosed dust-control construction: the design includes an overall enclosed, dust-resistant structure.
-7. Labour and working conditions: the specifications claims that automatic operation can save 3–4 workers and reduce manual workload. Actual labour requirements depend on the production process and plant configuration.
+7. Labour and working conditions: The equipment may that automatic operation can save 3–4 workers and reduce manual workload. Actual labour requirements depend on the production process and plant configuration.
 
 ## Technical parameters listed
 
@@ -55,4 +55,4 @@ Putty powder, plastering gypsum dry powder, dry-mix mortar, coloured cement, var
 
 ## Configuration
 
-The specifications marks the equipment as customizable. Feeding type, material characteristics and the required packing rate should be confirmed for the selected configuration.
+The equipment can be customized. Feeding type, material characteristics and the required packing rate should be confirmed for the selected configuration.
