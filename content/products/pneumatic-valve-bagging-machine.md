@@ -4,7 +4,7 @@ url_slug: pneumatic-valve-bagging-machine
 category: Packaging Equipment
 catalog_visible: true
 summary: Pneumatic valve-bag packing machine for free-flowing powders and
-  granular materials. specifications-listed bagging range is 10–50 kg; final
+  granular materials. listed bagging range is 10–50 kg; final
   electrical and throughput configuration requires confirmation.
 image: /uploads/粘贴的图像-3-.png
 specifications:
@@ -50,4 +50,4 @@ Dry-mix mortar, cement, putty powder, vitrified microbeads, dried sand and inorg
 
 ## Items requiring confirmation
 
-The configuration includes AC 220 V, 50 Hz, three-phase power; confirm this electrical configuration with the supplier. The specifications also lists a maximum of 12 t/h without identifying the corresponding number of spouts or machine configuration. Confirm the applicable configuration before treating this figure as a guaranteed capacity.
+The stated electrical supply is AC 220 V, 50 Hz, three-phase; confirm this configuration with the supplier. A maximum output of 12 t/h is stated, but the corresponding number of spouts and machine configuration are not specified. Confirm the applicable configuration before treating this figure as a guaranteed capacity. Confirm the applicable configuration before treating this figure as a guaranteed capacity.
