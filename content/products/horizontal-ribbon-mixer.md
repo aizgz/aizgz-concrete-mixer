@@ -1,7 +1,7 @@
 ---
 model: HJJ300–HJJ5000 (listed models)
 summary: Horizontal ribbon mixer with inner and outer spiral ribbons. The
-  product specifications lists HJJ300–HJJ5000 models, batch quantities, motor-power
+  HJJ300–HJJ5000 models are available with different batch quantities and motor-power
   figures, 95% mixing uniformity and a 5–10 minute mixing time; model mapping
   and test conditions should be confirmed.
 catalog_visible: true
@@ -21,13 +21,13 @@ This horizontal dry-powder mixer features a horizontal cylindrical body and inne
 
 The body includes an access door for cleaning. A screw elevator or bucket elevator can also be configured according to the user's requirements.
 
-## Features available
+## Features
 
 1. The clearance between the outer ribbon and the inner wall of the chamber can be adjusted; a cleaning door is provided.
 2. Fast mixing and high stated mixing uniformity.
-3. The design includes suitability for free-flowing materials as well as materials with poorer flowability or greater adhesion.
+3. The mixer is suitable for free-flowing materials as well as materials with poorer flowability or greater adhesion.
 4. The configuration can include liquid addition up to 10%; confirm the applicable material, process and limit before treating this as a technical specification.
-5. Long service life, convenient maintenance and a relatively small footprint are claimed in the specifications.
+5. Service life, maintenance requirements and footprint depend on the selected configuration and operating conditions.
 
 ## Models and technical values listed
 
@@ -48,8 +48,8 @@ The available specifications do not specify the test method for the uniformity f
 
 ## Applications and materials
 
-Dry-mix mortar, tile adhesive, coatings, waterproofing materials, chemical materials, ceramics and refractory materials. The specifications also mentions internal and external wall thermal-insulation dry mortar.
+Dry-mix mortar, tile adhesive, coatings, waterproofing materials, chemical materials, ceramics and refractory materials. Applications also include dry mortar for internal and external wall thermal insulation.
 
 ## Configuration notes
 
-The configuration supports different ribbon arrangements and optional scrapers, and mentions screw or bucket elevator feeding. Confirm the selected ribbon arrangement, cleaning access, liquid-addition requirement and elevator configuration for the intended material.
+The mixer can be supplied with different ribbon arrangements, optional scrapers, and screw or bucket elevator feeding. Confirm the selected ribbon arrangement, cleaning access, liquid-addition requirement and elevator configuration for the intended material.
