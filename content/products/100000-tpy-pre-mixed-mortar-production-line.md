@@ -9,7 +9,7 @@ summary: Annual 100,000-ton dry-mix mortar plant with mixing, storage,
 image: /uploads/40f0c731-d040-4be0-95d1-1bade4e26660.png
 specifications:
   supply_status: Available for Supply
-  capacity: 100,000 tons/year (nominal capacity; project basis to confirm)
+  capacity: 100,000 tons/year (nominal capacity; final output depends on project configuration and operating conditions)
 ---
 ## Product description
 
