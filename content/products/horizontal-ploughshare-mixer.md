@@ -1,7 +1,7 @@
 ---
 model: LDH-0.1 to LDH-4 (listed model series; model-to-capacity mapping to confirm)
 summary: Horizontal ploughshare mixer with plough blades, optional high-speed
-  choppers, liquid-spray assembly and discharge valve. The LDH series covers the listed batch sizes. Confirm the model-to-capacity mapping and motor options with the supplier.
+  choppers, liquid-spray assembly and discharge valve. The LDH series covers the batch sizes shown below. Confirm the model-to-capacity mapping and motor options with the supplier.
 catalog_visible: true
 title: Horizontal Ploughshare Mixer
 url_slug: horizontal-ploughshare-mixer
@@ -44,7 +44,7 @@ This horizontal ploughshare mixer consists of a drive assembly, horizontal cylin
 | LDH-3 | 1,200–1,800 kg |
 | LDH-4 | 1,600–2,400 kg |
 
-The model and batch-quantity values are presented in the listed table order. Confirm the exact model-to-capacity mapping with the supplier.
+The model and batch-quantity values are presented in the table order. Confirm the exact model-to-capacity mapping with the supplier.
 
 ## Other technical values in the technical table
 
