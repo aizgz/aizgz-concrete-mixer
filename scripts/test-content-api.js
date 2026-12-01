@@ -29,12 +29,10 @@ async function request(method = 'GET', collection = '') {
 try {
   process.chdir(temporaryDirectory);
 
-  for (const collection of ['products', 'cases']) {
-    await mkdir(path.join('content', collection), { recursive: true });
-    await writeFile(path.join('content', collection, 'zeta.md'), '# Zeta\n');
-    await writeFile(path.join('content', collection, 'Alpha.MD'), '# Alpha\n');
-    await writeFile(path.join('content', collection, 'notes.txt'), 'not markdown');
-  }
+  await mkdir(path.join('content', 'products'), { recursive: true });
+  await writeFile(path.join('content', 'products', 'zeta.md'), '# Zeta\n');
+  await writeFile(path.join('content', 'products', 'Alpha.MD'), '# Alpha\n');
+  await writeFile(path.join('content', 'products', 'notes.txt'), 'not markdown');
 
   await mkdir(path.join('content', 'settings'), { recursive: true });
   await writeFile(path.join('content', 'settings', 'general.json'),
@@ -47,10 +45,6 @@ try {
   assert.equal(products.headers['cache-control'], 'public, max-age=60, stale-while-revalidate=300');
   assert.equal(products.headers['x-content-type-options'], 'nosniff');
 
-  const cases = await request('GET', 'cases');
-  assert.equal(cases.statusCode, 200);
-  assert.equal(cases.body.files.length, 2);
-
   const missingDirectory = await request('GET', 'videos');
   assert.equal(missingDirectory.statusCode, 200);
   assert.deepEqual(missingDirectory.body, { files: [] });
@@ -59,9 +53,11 @@ try {
   assert.equal(settings.statusCode, 200);
   assert.deepEqual(settings.body.settings, { brand_name: 'AIZGZ', contact_email: 'aimr@qq.com' });
 
-  const unsupported = await request('GET', '../settings');
-  assert.equal(unsupported.statusCode, 400);
-  assert.deepEqual(unsupported.body, { error: 'Unsupported content collection' });
+  for (const unsupportedCollection of ['cases', '../settings']) {
+    const unsupported = await request('GET', unsupportedCollection);
+    assert.equal(unsupported.statusCode, 400);
+    assert.deepEqual(unsupported.body, { error: 'Unsupported content collection' });
+  }
 
   const wrongMethod = await request('POST', 'products');
   assert.equal(wrongMethod.statusCode, 405);
@@ -74,7 +70,7 @@ try {
   assert.deepEqual(invalidSettings.body, { error: 'Site settings are unavailable' });
   assert.equal(JSON.stringify(invalidSettings.body).includes(temporaryDirectory), false);
 
-  console.log('Content API regression checks passed: allowed collections, sorting/filtering, settings, missing directories, unsupported collections, methods, headers, and error handling. No network requests were made.');
+  console.log('Content API regression checks passed: active collections, sorting/filtering, settings, missing directories, unsupported collections, methods, headers, and error handling. No network requests were made.');
 } finally {
   process.chdir(originalDirectory);
   await rm(temporaryDirectory, { recursive: true, force: true });
