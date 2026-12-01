@@ -207,7 +207,6 @@ const expectedStructuredSpecs = {
   'compact-standalone-dry-mortar-production-line': ['10–20 tons/day', '1 ton/batch'],
   'horizontal-ploughshare-mixer': ['LDH-0.1 to LDH-4', '40–2,400 kg/batch'],
   'horizontal-ribbon-mixer': ['HJJ300–HJJ5000', '300–5,000 kg/batch'],
-  'pneumatic-valve-bagging-machine': ['10–50 kg', '3–6 bags/min', '0.4–0.8 MPa'],
   'twin-shaft-gravity-free-mixing-production-line': ['3–5 tons/hour', '18.5 kW main drive']
 };
 const productGroups = new Map();
@@ -226,6 +225,11 @@ for (const page of pages) {
     for (const value of expectedStructuredSpecs[page.slug]) {
       assert.ok(html.includes(value), page.file + ': structured key specification "' + value + '" must be rendered from product data');
     }
+  }
+  if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
+    assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
+    assert.ok(!html.includes('0.4–0.8 MPa') && !html.includes('0.7 m³/min'), page.file + ': pneumatic air specifications must not be shown for the ultrasonic product');
+    assert.ok(html.includes('require confirmation'), page.file + ': unverified ultrasonic specifications must be clearly marked as pending');
   }
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
