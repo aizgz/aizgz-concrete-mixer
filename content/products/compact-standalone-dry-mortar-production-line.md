@@ -19,16 +19,16 @@ specifications:
 
 This compact production line consists mainly of a gravity-free mixer, dry-powder finished-product bin, secondary elevator and a dedicated elevator for the mixer.
 
-This arrangement requires relatively low initial investment and being suitable for an early-stage operation. It also explicitly notes that the line has lower output than a larger automated plant, requires substantial manual labour and can have a dusty working environment.
+This compact layout is intended for small-scale or early-stage production. Compared with a larger automated plant, it has a lower output and relies more on manual operation. A suitable dust-collection arrangement should be included in the project design.
 
 ## Features and indicative figures
 
 - Small initial investment; described as suitable for individual or small-scale investors.
-- Compact footprint; stated overall height is less than 3 metres, with A building with an overall height below 3 metres is mentioned; site suitability and local building requirements must be checked independently. Site suitability and local building requirements must be checked independently.
+- Compact layout; the stated overall height is below 3 metres. Confirm the actual equipment height, building clearance and site requirements during project planning.
 - Simple operation; the stated operating crew is 2–3 people.
 - Batch quantity: 1 ton per batch.
 - Stated daily output: 10–20 tons/day.
-- Maintenance frequency depends on operating conditions; no maintenance data is available.
+- Maintenance intervals depend on operating conditions and the selected equipment.
 
 ## Main equipment
 
