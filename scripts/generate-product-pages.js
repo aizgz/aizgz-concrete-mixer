@@ -245,9 +245,14 @@ function renderSpecs(meta, language) {
     .map(([key, label]) => {
       let value = meta[key];
       if (key === 'category') value = CATEGORY_LABELS[language]?.[value] || value;
-      if (key === 'supply_status' && language === 'es') value = 'Disponible para suministro';
-      if (key === 'supply_status' && language === 'ar') value = 'متاح للتوريد';
-      if (key === 'supply_status' && language === 'ru') value = 'Доступно для поставки';
+      if (key === 'supply_status') {
+        const supplyStatusValues = {
+          'Available for Supply': { es: 'Disponible para suministro', ar: 'متاح للتوريد', ru: 'Доступно для поставки' },
+          'Sourcing on Request': { es: 'Suministro bajo solicitud', ar: 'التوريد حسب الطلب', ru: 'Поставка по запросу' },
+          'Temporarily Unavailable': { es: 'No disponible temporalmente', ar: 'غير متاح مؤقتًا', ru: 'Временно недоступно' }
+        };
+        value = supplyStatusValues[String(value).trim()]?.[language] || value;
+      }
       return '<div class="spec"><dt>' + escapeHtml(labels[key] || label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
     }).join('\n');
 }
