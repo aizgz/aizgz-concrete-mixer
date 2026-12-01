@@ -42,7 +42,7 @@ async function loadBundledFallback(collection) {
     return { settings: JSON.parse(raw) };
   }
   const directory = path.join(process.cwd(), 'content', collection);
-  const names = (await readdir(directory)).filter((name) => /\\.md$/i.test(name)).sort();
+  const names = (await readdir(directory)).filter((name) => /\.md$/i.test(name)).sort();
   const files = await Promise.all(names.map(async (name) => ({
     name,
     content: await readFile(path.join(directory, name), 'utf8')
