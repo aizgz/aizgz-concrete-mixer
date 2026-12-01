@@ -1,53 +1,52 @@
 ---
-model: 165, 219, 273, 325, 426
-summary: Screw conveyor for horizontal or inclined transport of powder, granular and small lump materials. Five model sizes are listed; confirm the selected model, conveying capacity and operating conditions.
+model: LSY140, LSY200, LSY250, LSY300
+summary: Screw conveyor for horizontal or inclined transport of powder, granular and small lump materials. Four LSY models are listed with conveying capacities from 20 to 110 t/h.
 catalog_visible: true
 title: Screw Conveyor
 url_slug: screw-conveyor
 category: Material Handling Equipment
 specifications:
-  conveying_angle: 0–60°
-  maximum_length: 12 m
-  motor_power: 2.2–22 kW (model-dependent; see technical table)
+  working_angle: ≤45°
+  conveying_capacity: 20–110 t/h (model-dependent)
+  conveying_length: 4.5–12 m (model-dependent)
+  screw_speed: 155–300 r/min (model-dependent)
 ---
 ## Product description
 
-The screw conveyor is used to move powder, granular and small lump materials through a trough by means of a rotating screw. It can be arranged for horizontal or inclined conveying. The supplied reference describes a compact cross-section, simple structure, good sealing and reliable operation. Intermediate feeding and discharge can be arranged, and the conveying direction can be reversed or configured for discharge in two directions.
+The screw conveyor moves powder, granular materials and small lump materials through a trough using a rotating screw. It is used in concrete batching plants, dry mortar mixing plants, asphalt mixing plants and other industries. The reference describes standardized design and automated production.
 
-Depending on the equipment configuration, the conveying process may also be combined with mixing, heating or cooling operations. Material flow can be adjusted by discharge gates.
+The equipment can be arranged for horizontal or inclined conveying. Intermediate feeding and discharge can be provided, and the conveying direction can be reversed or configured for discharge in two directions. Material flow can be adjusted by discharge gates. Depending on the selected configuration, conveying may also be combined with mixing, heating or cooling operations.
 
-## Model range and technical specifications
+## LSY model range and technical specifications
 
-| Parameter | 165 | 219 | 273 | 325 | 426 |
-|---|---:|---:|---:|---:|---:|
-| Screw diameter (mm) | 140 | 190 | 250 | 290 | 390 |
-| Outer tube diameter (mm) | 165 | 219 | 273 | 325 | 426 |
-| Permitted inclination (°) | 0–60 | 0–60 | 0–60 | 0–60 | 0–60 |
-| Maximum length (m) | 12 | 12 | 12 | 12 | 12 |
-| Maximum capacity (T; time basis not specified) | 10 | 30 | 50 | 80 | 110 |
-| Motor power (kW) | 2.2–15 | 2.2–22 | 3–22 | 5.5–22 | 5.5–22 |
-| Outer tube thickness (mm) | 3–8 | 3–8 | 3–8 | 4–8 | 4–8 |
-| Screw flight thickness (mm) | 2–20 | 2–20 | 3–20 | 3–20 | 3–20 |
-| Gear reducer ratio | 1:5 | 1:5 | 1:7 | 1:10 | 1:10 |
-| Rotational speed (rpm) | 288 | 288 | 205 | 144 | 144 |
+| Parameter | LSY140 | LSY200 | LSY250 | LSY300 |
+|---|---:|---:|---:|---:|
+| Nominal screw diameter (mm) | 140 | 190 | 240 | 290 |
+| Available conveying lengths (m) | 4.5, 6, 9 | 4.5, 6, 9, 12 | 6, 9, 12 | 6, 9, 12 |
+| Screw speed (r/min) | 300 | 300 (216) | 216 | 155 |
+| Outer shell diameter (mm) | 168 | 219 | 273 | 325 |
+| Maximum working angle | ≤45° | ≤45° | ≤45° | ≤45° |
+| Theoretical conveying capacity (t/h) | 20 | 40 | 80 | 110 |
+| Motor model(s) listed in reference | Y132S-4 / Y112M-4 | Y132M-4 / Y160M-4 | Y160L-4 / Y160M-4 | Y180M-4 / Y180L-4 |
+| Motor power (kW) | 5.5 | 7.5 / 11 | 15 / 11 | 18.5 / 22 |
 
-The reference image also lists conveying rates of 15 t/h for model 165, 30 t/h for 219, 50 t/h for 273 and 80 t/h for 325. A conveying rate for model 426 is not stated. These rates are kept separate from the table's “maximum capacity (T)” values because the time basis of that table row is not specified. Confirm the applicable capacity for the selected model and material.
+The source lists the LSY200 screw speed as “300 [216]”; it is shown here as “300 (216)” without assigning the two values to a particular configuration. Motor model and power options are reproduced as listed in the source. Confirm the selected motor configuration, conveying length and operating conditions when requesting a quotation.
 
-The reference notes that specific model configurations can be customized according to requirements.
+The capacities above are identified in the source as theoretical conveying capacities. Continuous and stable material flow is required to achieve the stated theoretical capacity.
 
 ## Features
 
-- Compact cross-section and simple construction.
-- Sealed conveying arrangement and reliable operation when correctly installed and maintained.
-- Intermediate material feeding and discharge can be arranged.
+- Standardized design and automated production.
+- Compact construction with a sealed conveying arrangement.
+- Intermediate feeding and discharge can be arranged.
 - Conveying direction can be reversed; two-way conveying may also be configured.
 - Material flow can be adjusted using discharge gates.
 - Mixing, heating or cooling may be combined with conveying where the selected process and configuration support it.
 
 ## Applications and material suitability
 
-Screw conveyors are used in building materials, chemical processing, power generation, metallurgy, coal and grain handling. The supplied reference lists horizontal or inclined conveying of powder, granular and small lump materials, including coal, ash, slag, cement and grain. The stated material temperature limit is below 200°C.
+Screw conveyors are used in concrete batching plants, dry mortar mixing plants, asphalt mixing plants and other industrial applications. They are suitable for conveying powder, granular and small lump materials.
 
-The reference advises against conveying materials that are perishable, highly viscous, prone to caking or oversized. It also notes that material breakage, wear of the screw and trough, and relatively high power consumption may occur during conveying. Maintain the trough seal and an appropriate clearance between the screw and trough during operation.
+The supplied product information advises against conveying materials that are perishable, highly viscous, prone to caking or oversized. It also notes that material breakage, wear of the screw and trough, and relatively high power consumption may occur during conveying. Maintain the trough seal and an appropriate clearance between the screw and trough during operation.
 
-Confirm the material properties, conveying distance, inclination, required throughput, temperature and selected model before finalizing the configuration.
+Confirm the material properties, conveying distance, installation angle, required throughput and selected model before finalizing the configuration.
