@@ -8,7 +8,7 @@ catalog_visible: true
 title: Horizontal Ploughshare Mixer
 url_slug: horizontal-ploughshare-mixer
 category: Mixing & Blending Equipment
-image: /uploads/微信图片_20261030041029_70_812.jpg
+image: /uploads/粘贴的图像-2-.png
 specifications:
   supply_status: Available for Supply
   batch_quantity: 40–2,400 kg/batch across listed models (confirm selected model mapping)
