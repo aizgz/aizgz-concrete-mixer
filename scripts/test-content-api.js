@@ -87,8 +87,11 @@ try {
 
   globalThis.fetch = async () => ({ ok: false, status: 503 });
   const unavailable = await request('GET', 'products');
-  assert.equal(unavailable.statusCode, 503);
+  assert.equal(unavailable.statusCode, 200);
   assert.equal(unavailable.headers['cache-control'], 'no-store, max-age=0');
+  assert.equal(unavailable.headers['x-content-source'], 'deployment-fallback');
+  assert.equal(unavailable.body.source, 'deployment-fallback');
+  assert.ok(Array.isArray(unavailable.body.files));
 
   console.log('Live content API checks passed: current Git tree, dynamic product/video/settings reads, revision metadata, cache policy, unsupported collections, methods, and upstream failures.');
 } finally {
