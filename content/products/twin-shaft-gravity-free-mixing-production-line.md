@@ -1,5 +1,5 @@
 ---
-title: Twin-Shaft Gravity-Free Mixing Production Line
+title: Twin-Shaft Mixer
 url_slug: twin-shaft-gravity-free-mixing-production-line
 category: Dry Mortar Production Systems
 catalog_visible: true
