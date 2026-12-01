@@ -65,11 +65,14 @@ export default async function handler(req,res){
  const slug=String(req.query.slug||''),language=String(req.query.language||'en');
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!LANG[language])return res.status(400).send('Invalid product route');
  try{
-  const [live,template,translationsText]=await Promise.all([loadProducts(),readFile(path.join(process.cwd(),'templates','product.html'),'utf8'),readFile(path.join(process.cwd(),'content','product-translations.json'),'utf8')]);
+  const [live,template]=await Promise.all([loadProducts(),readFile(path.join(process.cwd(),'templates','product.html'),'utf8')]);
+  const translationsResponse=await fetch('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/content/product-translations.json?v='+live.revision);
+  if(!translationsResponse.ok)throw new Error('Product translations unavailable');
+  const translations=await translationsResponse.json();
   const file=live.files.find(x=>x.slug===slug);if(!file)return res.status(404).send('Product not found');
   const parsed=parseDoc(file.source),meta={...parsed.meta,...(parsed.meta.specifications||{})};
   if(meta.catalog_visible===false)return res.status(404).send('Product not found');
-  const translations=JSON.parse(translationsText),t=language==='en'?null:translations[slug]?.[language];
+  const t=language==='en'?null:translations[slug]?.[language];
   if(language!=='en'&&(!t?.title||!t?.summary||!t?.body))return res.status(404).send('Product translation not found');
   const available=['en',...['es','ar','ru'].filter(l=>translations[slug]?.[l]?.title&&translations[slug]?.[l]?.summary&&translations[slug]?.[l]?.body)];
   const cfg=LANG[language],title=String(language==='en'?meta.title:t.title),body=language==='en'?parsed.body:t.body;
