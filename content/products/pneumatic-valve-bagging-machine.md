@@ -50,4 +50,4 @@ Dry-mix mortar, cement, putty powder, vitrified microbeads, dried sand and inorg
 
 ## Items requiring confirmation
 
-The stated electrical supply is AC 220 V, 50 Hz, three-phase; confirm this configuration with the supplier. A maximum output of 12 t/h is stated, but the corresponding number of spouts and machine configuration are not specified. Confirm the applicable configuration before treating this figure as a guaranteed capacity. Confirm the applicable configuration before treating this figure as a guaranteed capacity.
+The stated electrical supply is AC 220 V, 50 Hz, three-phase; confirm this configuration with the supplier. A maximum output of 12 t/h is stated, but the corresponding number of spouts and machine configuration are not specified. Confirm the applicable configuration before treating this figure as a guaranteed capacity.
