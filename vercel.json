@@ -19,10 +19,10 @@
       "includeFiles": "content/**"
     },
     "api/product-page.js": {
-      "includeFiles": "{templates/**,content/**}"
+      "includeFiles": "templates/product.html"
     },
     "api/product-sitemap.js": {
-      "includeFiles": "{content/**,sitemap.xml}"
+      "includeFiles": "sitemap.xml"
     },
     "api/cms-config.js": {
       "includeFiles": "admin/config.yml"
