@@ -44,11 +44,11 @@ This horizontal ploughshare mixer consists of a drive assembly, horizontal cylin
 | LDH-3 | 1,200–1,800 kg |
 | LDH-4 | 1,600–2,400 kg |
 
-The model and batch-quantity values are presented in the table order. Confirm the exact model-to-capacity mapping with the supplier.
+Confirm the exact model-to-capacity mapping with the supplier.
 
 ## Other technical values in the technical table
 
-The technical table also contains main-shaft motor power, chopper motor quantity / power and equipment weight. However, some motor and weight values cannot be reliably mapped to individual models and require supplier confirmation. They are intentionally not presented as confirmed model specifications.
+Main-shaft motor power, chopper motor configuration and equipment weight vary by model. Confirm these specifications for the selected model.
 
 ## Applications
 
