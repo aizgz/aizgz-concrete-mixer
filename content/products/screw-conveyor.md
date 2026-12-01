@@ -1,10 +1,13 @@
 ---
 model: LSY140, LSY200, LSY250, LSY300
-summary: Screw conveyor for horizontal or inclined transport of powder, granular and small lump materials. Four LSY models are listed with conveying capacities from 20 to 110 t/h.
+summary: Screw conveyor for horizontal or inclined transport of powder, granular
+  and small lump materials. Four LSY models are listed with conveying capacities
+  from 20 to 110 t/h.
 catalog_visible: true
 title: Screw Conveyor
 url_slug: screw-conveyor
 category: Material Handling Equipment
+image: /uploads/industrial-screw-conveyor-specifications.png
 specifications:
   working_angle: ≤45°
   conveying_capacity: 20–110 t/h (model-dependent)
