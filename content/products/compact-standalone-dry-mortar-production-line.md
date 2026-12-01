@@ -5,7 +5,7 @@ category: Dry Mortar Production Systems
 catalog_visible: true
 summary: Compact dry-mortar line built around a gravity-free mixer,
   finished-product bin and lifting equipment. This compact layout is designed for a relatively small
-  initial investment, with a 1-ton batch and a stated daily
+  initial investment, with a 1-ton batch and an indicative daily
   output of 10–20 tons.
 image: /uploads/h9bf60311c3754cdb9f8195497219aa43t.png_300x300.avif
 specifications:
@@ -23,11 +23,11 @@ This compact layout is intended for small-scale or early-stage production. Compa
 
 ## Features and indicative figures
 
-- Small initial investment; described as suitable for individual or small-scale investors.
+- Compact layout intended for small-scale or early-stage production.
 - Compact layout; the stated overall height is below 3 metres. Confirm the actual equipment height, building clearance and site requirements during project planning.
-- Simple operation; the stated operating crew is 2–3 people.
+- Simple operation; an indicative operating crew is 2–3 people.
 - Batch quantity: 1 ton per batch.
-- Stated daily output: 10–20 tons/day.
+- Indicative daily output: 10–20 tons/day.
 - Maintenance intervals depend on operating conditions and the selected equipment.
 
 ## Main equipment
@@ -43,4 +43,4 @@ Applications include masonry mortar, plastering mortar, thermal-insulation morta
 
 ## Project notes
 
-The available specifications do not provide the mixer model, motor power, detailed conveying capacity, dust-collection configuration, packing arrangement or a complete electrical specification. These details should be defined according to the intended product, target output and site conditions.
+The mixer model, motor power, conveying capacity, dust-collection arrangement, packing system and electrical specification are selected according to the intended product, target output and site conditions.
