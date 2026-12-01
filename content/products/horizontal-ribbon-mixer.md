@@ -29,7 +29,7 @@ The body includes an access door for cleaning. A screw elevator or bucket elevat
 4. The configuration can include liquid addition up to 10%; confirm the applicable material, process and limit before treating this as a technical specification.
 5. Service life, maintenance requirements and footprint depend on the selected configuration and operating conditions.
 
-## Models and technical values listed
+## Models and technical specifications
 
 | Model | Main motor power | Screw elevator power | Batch quantity |
 |---|---:|---:|---:|
@@ -39,12 +39,12 @@ The body includes an access door for cleaning. A screw elevator or bucket elevat
 | HJJ2000 | 11 kW | 4.0 kW | 2,000 kg |
 | HJJ5000 | 18.5 kW | 4.0 kW | 5,000 kg |
 
-Additional values listed in the same technical table:
+Additional technical values:
 
 - Mixing uniformity: 95%.
 - Mixing time: 5–10 minutes.
 
-The available specifications do not specify the test method for the uniformity figure or the material and operating conditions for the mixing time. Confirm these values for the selected model and material.
+The test method for the uniformity figure and the material and operating conditions for mixing time are not specified. Confirm these values for the selected model and material. Confirm these values for the selected model and material.
 
 ## Applications and materials
 
