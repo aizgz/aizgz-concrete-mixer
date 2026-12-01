@@ -9,17 +9,16 @@ async function liveProducts(){
  if(!r.ok)throw new Error('GitHub tree HTTP '+r.status);
  const tree=await r.json();if(!Array.isArray(tree.tree)||tree.truncated)throw new Error('Invalid GitHub content tree');
  const revision=tree.sha,prefix='content/products/';
- return tree.tree.filter(x=>x.type==='blob'&&x.path.startsWith(prefix)&&/\.md$/i.test(x.path)).map(x=>({slug:path.basename(x.path,'.md'),file:x.path,sha:revision}));
+ return {revision,products:tree.tree.filter(x=>x.type==='blob'&&x.path.startsWith(prefix)&&/\.md$/i.test(x.path)).map(x=>({slug:path.basename(x.path,'.md'),file:x.path,sha:revision}))};
 }
 export default async function handler(req,res){
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).send('Method not allowed');}
  try{
-  const [products,translationsText,oldSitemap]=await Promise.all([
-   liveProducts(),
-   readFile(path.join(process.cwd(),'content','product-translations.json'),'utf8'),
-   readFile(path.join(process.cwd(),'sitemap.xml'),'utf8')
-  ]);
-  const translations=JSON.parse(translationsText);
+  const [live,oldSitemap]=await Promise.all([liveProducts(),readFile(path.join(process.cwd(),'sitemap.xml'),'utf8')]);
+  const translationsResponse=await fetch('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/content/product-translations.json?v='+live.revision);
+  if(!translationsResponse.ok)throw new Error('Product translations unavailable');
+  const translations=await translationsResponse.json();
+  const products=live.products;
   const staticEntries=[...oldSitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]).filter(entry=>!/<loc>[^<]*\/products\/[^<]*<\/loc>/.test(entry));
   const productEntries=[];
   for(const p of products){
@@ -28,7 +27,6 @@ export default async function handler(req,res){
    const source=await raw.text();
    if(/^catalog_visible:\s*false\s*$/m.test(source))continue;
    const available=['en',...['es','ar','ru'].filter(l=>translations[p.slug]?.[l]?.title&&translations[p.slug]?.[l]?.summary&&translations[p.slug]?.[l]?.body)];
-   if(available.length!==4)continue;
    const alternates=available.map(l=>({lang:l==='en'?'en':l,url:SITE+(l==='en'?'':'/'+l)+'/products/'+p.slug+'/'}));
    alternates.push({lang:'x-default',url:SITE+'/products/'+p.slug+'/'});
    for(const l of available){
