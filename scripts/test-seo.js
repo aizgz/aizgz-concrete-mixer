@@ -62,11 +62,6 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
   assert.equal(canonical, SITE_URL + route, file + ': homepage canonical must match its language route');
   assert.match(html, new RegExp('<html lang="' + language + '"' + (language === 'ar' ? ' dir="rtl"' : '')), file + ': homepage language and direction must be correct');
   if (language !== 'en') {
-  if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
-    assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
-    assert.ok(!html.includes('0.4–0.8 MPa') && !html.includes('0.7 m³/min'), page.file + ': pneumatic air specifications must not be shown for the ultrasonic product');
-    assert.ok(html.includes('require confirmation'), page.file + ': unverified ultrasonic specifications must be clearly marked as pending');
-  }
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
     const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
     const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1] || '';
@@ -230,6 +225,11 @@ for (const page of pages) {
     for (const value of expectedStructuredSpecs[page.slug]) {
       assert.ok(html.includes(value), page.file + ': structured key specification "' + value + '" must be rendered from product data');
     }
+  }
+  if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
+    assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
+    assert.ok(!html.includes('0.4–0.8 MPa') && !html.includes('0.7 m³/min'), page.file + ': pneumatic air specifications must not be shown for the ultrasonic product');
+    assert.ok(html.includes('require confirmation'), page.file + ': unverified ultrasonic specifications must be clearly marked as pending');
   }
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
