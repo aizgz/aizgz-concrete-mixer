@@ -46,7 +46,9 @@ assert.ok(homepage.includes('<link rel="canonical" href="' + SITE_URL + '/">'), 
 
 const pages = await collectProductPages();
 assert.ok(pages.length > 0, 'Build must generate product detail pages');
-assert.equal(pages.length, 44, 'Build must generate 8 current products in four languages plus 12 archived English URLs');
+assert.equal(pages.length, 32, 'Build must generate exactly 8 active products in four languages');
+const contentDirectories = await readdir(path.join(ROOT, 'content'), { withFileTypes: true });
+assert.ok(!contentDirectories.some((entry) => ['product-archive', 'product-review'].includes(entry.name)), 'Obsolete archive and review directories must not remain');
 const productTranslations = JSON.parse(await readFile(path.join(ROOT, 'content', 'product-translations.json'), 'utf8'));
 assert.equal(Object.keys(productTranslations).length, 8, 'All eight current products must have translation records');
 

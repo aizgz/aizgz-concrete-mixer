@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { escapeHtml } from './lib/html.js';
 import { fileURLToPath } from 'node:url';
@@ -261,27 +261,27 @@ async function main() {
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const translations = JSON.parse(await readFile(TRANSLATIONS_PATH, 'utf8'));
   const files = (await readdir(PRODUCTS_DIR)).filter((name) => name.toLowerCase().endsWith('.md')).sort();
-  const archiveDir = path.join(ROOT, 'content', 'product-archive');
-  let archivedFiles = [];
-  try { archivedFiles = (await readdir(archiveDir)).filter((name) => name.toLowerCase().endsWith('.md')).sort(); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  // Product detail routes are build artifacts; clear them first so removed products cannot leave stale pages.
+  for (const language of Object.keys(LANGUAGES)) {
+    const outputDir = language === 'en'
+      ? path.join(ROOT, 'products')
+      : path.join(ROOT, language, 'products');
+    await rm(outputDir, { recursive: true, force: true });
+  }
   const products = [];
   const seenSlugs = new Set();
-  for (const [directory, names, archived] of [[PRODUCTS_DIR, files, false], [archiveDir, archivedFiles, true]]) {
-   for (const filename of names) {
-    const source = await readFile(path.join(directory, filename), 'utf8');
+  for (const filename of files) {
+    const source = await readFile(path.join(PRODUCTS_DIR, filename), 'utf8');
     const { data: parsedMeta, body: englishBody } = parseFrontMatter(source, filename);
     // Support the simplified CMS nested specifications object while retaining legacy flat front matter.
     const meta = { ...parsedMeta, ...(parsedMeta.specifications && typeof parsedMeta.specifications === 'object' ? parsedMeta.specifications : {}) };
     delete meta.specifications;
-    if (archived) meta.catalog_visible = false;
     const slug = String(meta.url_slug || '').trim();
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`${filename}: invalid or missing url_slug "${slug}"`);
     if (seenSlugs.has(slug)) throw new Error(`Duplicate product url_slug: ${slug}`);
     seenSlugs.add(slug);
     if (!String(meta.title || '').trim() || !englishBody.trim()) throw new Error(`${filename}: English title and body are required`);
-    products.push({ meta, slug, englishBody, archived });
-   }
+    products.push({ meta, slug, englishBody });
   }
 
   let pageCount = 0;
@@ -299,9 +299,9 @@ async function main() {
     loc: `${SITE_URL}${route}`,
     alternates: homepageAlternates
   }));
-  for (const { meta, slug, englishBody, archived } of products) {
+  for (const { meta, slug, englishBody } of products) {
     const available = ['en', ...['es', 'ar', 'ru'].filter((language) => String(translations[slug]?.[language]?.title || '').trim() && String(translations[slug]?.[language]?.summary || '').trim() && String(translations[slug]?.[language]?.body || '').trim())];
-    if (!archived && available.length !== 4) throw new Error(slug + ': complete es/ar/ru translations are required');
+    if (available.length !== 4) throw new Error(slug + ': complete es/ar/ru translations are required');
     for (const language of available) {
       const config = LANGUAGES[language];
       const localized = language === 'en' ? null : translations[slug][language];
