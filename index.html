@@ -1098,14 +1098,15 @@ const REPO_OWNER = 'aizgz';
           ru: 'Статус поставки'
         };
         const statusValues = {
-          en: 'Available for Supply',
-          es: 'Disponible para suministro',
-          ar: 'متاح للتوريد',
-          ru: 'Доступно для поставки'
+          'Available for Supply': { en: 'Available for Supply', es: 'Disponible para suministro', ar: 'متاح للتوريد', ru: 'Доступно для поставки' },
+          'Sourcing on Request': { en: 'Sourcing on Request', es: 'Suministro bajo solicitud', ar: 'التوريد حسب الطلب', ru: 'Поставка по запросу' },
+          'Temporarily Unavailable': { en: 'Temporarily Unavailable', es: 'No disponible temporalmente', ar: 'غير متاح مؤقتًا', ru: 'Временно недоступно' }
         };
         const status = document.createElement('p');
         status.className = 'mt-2 text-xs font-semibold text-slate-600';
-        status.textContent = (statusLabels[productLanguage] || statusLabels.en) + ': ' + (statusValues[productLanguage] || meta.supply_status);
+        const sourceStatus = String(meta.supply_status).trim();
+        const localizedStatus = statusValues[sourceStatus]?.[productLanguage] || sourceStatus;
+        status.textContent = (statusLabels[productLanguage] || statusLabels.en) + ': ' + localizedStatus;
         content.appendChild(status);
       }
       upper.appendChild(content);
