@@ -11,9 +11,9 @@ image: /uploads/gemini_generated_image_pwq7gypwq7gypwq7.jpeg
 specifications:
   supply_status: Available for Supply
   capacity: 300,000 tons/year nominal; approximately 40–60 tons/hour
-    (indicative; project basis to confirm)
+    (indicative; final capacity depends on project configuration and operating conditions)
   mixing_volume: 6 m³ main mixer (indicative)
-  batch_quantity: 6–8 tons/batch (indicative; confirm project basis)
+  batch_quantity: 6–8 tons/batch (indicative; final output depends on operating hours and project configuration)
   operator_count: 5–8 people (indicative)
 ---
 ## Product description
