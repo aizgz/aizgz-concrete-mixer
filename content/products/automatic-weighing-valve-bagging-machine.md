@@ -25,15 +25,15 @@ The automatic weighing and quantitative valve-bag packing machine comprises an a
 
 ## Features and advantages
 
-1. High automation: an induction switch is used; opening, filling, weighing and bag release are described as automatic operations.
+1. High automation: an induction switch is used; the machine automatically controls bag filling, weighing and bag release.
 2. Weighing control: the computer uses fast and slow feeding flow control.
-3. Bag-air handling: a two-layer return-air discharge spout is described as exhausting air from the bag while reducing dust.
+3. Bag-air handling: a two-layer return-air spout removes air from the bag and helps reduce dust.
 4. Integrated electromechanical control: human-machine control supports parameter adjustment, data recording and storage.
 5. Multi-stage feeding: large, medium and small feeding rates are used to improve working speed.
 6. Enclosed dust-control construction: the design includes an overall enclosed, dust-resistant structure.
 7. Labour and working conditions: Automatic operation can reduce manual bag handling and may lower labour requirements. The actual staffing level depends on the production process and plant configuration.
 
-## Technical parameters listed
+## Technical specifications
 
 | Parameter | Value |
 |---|---:|
