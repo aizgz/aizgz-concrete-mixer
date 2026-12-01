@@ -44,7 +44,7 @@ Additional technical values:
 - Mixing uniformity: 95%.
 - Mixing time: 5–10 minutes.
 
-The test method for the uniformity figure and the material and operating conditions for mixing time are not specified. Confirm these values for the selected model and material. Confirm these values for the selected model and material.
+The test method for the uniformity figure and the material and operating conditions for mixing time are not specified. Confirm these values for the selected model and material.
 
 ## Applications and materials
 
