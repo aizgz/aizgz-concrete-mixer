@@ -9,7 +9,6 @@ specifications:
   conveying_angle: 0–60°
   maximum_length: 12 m
   motor_power: 2.2–22 kW (model-dependent; see technical table)
-  supply_status: Available for Supply
 ---
 ## Product description
 
