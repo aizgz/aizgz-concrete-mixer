@@ -18,7 +18,7 @@ specifications:
 ---
 ## Product description
 
-This pre-mixed mortar production line is designed for a nominal annual capacity of 300,000 tons. The listed system includes raw-material storage silos, a batching system, a waiting / pre-mixing bin, a 6 m³ main mixer, conveyors, a computer-controlled automatic weighing and packing machine for valve bags, and an electrical control system.
+This pre-mixed mortar production line is designed for a nominal annual capacity of 300,000 tons. The production line includes raw-material storage silos, a batching system, a waiting / pre-mixing bin, a 6 m³ main mixer, conveyors, a computer-controlled automatic weighing and valve-bag packing machine, and an electrical control system.
 
 The line is suitable for ordinary dry-mix masonry mortar, plastering mortar, floor mortar, decorative mortar and waterproof mortar. The mixer can be fitted with wear-resistant liners and components. Operating performance, energy consumption, footprint and ease of operation depend on the final configuration.
 
@@ -38,12 +38,12 @@ These figures are indicative. Confirm the production basis, working hours, mater
 
 1. **Raw-material silos:** The system stores cement, fly ash and sand. 200-ton cement silos are one commonly used option; other sizes can be selected for the project. Cement and fly ash are loaded by tanker truck; sand is lifted by bucket elevator.
 2. **Main mixing equipment:** A twin-shaft gravity-free mixer is specified as the main mixer. The mixer is designed for uniform mixing, with no dead corners, wear-resistant plates, fast feeding and convenient cleaning and maintenance.
-3. **Sand drying equipment:** The listed system includes a feeder, bucket elevator, hot-air furnace, dryer, screen, dust collection, cooling, conveying and lifting equipment. A sand-making machine may be selected according to actual conditions.
-4. **Automatic batching:** Hopper weighing scales, screw conveyors, discharge devices, sensors and a computer control system are listed. Materials are weighed according to the selected formula.
-5. **Packing:** Valve-bag packing is described as commonly used. The packer model can be selected according to customer requirements.
-6. **Dust collection:** Dust extraction points are described around silo tops, elevator discharge points and the packing machine.
-7. **Conveying and lifting:** Screw conveyors are listed for horizontal transport and bucket elevators or electric hoists for vertical transfer.
-8. **Automatic control:** PLC industrial control, electrical cabinet, touch screen and computer are listed.
+3. **Sand drying equipment:** The sand-drying section can include a feeder, bucket elevator, hot-air furnace, dryer, screen, dust collector, cooling equipment, conveyors and elevators. A sand-making machine may be selected according to actual conditions.
+4. **Automatic batching:** Hopper scales, screw conveyors, discharge devices, sensors and a computer control system meter materials according to the selected formula.
+5. **Packing:** Valve-bag packing can be configured, with the packer model selected according to the customer's requirements.
+6. **Dust collection:** Dust extraction can be installed at silo tops, elevator discharge points and the packing machine.
+7. **Conveying and lifting:** Screw conveyors provide horizontal transport; bucket elevators or electric hoists can be used for vertical transfer.
+8. **Automatic control:** The control system can include a PLC, electrical cabinet, touch screen and industrial computer.
 
 ## Applications
 
@@ -51,4 +51,4 @@ Ordinary dry-mix masonry mortar, plastering mortar, floor mortar, decorative mor
 
 ## Configuration notes
 
-The line may be operated by a team of 5–8 people, depending on the final configuration. The exact silo quantities and capacities, dryer configuration, conveyor dimensions, packing-machine model and electrical details are not specified as a final bill of equipment and must be confirmed for the project.
+The line may be operated by a team of 5–8 people, depending on the final configuration. The final equipment schedule, including silo quantities and capacities, dryer configuration, conveyor dimensions, packing-machine model and electrical details, is determined during project design.
