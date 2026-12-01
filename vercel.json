@@ -6,18 +6,23 @@
   },
   "trailingSlash": true,
   "rewrites": [
-    {
-      "source": "/admin/config.yml",
-      "destination": "/api/cms-config"
-    },
-    {
-      "source": "/admin",
-      "destination": "/admin/index.html"
-    }
+    { "source": "/sitemap.xml", "destination": "/api/product-sitemap" },
+    { "source": "/products/:slug/", "destination": "/api/product-page?slug=:slug&language=en" },
+    { "source": "/es/products/:slug/", "destination": "/api/product-page?slug=:slug&language=es" },
+    { "source": "/ar/products/:slug/", "destination": "/api/product-page?slug=:slug&language=ar" },
+    { "source": "/ru/products/:slug/", "destination": "/api/product-page?slug=:slug&language=ru" },
+    { "source": "/admin/config.yml", "destination": "/api/cms-config" },
+    { "source": "/admin", "destination": "/admin/index.html" }
   ],
   "functions": {
     "api/content.js": {
       "includeFiles": "content/**"
+    },
+    "api/product-page.js": {
+      "includeFiles": "templates/product.html"
+    },
+    "api/product-sitemap.js": {
+      "includeFiles": "sitemap.xml"
     },
     "api/cms-config.js": {
       "includeFiles": "admin/config.yml"
