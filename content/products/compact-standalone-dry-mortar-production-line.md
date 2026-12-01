@@ -4,8 +4,8 @@ url_slug: compact-standalone-dry-mortar-production-line
 category: Dry Mortar Production Systems
 catalog_visible: true
 summary: Compact dry-mortar line built around a gravity-free mixer,
-  finished-product bin and lifting equipment. The design includes a small
-  initial-investment configuration and records a 1-ton batch with a stated daily
+  finished-product bin and lifting equipment. This compact layout is designed for a relatively small
+  initial investment, with a 1-ton batch and a stated daily
   output of 10–20 tons.
 image: /uploads/h9bf60311c3754cdb9f8195497219aa43t.png_300x300.avif
 specifications:
@@ -21,15 +21,15 @@ This compact production line consists mainly of a gravity-free mixer, dry-powder
 
 This arrangement requires relatively low initial investment and being suitable for an early-stage operation. It also explicitly notes that the line has lower output than a larger automated plant, requires substantial manual labour and can have a dusty working environment.
 
-## Features and figures available
+## Features and indicative figures
 
 - Small initial investment; described as suitable for individual or small-scale investors.
-- Compact footprint; stated overall height is less than 3 metres, with the specifications saying an ordinary residential-style building may be used as a plant. Site suitability and local building requirements must be checked independently.
-- Simple operation; the specifications states 2–3 operators.
+- Compact footprint; stated overall height is less than 3 metres, with A building with an overall height below 3 metres is mentioned; site suitability and local building requirements must be checked independently. Site suitability and local building requirements must be checked independently.
+- Simple operation; the stated operating crew is 2–3 people.
 - Batch quantity: 1 ton per batch.
 - Stated daily output: 10–20 tons/day.
 - The listed advantages list also calls the output “high”, while the product description says output is low compared with larger lines. This inconsistency is retained for confirmation rather than reconciled.
-- Low maintenance frequency is claimed in the specifications; no maintenance data is supplied.
+- Maintenance frequency depends on operating conditions; no maintenance data is available.
 
 ## Main equipment
 
@@ -44,4 +44,4 @@ Applications include masonry mortar, plastering mortar, thermal-insulation morta
 
 ## Project notes
 
-The specifications does not provide mixer model, motor power, detailed conveying capacity, dust-collection configuration, packing arrangement or a complete electrical specification. These details should be defined according to the intended product, target output and site conditions.
+The available specifications do not provide the mixer model, motor power, detailed conveying capacity, dust-collection configuration, packing arrangement or a complete electrical specification. These details should be defined according to the intended product, target output and site conditions.
