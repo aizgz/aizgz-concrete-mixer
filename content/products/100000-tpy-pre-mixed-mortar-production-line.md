@@ -36,4 +36,4 @@ Applications include interface mortar, anti-crack mortar, bonding mortar, inorga
 
 ## Project configuration notes
 
-Final silo quantities and volumes, mixer size, drying capacity, packing configuration and plant layout are confirmed during project design. The exact silo count and volume, mixer size, drying capacity, packing configuration, plant layout and confirmed annual output must be established for the specific project.
+Silo quantities and volumes, mixer size, drying capacity, packing configuration, plant layout and final annual output are determined during project design.
