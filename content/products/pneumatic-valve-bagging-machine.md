@@ -13,7 +13,7 @@ specifications:
     requires configuration confirmation
   packaging_range: 10–50 kg
   voltage: AC 220 V, 50 Hz, three-phase (confirm electrical configuration)
-  frequency: 50 Hz (listed)
+  frequency: 50 Hz
   air_pressure: 0.4–0.8 MPa
   air_consumption: 0.7 m³/min
   weighing_accuracy: ±0.2%–0.4% (indicative)
@@ -42,7 +42,7 @@ This machine is intended for powder and granular materials with relatively high 
 | Air consumption | 0.7 m³/min |
 | Bag-weight qualification rate | 99% |
 | Output per filling spout | 4–5 t/h |
-| Maximum speed / output stated | 12 t/h |
+| Maximum output (configuration-dependent) | Up to 12 t/h |
 
 ## Applicable materials
 
@@ -50,4 +50,4 @@ Dry-mix mortar, cement, putty powder, vitrified microbeads, dried sand and inorg
 
 ## Items requiring confirmation
 
-The stated electrical supply is AC 220 V, 50 Hz, three-phase; confirm this configuration with the supplier. A maximum output of 12 t/h is stated, but the corresponding number of spouts and machine configuration are not specified. Confirm the applicable configuration before treating this figure as a guaranteed capacity.
+The specified electrical supply is AC 220 V, 50 Hz, three-phase and must be confirmed for the destination market. The maximum output of up to 12 t/h depends on the number of filling spouts and the final machine configuration; confirm the applicable arrangement before selecting this capacity.
