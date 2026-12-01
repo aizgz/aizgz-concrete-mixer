@@ -20,7 +20,7 @@ This production line is built around a twin-shaft paddle gravity-free mixer. The
 
 The system is intended for batch production lines; its rapid mixing action is designed to shorten mixing time.
 
-## Main system components available
+## Main system components
 
 - Bucket elevator.
 - Pre-mixing bin.
@@ -42,7 +42,7 @@ The line can also include secondary mixing / finished-product storage, a weighin
 
 These are indicative figures, not guaranteed performance values.
 
-## Main mixer component details listed
+## Main mixer component details
 
 One configuration lists:
 
@@ -60,10 +60,10 @@ One configuration lists:
 
 The exact mixer model and the correspondence of each value to the final supplied configuration must be confirmed.
 
-## Other equipment details listed
+## Other equipment details
 
-- **Secondary mixing / finished-product bin:** one listed configuration has a 7.5 kW motor, 3 mm chamber plate, 6 mm end plate and 8 mm mixing blades.
-- **Packaging machine:** one listed system configuration uses a 3 kW motor and approximately 5–6 seconds per 25 kg bag, with a stated error of about 0.2 kg. This is a system-level reference and must not be substituted for the specifications of a separate valve-bagging machine.
+- **Secondary mixing / finished-product bin:** one configuration has a 7.5 kW motor, 3 mm chamber plate, 6 mm end plate and 8 mm mixing blades.
+- **Packaging machine:** one system configuration uses a 3 kW motor and approximately 5–6 seconds per 25 kg bag, with a stated error of about 0.2 kg. This is a system-level reference and must not be substituted for the specifications of a separate valve-bagging machine.
 - **Dust collector:** a pulse dust collector is specified with 12 filter bags and a 3 kW fan.
 - **Weighing hopper:** a 3 mm steel plate and a 5.5 kW, six-pole motor are listed; the design includes three sensors supporting the hopper and screw feeding for metered ingredient delivery.
 - **Bucket elevator:** a 4 kW motor is specified and 3 mm steel plate. Other elevator dimensions and performance details require project confirmation.
@@ -71,7 +71,7 @@ The exact mixer model and the correspondence of each value to the final supplied
 
 ## Features and applications
 
-The mixer is designed to provide good dispersion and reduce segregation caused by differences in material bulk density and secondary fibre agglomeration. Applications listed include anti-crack mortar, thermal-insulation mortar, bonding mortar, plastering mortar, skim-coat / putty powder and floor mortar. It also mentions concrete admixtures, feed, chemical powders and food flavourings. Actual suitability depends on material properties and the required process.
+The mixer is designed to provide good dispersion and reduce segregation caused by differences in material bulk density and secondary fibre agglomeration. Applications include anti-crack mortar, thermal-insulation mortar, bonding mortar, plastering mortar, skim-coat / putty powder and floor mortar. It also mentions concrete admixtures, feed, chemical powders and food flavourings. Actual suitability depends on material properties and the required process.
 
 ## Configuration and confirmation
 
