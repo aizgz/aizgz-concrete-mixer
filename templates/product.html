@@ -148,5 +148,36 @@
       else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     });
   </script>
+  <script>
+    // Product descriptions are statically generated for SEO, but the main
+    // product image is refreshed from the latest CMS commit at runtime.
+    (async function refreshProductImageFromCms() {
+      try {
+        const slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+        const response = await fetch('/api/content/?collection=products', { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        const file = (Array.isArray(payload.files) ? payload.files : [])
+          .find((item) => String(item.name || '').replace(/\.md$/i, '') === slug);
+        if (!file) return;
+        const match = String(file.content || '').match(/^image:\s*(.*?)\s*$/m);
+        if (!match) return;
+        const imagePath = match[1].replace(/^(['"])(.*)\1$/, '$2').trim();
+        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\')) return;
+        const revision = /^[a-f0-9]{40}$/i.test(payload.revision || '') ? payload.revision : 'latest';
+        const imageUrl = `https://raw.githubusercontent.com/aizgz/aizgz-concrete-mixer/main${imagePath}?v=${revision}`;
+        const picture = document.querySelector('.product-picture');
+        const image = picture?.querySelector('.product-image');
+        const source = picture?.querySelector('source[type="image/webp"]');
+        if (!image || !source) return;
+        const variant = (suffix) => imageUrl.replace(/\?v=/, suffix + '?v=');
+        source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
+        image.src = imageUrl;
+      } catch (error) {
+        console.warn('Could not refresh the product image from CMS:', error);
+      }
+    })();
+  </script>
 </body>
 </html>
