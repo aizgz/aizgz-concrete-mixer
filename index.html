@@ -690,6 +690,7 @@ const REPO_OWNER = 'aizgz';
         if (!response.ok) return;
         const payload = await response.json();
         globalSettings = payload.settings && typeof payload.settings === 'object' ? payload.settings : {};
+        globalSettings._content_revision = payload.revision || '';
         setText('brand-name', globalSettings.brand_name);
         setText('brand-tagline', globalSettings.brand_tagline);
         if (document.documentElement.lang === 'en') {
@@ -713,9 +714,10 @@ const REPO_OWNER = 'aizgz';
           const heroSource = document.getElementById('hero-image-webp');
           const heroImage = document.getElementById('hero-image');
           if (heroPicture && heroSource && heroImage) {
-            heroSource.srcset = `${heroImagePath}.800.webp 800w, ${heroImagePath}.webp 1200w`;
+            const heroUrl = resolveContentImageUrl(heroImagePath, globalSettings._content_revision);
+            heroSource.srcset = `${appendImageVariant(heroUrl, '.800.webp')} 800w, ${appendImageVariant(heroUrl, '.webp')} 1200w`;
             heroSource.sizes = '(min-width: 1024px) 960px, calc(100vw - 32px)';
-            heroImage.src = heroImagePath;
+            heroImage.src = heroUrl;
             heroImage.alt = typeof globalSettings.hero_image_alt === 'string' ? globalSettings.hero_image_alt.trim() : '';
             heroImage.onerror = () => { heroPicture.hidden = true; };
             heroPicture.hidden = false;
@@ -878,6 +880,7 @@ const REPO_OWNER = 'aizgz';
               : {})
           };
           delete meta.specifications;
+          meta._content_revision = payload.revision || '';
           return { meta, body: parsed.body, fileName: file.name };
         }));
         allProducts = loaded.filter((result) => result.status === 'fulfilled').map((result) => result.value).filter((product) => String(product.meta.catalog_visible).toLowerCase() !== 'false');
@@ -972,12 +975,27 @@ const REPO_OWNER = 'aizgz';
       return value !== undefined && value !== null && String(value).trim() !== '' && !/^(["']{2}|null|undefined|n\/a)$/i.test(String(value).trim()) && !/[\u3400-\u9fff]/.test(String(value));
     }
 
-    function createImage(src, alt, className, imageVariant = 'standard') {
+    function resolveContentImageUrl(src, revision = '') {
+      if (typeof src !== 'string' || !src.startsWith('/uploads/') || src.includes('..') || src.includes('\\')) return src;
+      const version = /^[a-f0-9]{40}$/i.test(revision) ? revision : 'latest';
+      return `https://raw.githubusercontent.com/aizgz/aizgz-concrete-mixer/main${src}?v=${version}`;
+    }
+
+    function appendImageVariant(url, suffix) {
+      const value = String(url || '');
+      const queryIndex = value.indexOf('?');
+      const path = queryIndex >= 0 ? value.slice(0, queryIndex) : value;
+      const query = queryIndex >= 0 ? value.slice(queryIndex) : '';
+      return path + suffix + query;
+    }
+
+    function createImage(src, alt, className, imageVariant = 'standard', revision = '') {
       const img = document.createElement('img');
-      const safeSrc = isSafeHttpUrl(src) || (typeof src === 'string' && src.startsWith('/uploads/')) ? src : PLACEHOLDER_IMAGE;
-      const useGeneratedWebp = typeof safeSrc === 'string'
-        && safeSrc.startsWith('/uploads/')
-        && /\.(?:jpe?g|png)$/i.test(safeSrc);
+      const resolvedSrc = resolveContentImageUrl(src, revision);
+      const safeSrc = isSafeHttpUrl(resolvedSrc) || (typeof resolvedSrc === 'string' && resolvedSrc.startsWith('/uploads/')) ? resolvedSrc : PLACEHOLDER_IMAGE;
+      const isRemoteUpload = typeof safeSrc === 'string' && /^https:\/\/raw\.githubusercontent\.com\/aizgz\/aizgz-concrete-mixer\/main\/uploads\//.test(safeSrc);
+      const useGeneratedWebp = (typeof safeSrc === 'string' && safeSrc.startsWith('/uploads/') || isRemoteUpload)
+        && /\.(?:jpe?g|png)(?:\?|$)/i.test(safeSrc);
 
       img.alt = alt || 'Industrial equipment';
       img.loading = 'lazy';
@@ -991,12 +1009,12 @@ const REPO_OWNER = 'aizgz';
         img.dataset.webpFallback = 'pending';
 
         if (imageVariant === 'card') {
-          img.src = safeSrc + '.400.webp';
-          img.srcset = safeSrc + '.400.webp 400w, ' + safeSrc + '.800.webp 800w';
+          img.src = appendImageVariant(safeSrc, '.400.webp');
+          img.srcset = appendImageVariant(safeSrc, '.400.webp') + ' 400w, ' + appendImageVariant(safeSrc, '.800.webp') + ' 800w';
           img.sizes = '(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)';
         } else {
           // Product detail views retain the full-resolution image.
-          img.src = safeSrc + '.webp';
+          img.src = appendImageVariant(safeSrc, '.webp');
         }
 
         img.onerror = () => {
@@ -1050,7 +1068,7 @@ const REPO_OWNER = 'aizgz';
       const upper = document.createElement('div');
       const imageWrap = document.createElement('div');
       imageWrap.className = 'relative h-48 overflow-hidden bg-slate-100';
-      imageWrap.appendChild(createImage(meta.image, meta.title || 'Industrial equipment', 'h-full w-full object-cover', 'card'));
+      imageWrap.appendChild(createImage(meta.image, meta.title || 'Industrial equipment', 'h-full w-full object-cover', 'card', meta._content_revision));
       upper.appendChild(imageWrap);
       const content = document.createElement('div');
       content.className = 'p-6';

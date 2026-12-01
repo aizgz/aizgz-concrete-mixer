@@ -148,5 +148,62 @@
       else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     });
   </script>
+  <script>
+    // Product descriptions are statically generated for SEO, but product
+    // imagery is refreshed from the latest CMS commit at runtime.
+    (async function refreshProductImageFromCms() {
+      try {
+        const slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+        const response = await fetch('/api/content/?collection=products', { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        const file = (Array.isArray(payload.files) ? payload.files : [])
+          .find((item) => String(item.name || '').replace(/\.md$/i, '') === slug);
+        if (!file) return;
+        const match = String(file.content || '').match(/^image:\s*(.*?)\s*$/m);
+        const picture = document.querySelector('.product-picture');
+        if (!match || !match[1].trim()) {
+          picture?.remove();
+          return;
+        }
+        const imagePath = match[1].replace(/^(['"])(.*)\1$/, '$2').trim();
+        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\')) return;
+        const revision = /^[a-f0-9]{40}$/i.test(payload.revision || '') ? payload.revision : 'latest';
+        const imageUrl = `https://raw.githubusercontent.com/aizgz/aizgz-concrete-mixer/main${imagePath}?v=${revision}`;
+        const variant = (suffix) => imageUrl.replace(/\?v=/, suffix + '?v=');
+        let targetPicture = picture;
+        if (!targetPicture) {
+          targetPicture = document.createElement('picture');
+          targetPicture.className = 'product-picture';
+          const specs = document.querySelector('.specs');
+          const article = document.querySelector('.product');
+          if (specs) article.insertBefore(targetPicture, specs);
+          else document.querySelector('.content')?.before(targetPicture);
+        }
+        if (!targetPicture) return;
+        let source = targetPicture.querySelector('source[type="image/webp"]');
+        if (!source) {
+          source = document.createElement('source');
+          source.type = 'image/webp';
+          targetPicture.appendChild(source);
+        }
+        let image = targetPicture.querySelector('.product-image');
+        if (!image) {
+          image = document.createElement('img');
+          image.className = 'product-image';
+          image.alt = document.querySelector('h1')?.textContent || 'Industrial equipment';
+          image.loading = 'eager';
+          image.decoding = 'async';
+          targetPicture.appendChild(image);
+        }
+        source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
+        source.sizes = '(min-width: 1132px) 1100px, calc(100vw - 32px)';
+        image.src = imageUrl;
+      } catch (error) {
+        console.warn('Could not refresh the product image from CMS:', error);
+      }
+    })();
+  </script>
 </body>
 </html>
