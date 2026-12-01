@@ -1,5 +1,5 @@
 ---
-title: Compact Standalone Dry Mortar Production Line
+title: Small Dry Mortar Production Line
 url_slug: compact-standalone-dry-mortar-production-line
 category: Dry Mortar Production Systems
 catalog_visible: true
