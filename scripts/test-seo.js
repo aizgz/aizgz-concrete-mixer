@@ -302,6 +302,23 @@ for (const { language, canonical, alternates } of customMachineryPages) {
   );
 }
 
+const vercelConfig = JSON.parse(await readFile(path.join(ROOT, 'vercel.json'), 'utf8'));
+const dynamicRewrites = new Map(vercelConfig.rewrites.map((item) => [item.source, item.destination]));
+assert.equal(dynamicRewrites.get('/products/:slug/'), '/api/product-page?slug=:slug&language=en', 'English product detail routes must use the live server renderer');
+for (const language of ['es', 'ar', 'ru']) {
+  assert.equal(dynamicRewrites.get('/' + language + '/products/:slug/'), '/api/product-page?slug=:slug&language=' + language, language + ' product detail routes must use the live server renderer');
+}
+assert.equal(dynamicRewrites.get('/sitemap.xml'), '/api/product-sitemap', 'Sitemap must use the live product index');
+const dynamicProductPage = await readFile(path.join(ROOT, 'api', 'product-page.js'), 'utf8');
+assert.match(dynamicProductPage, /Cache-Control.*s-maxage=20/, 'Dynamic product pages must use the short content cache');
+assert.match(dynamicProductPage, /catalog_visible===false/, 'Hidden products must not be served as public detail pages');
+assert.match(dynamicProductPage, /application\/ld\+json/, 'Dynamic product pages must render structured product data');
+assert.match(dynamicProductPage, /X-Content-Revision/, 'Dynamic product pages must expose the source content revision');
+const dynamicProductSitemap = await readFile(path.join(ROOT, 'api', 'product-sitemap.js'), 'utf8');
+assert.match(dynamicProductSitemap, /catalog_visible:\\s\*false/, 'Dynamic sitemap must exclude hidden products');
+assert.match(dynamicProductSitemap, /x-default/, 'Dynamic product sitemap must preserve x-default language alternates');
+assert.match(dynamicProductSitemap, /s-maxage=20/, 'Dynamic product sitemap must use the short content cache');
+
 const robots = await readFile(path.join(ROOT, 'robots.txt'), 'utf8');
 assert.match(robots, /^User-agent:\s*\*/m, 'robots.txt must contain a global user-agent rule');
 assert.match(robots, /^Allow:\s*\//m, 'robots.txt must allow public crawling');
