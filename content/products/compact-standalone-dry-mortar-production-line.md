@@ -28,7 +28,6 @@ This arrangement requires relatively low initial investment and being suitable f
 - Simple operation; the stated operating crew is 2–3 people.
 - Batch quantity: 1 ton per batch.
 - Stated daily output: 10–20 tons/day.
-- The listed advantages list also calls the output “high”, while the product description says output is low compared with larger lines. This inconsistency is retained for confirmation rather than reconciled.
 - Maintenance frequency depends on operating conditions; no maintenance data is available.
 
 ## Main equipment
