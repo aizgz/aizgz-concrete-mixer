@@ -19,16 +19,16 @@ Crushing, screening and drying systems can be added according to actual project 
 
 Large storage silos are generally used for bulk cement, fly ash, dry sand and finished mortar. Smaller silos are generally used for minor ingredients such as calcium hydroxide powder, rubber powder, polyvinyl alcohol and cellulose ether.
 
-## Main system components and functions included in the design
+## Main system components and functions
 
-1. **Raw-material storage and feeding:** Silos store cement, fly ash and other bulk materials. The design includes pneumatic tanker-truck loading, dust collectors on silo tops and pneumatic arch-breaking devices at the cone sections to reduce bridging and support steady screw feeding and batching.
+1. **Raw-material storage and feeding:** Silos store cement, fly ash and other bulk materials. Pneumatic tanker trucks load bulk materials into the silos. Silo-top dust collectors and pneumatic arch-breaking devices help reduce bridging and support steady screw feeding and batching.
 2. **Mixing equipment:** The main equipment includes an energy-efficient twin-shaft paddle / gravity-free mixer as the main mixer. It describes automatic feeding, pneumatic discharge, limited material build-up on the chamber wall, no dead corners and a stated mixing uniformity of up to 99%. Confirm the test method and the selected mixer model before treating this as a guaranteed figure.
 3. **Sand drying system (optional / project-dependent):** Used to dry damp sand. The listed equipment includes a disc feeder, dryer, conveyors, screening equipment, dust collector and elevator.
 4. **Automatic batching system:** Described as comprising feeding screw conveyors, hopper weighing scales, discharge devices and a control system. Ingredients are weighed according to the customer's formula.
-5. **Finished-product packing:** Finished mortar can be conveyed to a finished-product storage silo or packed into bags. The system can valve-bag packers are commonly used and describes computer weighing and a dust extraction connection.
-6. **Environmental dust collection:** Pulse bag filters are described for collecting dust generated during production.
-7. **Conveying and lifting:** Screw conveyors are listed for horizontal transfer and bucket elevators for vertical transfer. The conveying system is described as enclosed.
-8. **Automatic control:** The configuration includes an industrial computer / PLC, electrical cabinet, touch screen and computer-based control, with simulated operating display and automatic weighing control.
+5. **Finished-product packing:** Finished mortar can be conveyed to a finished-product storage silo or packed into bags. Valve-bag packers are commonly used. Computerized weighing and dust extraction can be integrated into the packing system.
+6. **Environmental dust collection:** Pulse bag filters collect dust generated during production.
+7. **Conveying and lifting:** Screw conveyors provide horizontal transfer, while bucket elevators provide vertical transfer. The conveying system uses an enclosed design.
+8. **Automatic control:** The control system can include an industrial computer / PLC, electrical cabinet and touch screen, with an operating display and automatic weighing control.
 
 ## Applications and materials
 
