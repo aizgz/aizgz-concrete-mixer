@@ -125,6 +125,16 @@ for (const translation of expectedSupplyStatusTranslations) {
     assert.ok(productGenerator.includes(value), 'Static product cards must include the correct localized supply status: ' + value);
   }
 }
+const detailSupplyStatusMap = [
+  ['Available for Supply', 'Disponible para suministro', 'متاح للتوريد', 'Доступно для поставки'],
+  ...expectedSupplyStatusTranslations
+];
+for (const translation of detailSupplyStatusMap) {
+  for (const value of translation.slice(1)) {
+    assert.ok(productGenerator.includes(value), 'Product detail pages must include the correct localized supply status: ' + value);
+  }
+}
+assert.match(productGenerator, /supplyStatusValues\[String\(value\)\.trim\(\)\]\?\.\[language\]/, 'Product detail supply status must be translated from its actual stored value');
 
 for (const [language, route] of Object.entries(homepageRoutes)) {
   const file = path.join(ROOT, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
