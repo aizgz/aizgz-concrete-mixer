@@ -1,3 +1,6 @@
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+
 const OWNER = 'aizgz';
 const REPOSITORY = 'aizgz-concrete-mixer';
 const BRANCH = 'main';
@@ -31,6 +34,20 @@ async function githubText(url) {
     throw error;
   }
   return response.text();
+}
+
+async function loadBundledFallback(collection) {
+  if (collection === 'settings') {
+    const raw = await readFile(path.join(process.cwd(), 'content', 'settings', 'general.json'), 'utf8');
+    return { settings: JSON.parse(raw) };
+  }
+  const directory = path.join(process.cwd(), 'content', collection);
+  const names = (await readdir(directory)).filter((name) => /\\.md$/i.test(name)).sort();
+  const files = await Promise.all(names.map(async (name) => ({
+    name,
+    content: await readFile(path.join(directory, name), 'utf8')
+  })));
+  return { files };
 }
 
 function setNoStore(res) {
@@ -96,8 +113,18 @@ export default async function handler(req, res) {
     return res.status(200).json({ files, revision });
   } catch (error) {
     console.error('Could not load live GitHub content:', error);
-    setNoStore(res);
-    const status = error.status === 404 ? 502 : 503;
-    return res.status(status).json({ error: 'Live site content is temporarily unavailable' });
+    try {
+      // Keep the catalogue available if GitHub's API is temporarily rate-limited
+      // or unreachable. This fallback is intentionally uncached and may be older.
+      const fallback = await loadBundledFallback(collection);
+      setNoStore(res);
+      res.setHeader('X-Content-Source', 'deployment-fallback');
+      return res.status(200).json({ ...fallback, source: 'deployment-fallback' });
+    } catch (fallbackError) {
+      console.error('Bundled content fallback is unavailable:', fallbackError);
+      setNoStore(res);
+      const status = error.status === 404 ? 502 : 503;
+      return res.status(status).json({ error: 'Site content is temporarily unavailable' });
+    }
   }
 }
