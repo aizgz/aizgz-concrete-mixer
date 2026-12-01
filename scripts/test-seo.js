@@ -46,11 +46,11 @@ assert.ok(homepage.includes('<link rel="canonical" href="' + SITE_URL + '/">'), 
 
 const pages = await collectProductPages();
 assert.ok(pages.length > 0, 'Build must generate product detail pages');
-assert.equal(pages.length, 32, 'Build must generate exactly 8 active products in four languages');
+assert.equal(pages.length, 36, 'Build must generate exactly 9 active products in four languages');
 const contentDirectories = await readdir(path.join(ROOT, 'content'), { withFileTypes: true });
 assert.ok(!contentDirectories.some((entry) => ['product-archive', 'product-review'].includes(entry.name)), 'Obsolete archive and review directories must not remain');
 const productTranslations = JSON.parse(await readFile(path.join(ROOT, 'content', 'product-translations.json'), 'utf8'));
-assert.equal(Object.keys(productTranslations).length, 8, 'All eight current products must have translation records');
+assert.equal(Object.keys(productTranslations).length, 9, 'All nine current products must have translation records');
 
 
 const homepageRoutes = { en: '/', es: '/es/', ar: '/ar/', ru: '/ru/' };
@@ -75,9 +75,9 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
     assert.equal(twitterTitle, title, file + ': Twitter title must match the localized title');
     assert.equal(twitterDescription, description, file + ': Twitter description must match the localized description');
     const focusTerms = {
-      es: /mortero seco|mezcla de polvo|ensacadoras de válvula/i,
-      ar: /الملاط الجاف|خلط المساحيق|الأكياس ذات الصمام/,
-      ru: /сухих строительных смесей|смешивания порошков|клапанные фасовочные машины/i
+      es: /maquinaria industrial|fabricación|equipos a medida/i,
+      ar: /المعدات الصناعية|تصنيع|حسب الطلب/,
+      ru: /промышленного оборудования|производит|на заказ/i
     };
     assert.match(title + ' ' + description, focusTerms[language], file + ': localized SEO metadata must reflect the current dry-mortar and powder-equipment focus');
   }
@@ -89,10 +89,10 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
 assert.match(homepage, /navigator\.languages/, 'First-visit language must use browser preferred languages');
 assert.ok(!homepage.includes('countryLanguageChoice'), 'Country-based language override must not replace browser language');
 const homepageUiTranslations = {
-  en: { title: 'Dry Mix Mortar Production Lines & Powder Processing Equipment', dry: 'Dry Mortar Production Systems', packaging: 'Packaging Equipment', mixing: 'Mixing & Blending Equipment' },
-  es: { title: 'Líneas de producción de mortero seco y equipos para procesar polvos', dry: 'Sistemas de producción de mortero seco', packaging: 'Equipos de envasado', mixing: 'Equipos de mezcla y homogeneización' },
-  ar: { title: 'خطوط إنتاج الملاط الجاف ومعدات معالجة المساحيق', dry: 'أنظمة إنتاج الملاط الجاف', packaging: 'معدات التعبئة', mixing: 'معدات الخلط والمزج' },
-  ru: { title: 'Линии сухих строительных смесей и оборудование для обработки порошков', dry: 'Линии производства сухих смесей', packaging: 'Фасовочное оборудование', mixing: 'Оборудование для смешивания' }
+  en: { title: 'Industrial Machinery Manufacturer & Custom Equipment Solutions', dry: 'Dry Mortar Production Systems', packaging: 'Packaging Equipment', mixing: 'Mixing & Blending Equipment' },
+  es: { title: 'Fabricante de maquinaria industrial y equipos a medida', dry: 'Sistemas de producción de mortero seco', packaging: 'Equipos de envasado', mixing: 'Equipos de mezcla y homogeneización' },
+  ar: { title: 'مصنّع المعدات الصناعية والحلول المخصصة', dry: 'أنظمة إنتاج الملاط الجاف', packaging: 'معدات التعبئة', mixing: 'معدات الخلط والمزج' },
+  ru: { title: 'Производитель промышленного оборудования и решений на заказ', dry: 'Линии производства сухих смесей', packaging: 'Фасовочное оборудование', mixing: 'Оборудование для смешивания' }
 };
 for (const [language, labels] of Object.entries(homepageUiTranslations)) {
   const route = homepageRoutes[language];
@@ -155,6 +155,7 @@ assert.match(homepage, /parsed\.meta\.specifications\s*&&\s*typeof parsed\.meta\
 assert.match(homepage, /productTitleTranslations\[slug\]\?\.\[language\]/, 'Dynamic homepage catalog must use the shared product translation records');
 assert.match(homepage, /meta\.supply_status/, 'Dynamic homepage cards must render the supplied supply status');
 assert.match(homepage, /font-size:clamp\(1\.875rem,4vw,3\.75rem\)/, 'Hero heading must scale progressively across viewport sizes');
+assert.match(homepage, /industrial machinery|maquinaria industrial|المعدات الصناعية|промышленного оборудования/i, 'Homepage must identify AIZGZ as an industrial machinery manufacturer');
 const customMachineryPages = [];
 for (const language of LANGUAGES) {
   const route = language === 'en' ? '/custom-machinery-solutions/' : '/' + language + '/custom-machinery-solutions/';
@@ -178,6 +179,8 @@ for (const language of LANGUAGES) {
     assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
   }
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
+  assert.match(html, /manufactur|fabric|تصنيع|производ/i, file + ': custom page must describe AIZGZ manufacturing capability');
+  assert.match(html, /drawings|planos|الرسومات|чертеж/i, file + ': custom page must include the drawing/design stage');
   assert.match(html, /<section id="inquiry"/, file + ': an on-page inquiry section is required');
   assert.match(html, /<form id="custom-inquiry-form"/, file + ': an on-page inquiry form is required');
   assert.match(html, /const formspreeIdPromise = fetch\('\/api\/content\/\?collection=settings'/, file + ': inquiry settings must be loaded as a promise');
