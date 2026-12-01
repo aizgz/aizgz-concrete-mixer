@@ -68,6 +68,20 @@ function parseFrontMatter(source, filename) {
             block.push(lines[i].replace(/^ {4}/, ''));
           }
           nested[nestedKey] = block.join(nestedRaw.startsWith('>') ? ' ' : '\n').trim();
+        } else if (!nestedRaw && i + 1 < lines.length && /^    \\S/.test(lines[i + 1])) {
+          const continuation = [];
+          while (i + 1 < lines.length && /^    \\S/.test(lines[i + 1])) {
+            i += 1;
+            continuation.push(lines[i].trim());
+          }
+          nested[nestedKey] = parseScalar(continuation.join(' '));
+        } else if (nestedRaw && i + 1 < lines.length && /^    \\S/.test(lines[i + 1])) {
+          const continuation = [nestedRaw];
+          while (i + 1 < lines.length && /^    \\S/.test(lines[i + 1])) {
+            i += 1;
+            continuation.push(lines[i].trim());
+          }
+          nested[nestedKey] = parseScalar(continuation.join(' '));
         } else {
           nested[nestedKey] = parseScalar(nestedRaw);
         }
