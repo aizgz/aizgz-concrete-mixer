@@ -40,6 +40,24 @@ async function collectProductPages() {
 }
 
 const homepage = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const legacyHomepageProductPaths = [
+  "/products/ultrasonic-heat-sealing-bagging-machine/",
+  "/products/twin-shaft-paddle-mixer/",
+  "/products/dual-shaft-gravity-free-mixer/",
+  "/products/plate-chain-bucket-elevator/",
+  "/products/gypsum-powder-mixer/",
+  "/products/horizontal-screw-belt-mixer/",
+  "/products/dry-mortar-packaging-machine/",
+  "/products/powder-mixer-screw-conveyor-feeder/",
+  "/products/dry-mortar-mixing-plant/",
+  "/products/automatic-valve-port-bagging-machine/",
+  "/products/automatic-screw-fed-powder-packaging-machine/",
+  "/products/horizontal-putty-bentonite-powder-mixer/"
+];
+for (const legacyPath of legacyHomepageProductPaths) {
+  assert.ok(!homepage.includes(legacyPath), 'Generated homepage must not contain a stale legacy product URL: ' + legacyPath);
+}
+assert.equal((homepage.match(/<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-md transition duration-300 hover:shadow-xl">/g) || []).length, 9, 'Generated homepage must contain exactly the nine current product cards');
 assert.match(homepage, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
 assert.match(homepage, /<meta\s+name="description"\s+content="[^"]+">/i, 'Homepage must have a meta description');
 assert.ok(homepage.includes('<link rel="canonical" href="' + SITE_URL + '/">'), 'Homepage canonical must point to the production URL');
