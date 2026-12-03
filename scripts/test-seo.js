@@ -40,6 +40,10 @@ async function collectProductPages() {
 }
 
 const homepage = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const productTemplateSource = await readFile(path.join(ROOT, 'templates/product.html'), 'utf8');
+assert.ok(!/粘贴的图像/.test(productTemplateSource), 'Product template must not reject valid Chinese upload filenames');
+assert.ok(productTemplateSource.includes("image.dataset.originalFallback !== '1'"), 'CMS image refresh must retry the original upload before removing the image');
+assert.ok(productTemplateSource.includes("const imageUrl = `${imagePath}?v=${revision}`"), 'CMS image refresh must use the deployed upload path');
 assert.match(homepage, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
 assert.match(homepage, /<meta\s+name="description"\s+content="[^"]+">/i, 'Homepage must have a meta description');
 assert.ok(homepage.includes('<link rel="canonical" href="' + SITE_URL + '/">'), 'Homepage canonical must point to the production URL');
@@ -193,7 +197,7 @@ assert.match(homepage, /parsed\.meta\.specifications\s*&&\s*typeof parsed\.meta\
 assert.match(homepage, /productTitleTranslations\[slug\]\?\.\[language\]/, 'Dynamic homepage catalog must use the shared product translation records');
 assert.match(homepage, /meta\.supply_status/, 'Dynamic homepage cards must render the supplied supply status');
 assert.match(homepage, /font-size:clamp\(1\.875rem,4vw,3\.75rem\)/, 'Hero heading must scale progressively across viewport sizes');
-assert.match(homepage, /industrial machinery|maquinaria industrial|المعدات الصناعية|промышленного оборудования/i, 'Homepage must identify AIZGZ as an industrial machinery manufacturer');
+assert.match(homepage, /industrial machinery sourcing|sourcing and solutions provider|maquinaria industrial|توريد المعدات الصناعية|поставка промышленного оборудования/i, 'Homepage must identify AIZGZ as an industrial machinery sourcing and solutions provider');
 const customMachineryPages = [];
 for (const language of LANGUAGES) {
   const route = language === 'en' ? '/custom-machinery-solutions/' : '/' + language + '/custom-machinery-solutions/';
@@ -217,7 +221,14 @@ for (const language of LANGUAGES) {
     assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
   }
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
-  assert.match(html, /manufactur|fabric|تصنيع|производ/i, file + ': custom page must describe AIZGZ manufacturing capability');
+  assert.match(html, /supplier network|red de proveedores|شبكة الموردين|сеть поставщиков/i, file + ': custom page must describe the supplier-network sourcing model');
+  const manufacturerClaims = {
+    en: /AIZGZ\s+(?:manufactures|produces)|manufactured by AIZGZ|our manufacturing/i,
+    es: /AIZGZ\s+(?:fabrica|produce)|fabricada por AIZGZ|nuestra gama de fabricación/i,
+    ar: /تصنع AIZGZ|تقوم AIZGZ بتصنيع|التي تصنعها AIZGZ/i,
+    ru: /AIZGZ производит|производства AIZGZ|нашего производства/i
+  };
+  assert.ok(!manufacturerClaims[language].test(html), file + ': AIZGZ must not be presented as the equipment manufacturer');
   assert.match(html, /drawings|planos|الرسومات|чертеж/i, file + ': custom page must include the drawing/design stage');
   assert.match(html, /<section id="inquiry"/, file + ': an on-page inquiry section is required');
   assert.match(html, /<form id="custom-inquiry-form"/, file + ': an on-page inquiry form is required');
@@ -250,6 +261,11 @@ const expectedStructuredSpecs = {
   'horizontal-ribbon-mixer': ['HJJ300–HJJ5000', '300–5,000 kg/batch'],
   'twin-shaft-gravity-free-mixing-production-line': ['3–5 tons/hour', '18.5 kW main drive']
 };
+const expectedProductImages = {
+  '100000-tpy-pre-mixed-mortar-production-line': { src: '/uploads/粘贴的图像.png', alt: '100,000 T/Y Pre-mixed Mortar Production Line' },
+  'horizontal-ploughshare-mixer': { src: '/uploads/粘贴的图像-2-.png', alt: 'Ploughshare Mixer' },
+  'pneumatic-valve-bagging-machine': { src: '/uploads/粘贴的图像-3-.png', alt: 'Ultrasonic Valve Bagging Machine' }
+};
 const productGroups = new Map();
 for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
@@ -266,6 +282,14 @@ for (const page of pages) {
     for (const value of expectedStructuredSpecs[page.slug]) {
       assert.ok(html.includes(value), page.file + ': structured key specification "' + value + '" must be rendered from product data');
     }
+  }
+  if (page.language === 'en' && expectedProductImages[page.slug]) {
+    const expectedImage = expectedProductImages[page.slug];
+    assert.ok(html.includes('src="' + expectedImage.src + '"'), page.file + ': uploaded image filename must be accepted as a local asset path');
+    assert.ok(html.includes('alt="' + expectedImage.alt + '"'), page.file + ': image alternative text must use the product title, not the local filename');
+    assert.ok(html.includes('data-original-src="' + expectedImage.src + '"'), page.file + ': original upload must be retained as an explicit image fallback');
+    assert.ok(html.includes("this.dataset.originalFallback!=='1'"), page.file + ': first image error must retry the original upload');
+    assert.ok(html.includes("this.closest('picture')?.remove()"), page.file + ': image container must be removed only after fallback failure');
   }
   if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
     assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
