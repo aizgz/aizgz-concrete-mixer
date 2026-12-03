@@ -258,9 +258,9 @@ const expectedStructuredSpecs = {
   'twin-shaft-gravity-free-mixing-production-line': ['3–5 tons/hour', '18.5 kW main drive']
 };
 const expectedProductImages = {
-  '100000-tpy-pre-mixed-mortar-production-line': '/uploads/粘贴的图像.png',
-  'horizontal-ploughshare-mixer': '/uploads/粘贴的图像-2-.png',
-  'pneumatic-valve-bagging-machine': '/uploads/粘贴的图像-3-.png'
+  '100000-tpy-pre-mixed-mortar-production-line': { src: '/uploads/粘贴的图像.png', alt: '100,000 T/Y Pre-mixed Mortar Production Line' },
+  'horizontal-ploughshare-mixer': { src: '/uploads/粘贴的图像-2-.png', alt: 'Ploughshare Mixer' },
+  'pneumatic-valve-bagging-machine': { src: '/uploads/粘贴的图像-3-.png', alt: 'Ultrasonic Valve Bagging Machine' }
 };
 const productGroups = new Map();
 for (const page of pages) {
@@ -281,8 +281,8 @@ for (const page of pages) {
   }
   if (page.language === 'en' && expectedProductImages[page.slug]) {
     const expectedImage = expectedProductImages[page.slug];
-    assert.ok(html.includes('src="' + expectedImage + '"'), page.file + ': uploaded image filename must be accepted as a local asset path');
-    assert.ok(html.includes('alt="' + html.match(/<h1[^>]*>([^<]+)<\\/h1>/i)?.[1] + '"'), page.file + ': image alternative text must use the product title, not the local filename');
+    assert.ok(html.includes('src="' + expectedImage.src + '"'), page.file + ': uploaded image filename must be accepted as a local asset path');
+    assert.ok(html.includes('alt="' + expectedImage.alt + '"'), page.file + ': image alternative text must use the product title, not the local filename');
   }
   if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
     assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
