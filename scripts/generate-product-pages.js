@@ -490,9 +490,9 @@ async function main() {
   await writeFile(homepagePath, updatedHomepage, 'utf8');
 
   const localizedHomepages = {
-    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Fabricante de maquinaria industrial | AIZGZ', description: 'AIZGZ fabrica maquinaria industrial y equipos a medida. Descubra productos seleccionados y solicite soluciones para sus necesidades de producción.' },
-    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'شركة AIZGZ لتصنيع المعدات الصناعية', description: 'تصنع AIZGZ معدات صناعية حسب الطلب. استكشف منتجات مختارة واطلب معدات ورسومات فنية وحلول خطوط الإنتاج وفق متطلباتك.' },
-    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Производитель промышленного оборудования | AIZGZ', description: 'AIZGZ производит промышленное оборудование и технику на заказ. Ознакомьтесь с избранной продукцией и запросите чертежи и решения для производства.' }
+    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Suministro de maquinaria industrial y soluciones a medida | AIZGZ', description: 'AIZGZ ofrece servicios de abastecimiento de maquinaria industrial en China y coordina equipos personalizados y soluciones para líneas de producción.' },
+    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'AIZGZ لتوريد المعدات الصناعية والحلول المخصصة', description: 'تقدم AIZGZ خدمات توريد المعدات الصناعية من الصين وتنسق المعدات المخصصة والرسومات الفنية وحلول خطوط الإنتاج وفق متطلباتك.' },
+    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Поставка промышленного оборудования и решения на заказ | AIZGZ', description: 'AIZGZ помогает закупать промышленное оборудование в Китае и координирует индивидуальную комплектацию, технические чертежи и решения для производственных линий.' }
   };
   for (const [language, config] of Object.entries(localizedHomepages)) {
     const localizedCards = renderHomepageCards(language);
