@@ -219,8 +219,8 @@ for (const language of LANGUAGES) {
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
   assert.match(html, /supplier network|red de proveedores|شبكة الموردين|сеть поставщиков/i, file + ': custom page must describe the supplier-network sourcing model');
   const manufacturerClaims = {
-    en: /AIZGZ\\s+(?:manufactures|produces)|manufactured by AIZGZ|our manufacturing/i,
-    es: /AIZGZ\\s+(?:fabrica|produce)|fabricada por AIZGZ|nuestra gama de fabricación/i,
+    en: /AIZGZ\s+(?:manufactures|produces)|manufactured by AIZGZ|our manufacturing/i,
+    es: /AIZGZ\s+(?:fabrica|produce)|fabricada por AIZGZ|nuestra gama de fabricación/i,
     ar: /تصنع AIZGZ|تقوم AIZGZ بتصنيع|التي تصنعها AIZGZ/i,
     ru: /AIZGZ производит|производства AIZGZ|нашего производства/i
   };
