@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseLocalizedTranslations } from './lib/product-translations.js';
 
 const OWNER = 'aizgz';
 const REPO = 'aizgz-concrete-mixer';
@@ -71,10 +72,14 @@ export default async function handler(req,res){
   const translations=await translationsResponse.json();
   const file=live.files.find(x=>x.slug===slug);if(!file)return res.status(404).send('Product not found');
   const parsed=parseDoc(file.source),meta={...parsed.meta,...(parsed.meta.specifications||{})};
+  meta.translations=parseLocalizedTranslations(file.source);
   if(meta.catalog_visible===false)return res.status(404).send('Product not found');
-  const t=language==='en'?null:translations[slug]?.[language];
+  const t=language==='en'?null:(meta.translations?.[language]||translations[slug]?.[language]);
   if(language!=='en'&&(!t?.title||!t?.summary||!t?.body))return res.status(404).send('Product translation not found');
-  const available=['en',...['es','ar','ru'].filter(l=>translations[slug]?.[l]?.title&&translations[slug]?.[l]?.summary&&translations[slug]?.[l]?.body)];
+  const available=['en',...['es','ar','ru'].filter(l=>{
+   const current=meta.translations?.[l]||{},legacy=translations[slug]?.[l]||{};
+   return Boolean((current.title||legacy.title)&&(current.summary||legacy.summary)&&(current.body||legacy.body));
+  })];
   const cfg=LANG[language],title=String(language==='en'?meta.title:t.title),body=language==='en'?parsed.body:t.body;
   const summary=String(language==='en'?(meta.summary||'Product details and specifications from AIZGZ Machinery.'):t.summary);
   const desc=summary.length>160?summary.slice(0,157).trimEnd()+'...':summary;

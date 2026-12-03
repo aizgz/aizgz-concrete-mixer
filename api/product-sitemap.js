@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseLocalizedTranslations } from './lib/product-translations.js';
 
 const OWNER='aizgz', REPO='aizgz-concrete-mixer', BRANCH='main', SITE='https://www.aizgz.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -26,7 +27,11 @@ export default async function handler(req,res){
    if(!raw.ok)throw new Error('Product document unavailable');
    const source=await raw.text();
    if(/^catalog_visible:\s*false\s*$/m.test(source))continue;
-   const available=['en',...['es','ar','ru'].filter(l=>translations[p.slug]?.[l]?.title&&translations[p.slug]?.[l]?.summary&&translations[p.slug]?.[l]?.body)];
+   const currentTranslations=parseLocalizedTranslations(source);
+   const available=['en',...['es','ar','ru'].filter(l=>{
+    const current=currentTranslations[l]||{},legacy=translations[p.slug]?.[l]||{};
+    return Boolean((current.title||legacy.title)&&(current.summary||legacy.summary)&&(current.body||legacy.body));
+   })];
    const alternates=available.map(l=>({lang:l==='en'?'en':l,url:SITE+(l==='en'?'':'/'+l)+'/products/'+p.slug+'/'}));
    alternates.push({lang:'x-default',url:SITE+'/products/'+p.slug+'/'});
    for(const l of available){

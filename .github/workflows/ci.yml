@@ -39,6 +39,9 @@ jobs:
       - name: Run content API regression checks
         run: node scripts/test-content-api.js
 
+      - name: Run product translation regression checks
+        run: node scripts/test-product-translations.js
+
       - name: Run OAuth regression checks
         run: node scripts/test-oauth.js
 
