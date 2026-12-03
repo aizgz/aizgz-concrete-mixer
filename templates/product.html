@@ -168,7 +168,10 @@
           return;
         }
         const imagePath = match[1].replace(/^(['"])(.*)\1$/, '$2').trim();
-        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\')) return;
+        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\') || /[\u3400-\u9fff]/.test(imagePath)) {
+          picture?.remove();
+          return;
+        }
         const revision = /^[a-f0-9]{40}$/i.test(payload.revision || '') ? payload.revision : 'latest';
         const imageUrl = `https://raw.githubusercontent.com/aizgz/aizgz-concrete-mixer/main${imagePath}?v=${revision}`;
         const variant = (suffix) => imageUrl.replace(/\?v=/, suffix + '?v=');
@@ -199,6 +202,7 @@
         }
         source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
         source.sizes = '(min-width: 1132px) 1100px, calc(100vw - 32px)';
+        image.onerror = () => targetPicture.remove();
         image.src = imageUrl;
       } catch (error) {
         console.warn('Could not refresh the product image from CMS:', error);
