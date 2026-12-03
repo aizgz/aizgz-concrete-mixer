@@ -172,11 +172,16 @@
           picture?.remove();
           return;
         }
+        const image = picture?.querySelector('.product-image');
+        const currentImagePath = (image?.dataset.originalSrc || image?.getAttribute('src') || '').split('?')[0];
+        // The server-rendered product page already uses the current CMS image.
+        // Do not assign the same image again: that creates a second request and
+        // can make the visible image flash while the browser decodes it.
+        if (image && currentImagePath === imagePath) return;
+
         const revision = /^[a-f0-9]{40}$/i.test(payload.revision || '') ? payload.revision : 'latest';
-        // Use the deployed upload path so CMS refresh and static HTML share
-        // the same image files and the browser does not switch hosts.
+        // Keep the current image visible until a changed CMS image has loaded.
         const imageUrl = `${imagePath}?v=${revision}`;
-        const variant = (suffix) => `${imagePath}${suffix}?v=${revision}`;
         let targetPicture = picture;
         if (!targetPicture) {
           targetPicture = document.createElement('picture');
@@ -187,14 +192,6 @@
           else document.querySelector('.content')?.before(targetPicture);
         }
         if (!targetPicture) return;
-        const supportsResponsiveWebp = /\.(?:jpe?g|png)$/i.test(imagePath);
-        let source = targetPicture.querySelector('source[type="image/webp"]');
-        if (supportsResponsiveWebp && !source) {
-          source = document.createElement('source');
-          source.type = 'image/webp';
-          targetPicture.appendChild(source);
-        }
-        if (!supportsResponsiveWebp) source?.remove();
         let image = targetPicture.querySelector('.product-image');
         if (!image) {
           image = document.createElement('img');
@@ -204,21 +201,27 @@
           image.decoding = 'async';
           targetPicture.appendChild(image);
         }
-        if (source) {
-          source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
-          source.sizes = '(min-width: 1132px) 1100px, calc(100vw - 32px)';
-        }
-        image.dataset.originalSrc = imageUrl;
-        image.onerror = () => {
-          if (image.dataset.originalFallback !== '1') {
-            image.dataset.originalFallback = '1';
-            source?.remove();
-            image.src = image.dataset.originalSrc;
-            return;
-          }
-          targetPicture.remove();
+
+        const previousSrc = image.getAttribute('src') || '';
+        const preload = new Image();
+        preload.decoding = 'async';
+        preload.onload = () => {
+          if (!targetPicture.isConnected || targetPicture.querySelector('.product-image') !== image) return;
+          // Remove any old responsive source only after the replacement is ready.
+          targetPicture.querySelector('source[type="image/webp"]')?.remove();
+          image.dataset.originalSrc = imageUrl;
+          image.onerror = () => {
+            image.onerror = null;
+            if (previousSrc) image.src = previousSrc;
+            else targetPicture.remove();
+          };
+          image.src = imageUrl;
         };
-        image.src = imageUrl;
+        preload.onerror = () => {
+          // A failed CMS refresh must not remove a working server-rendered image.
+          if (!previousSrc) targetPicture.remove();
+        };
+        preload.src = imageUrl;
       } catch (error) {
         console.warn('Could not refresh the product image from CMS:', error);
       }
