@@ -14,6 +14,25 @@ const LANGUAGES = {
   ar: { htmlLang: 'ar', ogLocale: 'ar_AR', dir: 'rtl', label: 'العربية', home: 'الرئيسية', products: 'المنتجات', inquiry: 'طلب عرض سعر', back: 'العودة إلى كتالوج المنتجات', footer: 'تخضع معلومات المنتج وتكوينه للتأكيد.', titleKey: 'title_ar', bodyKey: 'body_ar' },
   ru: { htmlLang: 'ru', ogLocale: 'ru_RU', dir: 'ltr', label: 'Русский', home: 'Главная', products: 'Продукция', inquiry: 'Запросить предложение', back: 'Вернуться в каталог продукции', footer: 'Информация о продукте и его конфигурация подлежат подтверждению.', titleKey: 'title_ru', bodyKey: 'body_ru' }
 };
+const CUSTOMIZATION_NOTES = {
+  en: {
+    title: 'Customization & Project Configuration',
+    body: 'The specifications shown are for reference only. Equipment configuration, capacity, dimensions, power requirements and performance can be customized according to material characteristics, production targets, site conditions and customer requirements. Contact us to discuss a solution tailored to your project.'
+  },
+  es: {
+    title: 'Personalización y configuración del proyecto',
+    body: 'Las especificaciones indicadas son solo orientativas. La configuración del equipo, la capacidad, las dimensiones, los requisitos eléctricos y el rendimiento pueden adaptarse a las características del material, los objetivos de producción, las condiciones de las instalaciones y los requisitos del cliente. Póngase en contacto con nosotros para estudiar una solución adecuada a su proyecto.'
+  },
+  ar: {
+    title: 'التخصيص وتكوين المشروع',
+    body: 'المواصفات المعروضة هي معلومات إرشادية فقط. يمكن تخصيص تكوين المعدات والسعة والأبعاد ومتطلبات الطاقة والأداء وفقًا لخصائص المواد وأهداف الإنتاج وظروف الموقع ومتطلبات العميل. يرجى التواصل معنا لمناقشة حل يناسب مشروعك.'
+  },
+  ru: {
+    title: 'Индивидуальная настройка и конфигурация проекта',
+    body: 'Указанные характеристики приведены только для справки. Конфигурация оборудования, производительность, габариты, требования к электропитанию и рабочие показатели могут быть адаптированы с учётом свойств материала, целей производства, условий площадки и требований заказчика. Свяжитесь с нами, чтобы обсудить решение для вашего проекта.'
+  }
+};
+
 const SPEC_FIELDS = [
   ['model', 'Model'], ['category', 'Category'], ['capacity', 'Capacity / Throughput'],
   ['batch_quantity', 'Batch Quantity'], ['bagging_rate', 'Bagging Rate'], ['weighing_accuracy', 'Weighing Accuracy'],
@@ -331,6 +350,7 @@ async function main() {
       const localized = language === 'en' ? null : translations[slug][language];
       const title = language === 'en' ? String(meta.title || '').trim() : String(localized.title).trim();
       const body = language === 'en' ? englishBody : String(localized.body).trim();
+      const pageBody = `${body}\n\n## ${CUSTOMIZATION_NOTES[language].title}\n\n${CUSTOMIZATION_NOTES[language].body}`;
       const route = language === 'en' ? `/products/${slug}/` : `/${language}/products/${slug}/`;
       const canonical = `${SITE_URL}${route}`;
       const sitemapAlternates = available.map((code) => ({
@@ -358,7 +378,7 @@ async function main() {
         PRODUCT_TITLE: escapeHtml(title),
         PRODUCT_IMAGE: image ? `<picture class="product-picture"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)"><img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" fetchpriority="high" decoding="async" onerror="this.parentElement.querySelector('source').remove();this.onerror=null;"></picture>` : '',
         SUMMARY: (language === 'en' ? meta.summary : localized.summary) ? `<p class="summary">${escapeHtml(language === 'en' ? meta.summary : localized.summary)}</p>` : '',
-        SPECS: renderSpecs(meta, language), BODY: renderMarkdown(body),
+        SPECS: renderSpecs(meta, language), BODY: renderMarkdown(pageBody),
         LANGUAGE_LINKS: renderLanguageLinks(slug, available, language),
         HOME_URL: (language === 'en' ? SITE_URL : `${SITE_URL}/${language}`), HOME_LABEL: config.home, PRODUCTS_LABEL: config.products, INQUIRY_LABEL: config.inquiry, BACK_LABEL: config.back, FOOTER_NOTE: config.footer, INQUIRY_URL: `${SITE_URL}/#contact`,
         PRODUCT_JSON: JSON.stringify({
