@@ -490,24 +490,26 @@ async function main() {
   await writeFile(homepagePath, updatedHomepage, 'utf8');
 
   const localizedHomepages = {
-    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Suministro de maquinaria industrial y soluciones a medida | AIZGZ', description: 'AIZGZ ofrece servicios de abastecimiento de maquinaria industrial en China y coordina equipos personalizados y soluciones para líneas de producción.' },
-    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'AIZGZ لتوريد المعدات الصناعية والحلول المخصصة', description: 'تقدم AIZGZ خدمات توريد المعدات الصناعية من الصين وتنسق المعدات المخصصة والرسومات الفنية وحلول خطوط الإنتاج وفق متطلباتك.' },
-    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Поставка промышленного оборудования и решения на заказ | AIZGZ', description: 'AIZGZ помогает закупать промышленное оборудование в Китае и координирует индивидуальную комплектацию, технические чертежи и решения для производственных линий.' }
+    es: { htmlLang: 'es', ogLocale: 'es_ES', title: 'Suministro de maquinaria industrial y soluciones a medida | AIZGZ Machinery', description: 'AIZGZ ofrece servicios de abastecimiento de maquinaria industrial en China y coordina equipos personalizados y soluciones para líneas de producción.', heroTitle: 'Suministro de maquinaria industrial y soluciones a medida', heroSubtitle: 'Ayudamos a los compradores a adquirir maquinaria industrial y coordinamos equipos personalizados, planos técnicos y soluciones para líneas de producción a través de nuestra red de proveedores.' },
+    ar: { htmlLang: 'ar', ogLocale: 'ar_AR', title: 'توريد المعدات الصناعية والحلول المخصصة | AIZGZ Machinery', description: 'تقدم AIZGZ خدمات توريد المعدات الصناعية من الصين وتنسق المعدات المخصصة والرسومات الفنية وحلول خطوط الإنتاج وفق متطلباتك.', heroTitle: 'توريد المعدات الصناعية والحلول المخصصة', heroSubtitle: 'نساعد المشترين في توريد المعدات الصناعية وننسق المعدات المخصصة والرسومات الفنية وحلول خطوط الإنتاج من خلال شبكة الموردين لدينا.' },
+    ru: { htmlLang: 'ru', ogLocale: 'ru_RU', title: 'Поставка промышленного оборудования и индивидуальные решения | AIZGZ Machinery', description: 'AIZGZ помогает закупать промышленное оборудование в Китае и координирует индивидуальную комплектацию, технические чертежи и решения для производственных линий.', heroTitle: 'Поставка промышленного оборудования и индивидуальные решения', heroSubtitle: 'Мы помогаем покупателям находить промышленное оборудование и координируем индивидуальную комплектацию, технические чертежи и решения для производственных линий через нашу сеть поставщиков.'}
   };
   for (const [language, config] of Object.entries(localizedHomepages)) {
     const localizedCards = renderHomepageCards(language);
     const localized = updatedHomepage
       .replace(markerPattern, `${startMarker}\n${localizedCards}\n        ${endMarker}`)
       .replace('<html lang="en" class="scroll-smooth">', `<html lang="${config.htmlLang}"${language === 'ar' ? ' dir="rtl"' : ''} class="scroll-smooth">`)
-      .replace('<title>Industrial Machinery Manufacturer | AIZGZ Machinery</title>', `<title>${config.title}</title>`)
+      .replace(/<title>[^<]*<\\/title>/, `<title>${config.title}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${config.description}">`)
       .replace('<link rel="canonical" href="https://www.aizgz.com/">', `<link rel="canonical" href="${SITE_URL}/${language}/">`)
-      .replace('<meta property="og:title" content="Industrial Machinery Manufacturer | AIZGZ Machinery">', `<meta property="og:title" content="${config.title}">`)
+      .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${config.title}">`)
       .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${config.description}">`)
       .replace('<meta property="og:url" content="https://www.aizgz.com/">', `<meta property="og:url" content="${SITE_URL}/${language}/">`)
       .replace('<meta property="og:locale" content="en_US">', `<meta property="og:locale" content="${config.ogLocale}">`)
-      .replace('<meta name="twitter:title" content="Industrial Machinery Manufacturer | AIZGZ Machinery">', `<meta name="twitter:title" content="${config.title}">`)
+      .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${config.title}">`)
       .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${config.description}">`)
+      .replace(/(<h1 id="hero-title"[^>]*>)[\\s\\S]*?(<\\/h1>)/, `$1${config.heroTitle}$2`)
+      .replace(/(<p id="hero-subtitle"[^>]*>)[\\s\\S]*?(<\\/p>)/, `$1${config.heroSubtitle}$2`)
       .replaceAll('href="/custom-machinery-solutions/"', `href="/${language}/custom-machinery-solutions/"`);
     const outputDir = path.join(ROOT, language);
     await mkdir(outputDir, { recursive: true });
