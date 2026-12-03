@@ -283,6 +283,9 @@ for (const page of pages) {
     const expectedImage = expectedProductImages[page.slug];
     assert.ok(html.includes('src="' + expectedImage.src + '"'), page.file + ': uploaded image filename must be accepted as a local asset path');
     assert.ok(html.includes('alt="' + expectedImage.alt + '"'), page.file + ': image alternative text must use the product title, not the local filename');
+    assert.ok(html.includes('data-original-src="' + expectedImage.src + '"'), page.file + ': original upload must be retained as an explicit image fallback');
+    assert.ok(html.includes("this.dataset.originalFallback!=='1'"), page.file + ': first image error must retry the original upload');
+    assert.ok(html.includes("this.closest('picture')?.remove()"), page.file + ': image container must be removed only after fallback failure');
   }
   if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
     assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
