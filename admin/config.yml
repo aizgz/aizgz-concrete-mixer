@@ -42,7 +42,7 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Product Name (产品名称)", name: "title", widget: "string", required: true, hint: "Enter the English product name. Other languages are managed centrally; no need to enter translations here." }
+      - { label: "Product Name (产品名称)", name: "title", widget: "string", required: true, hint: "Enter the English product name, then complete the Spanish, Arabic and Russian translation fields below before publishing." }
       - { label: "Product URL Slug (产品网址标识)", name: "url_slug", widget: "string", required: true, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use lowercase English letters, numbers and single hyphens only."], hint: "Keep this unchanged after publication so the product URL does not change." }
       - { label: "Category (产品分类)", name: "category", widget: "select", required: true, options: ["Dry Mortar Production Systems", "Mixing & Blending Equipment", "Packaging Equipment"] }
       - { label: "Model (型号，如有)", name: "model", widget: "string", required: false }
