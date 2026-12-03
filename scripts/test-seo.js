@@ -327,6 +327,11 @@ for (const page of pages) {
   assert.equal(breadcrumb.itemListElement?.[0]?.item, localizedHome, page.file + ': breadcrumb home must use the current language');
   assert.equal(breadcrumb.itemListElement?.[1]?.item, localizedHome + '#products', page.file + ': breadcrumb product catalogue must use the current language');
   assert.ok(html.includes('<a class="brand" href="' + localizedHome + '">'), page.file + ': brand link must remain in the current language');
+  assert.ok(html.includes('id="product-whatsapp-link"'), page.file + ': product detail must include a WhatsApp contact action');
+  assert.ok(html.includes("https://wa.me/' + number"), page.file + ': product WhatsApp action must use the configured international WhatsApp URL');
+  assert.ok(html.includes("settings.whatsapp_number"), page.file + ': product WhatsApp action must read the number from CMS settings');
+  assert.ok(html.includes("inquiryText.whatsapp"), page.file + ': product WhatsApp action must use the current language translation');
+
 
   const alternates = matchAll(html, /<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*>/gi)
     .map((match) => ({ language: match[1], url: match[2] }));
