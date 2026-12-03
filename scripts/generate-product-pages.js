@@ -415,7 +415,7 @@ async function main() {
         OG_IMAGE: image ? `<meta property="og:image" content="${SITE_URL}${escapeHtml(image)}">` : '',
         TWITTER_IMAGE: image ? `<meta name="twitter:image" content="${SITE_URL}${escapeHtml(image)}">` : '',
         PRODUCT_TITLE: escapeHtml(title),
-        PRODUCT_IMAGE: image ? `<picture class="product-picture"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)"><img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" fetchpriority="high" data-original-src="${escapeHtml(image)}" ${handler}></picture>` : '',
+        PRODUCT_IMAGE: image ? `<picture class="product-picture"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)"><img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" fetchpriority="high" data-original-src="${escapeHtml(image)}" onerror="if(this.dataset.originalFallback!=='1'){this.dataset.originalFallback='1';this.closest('picture')?.querySelectorAll('source').forEach((source)=>source.remove());const original=this.getAttribute('data-original-src');if(original){this.src=original;return;}}this.closest('picture')?.remove();"></picture>` : '',
         SUMMARY: (language === 'en' ? meta.summary : localized.summary) ? `<p class="summary">${escapeHtml(language === 'en' ? meta.summary : localized.summary)}</p>` : '',
         SPECS: renderSpecs(meta, language), BODY: renderMarkdown(pageBody),
         LANGUAGE_LINKS: renderLanguageLinks(slug, available, language),
