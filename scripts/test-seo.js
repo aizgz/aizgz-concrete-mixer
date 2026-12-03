@@ -105,8 +105,8 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
     };
     assert.match(title + ' ' + description, focusTerms[language], file + ': localized SEO metadata must reflect the current dry-mortar and powder-equipment focus');
     assert.notEqual(title, 'Industrial Machinery Sourcing & Custom Solutions | AIZGZ Machinery', file + ': localized homepage title must not remain in English');
-    const heroTitle = html.match(/<h1 id="hero-title"[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1]?.trim() || '';
-    const heroSubtitle = html.match(/<p id="hero-subtitle"[^>]*>([\\s\\S]*?)<\\/p>/i)?.[1]?.trim() || '';
+    const heroTitle = html.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.trim() || '';
+    const heroSubtitle = html.match(/<p id="hero-subtitle"[^>]*>([\s\S]*?)<\/p>/i)?.[1]?.trim() || '';
     assert.ok(heroTitle && heroSubtitle, file + ': localized static hero title and subtitle are required');
     assert.ok(!/fabricamos|نصنع|تقوم AIZGZ Machinery بتصنيع|мы производим/i.test(heroSubtitle), file + ': localized hero must not describe AIZGZ as the equipment manufacturer');
 
