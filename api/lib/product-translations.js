@@ -1,9 +1,9 @@
 export function parseLocalizedTranslations(source) {
-  const frontMatter = String(source).replace(/^\\uFEFF/, '').match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---(?:\\r?\\n|$)/);
+  const frontMatter = String(source).replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!frontMatter) return {};
 
-  const lines = frontMatter[1].split(/\\r?\\n/);
-  const start = lines.findIndex((line) => /^translations:\\s*$/.test(line));
+  const lines = frontMatter[1].split(/\r?\n/);
+  const start = lines.findIndex((line) => /^translations:\s*$/.test(line));
   if (start < 0) return {};
 
   const result = {};
@@ -12,14 +12,14 @@ export function parseLocalizedTranslations(source) {
     const line = lines[index];
     if (/^[A-Za-z0-9_-]+:/.test(line)) break;
 
-    const languageMatch = line.match(/^  (es|ar|ru):\\s*$/);
+    const languageMatch = line.match(/^  (es|ar|ru):\s*$/);
     if (languageMatch) {
       language = languageMatch[1];
       result[language] = {};
       continue;
     }
 
-    const fieldMatch = line.match(/^    (title|summary|body):(?:\\s*(.*))?$/);
+    const fieldMatch = line.match(/^    (title|summary|body):(?:\s*(.*))?$/);
     if (!language || !fieldMatch) continue;
 
     const field = fieldMatch[1];
@@ -32,9 +32,9 @@ export function parseLocalizedTranslations(source) {
         index += 1;
         block.push(next.replace(/^      /, ''));
       }
-      result[language][field] = block.join(rawValue.startsWith('>') ? ' ' : '\\n').trim();
+      result[language][field] = block.join(rawValue.startsWith('>') ? ' ' : '\n').trim();
     } else {
-      result[language][field] = rawValue.replace(/^(['"])(.*)\\1$/, '$2').trim();
+      result[language][field] = rawValue.replace(/^(['"])(.*)\1$/, '$2').trim();
     }
   }
 
