@@ -153,7 +153,8 @@ function escapeXml(value) {
 }
 function safeImagePath(value) {
   const image = String(value || '').trim();
-  return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') ? image : '';
+  const isPlaceholder = /[\u3400-\u9fff]/.test(image);
+  return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') && !isPlaceholder ? image : '';
 }
 function renderInline(markdown) {
   let html = escapeHtml(markdown);
@@ -255,7 +256,7 @@ function renderHomepageProductCard(meta, slug, language = 'en', translations = {
     : `/${language}/products/${slug}/`;
   const image = safeImagePath(meta.image);
   const imageHtml = image
-    ? `<picture class="block"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" class="h-full w-full object-cover" onerror="this.parentElement.querySelector('source').remove();this.onerror=null;"></picture>`
+    ? `<picture class="block"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" class="h-full w-full object-cover" onerror="this.closest('picture')?.remove();this.onerror=null;"></picture>`
     : '';
   const labels = {
     en: { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status' },
