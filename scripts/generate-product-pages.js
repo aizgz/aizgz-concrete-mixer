@@ -153,7 +153,7 @@ function escapeXml(value) {
 }
 function safeImagePath(value) {
   const image = String(value || '').trim();
-  const isPlaceholder = /[\u3400-\u9fff]/.test(image);
+  const isPlaceholder = /粘贴的图像/.test(image);
   return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') && !isPlaceholder ? image : '';
 }
 function renderInline(markdown) {
