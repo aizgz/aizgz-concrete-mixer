@@ -168,7 +168,7 @@
           return;
         }
         const imagePath = match[1].replace(/^(['"])(.*)\1$/, '$2').trim();
-        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\') || /[\u3400-\u9fff]/.test(imagePath)) {
+        if (!imagePath.startsWith('/uploads/') || imagePath.includes('..') || imagePath.includes('\\') || /粘贴的图像/.test(imagePath)) {
           picture?.remove();
           return;
         }
