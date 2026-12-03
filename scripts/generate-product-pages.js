@@ -220,10 +220,22 @@ function isDisplayableHomepageValue(value) {
     !/^(["']{2}|null|undefined|n\/a)$/i.test(String(value).trim()) &&
     !/[\u3400-\u9fff]/.test(String(value));
 }
+function getLocalizedProduct(meta, slug, language, legacyTranslations) {
+  if (language === 'en') return null;
+  const current = meta.translations?.[language] || {};
+  const legacy = legacyTranslations[slug]?.[language] || {};
+  return {
+    title: String(current.title || legacy.title || '').trim(),
+    summary: String(current.summary || legacy.summary || '').trim(),
+    body: String(current.body || legacy.body || '').trim()
+  };
+}
+
 function renderHomepageProductCard(meta, slug, language = 'en', translations = {}) {
-  const localizedTitle = language === 'en' ? meta.title : (translations[slug]?.[language]?.title || meta.title);
+  const localized = getLocalizedProduct(meta, slug, language, translations);
+  const localizedTitle = language === 'en' ? meta.title : (localized?.title || meta.title);
   const title = escapeHtml(localizedTitle || 'Industrial Equipment');
-  const detailPath = language === 'en' || !translations[slug]?.[language]?.title
+  const detailPath = language === 'en' || !localized?.title
     ? `/products/${slug}/`
     : `/${language}/products/${slug}/`;
   const image = safeImagePath(meta.image);
@@ -343,11 +355,23 @@ async function main() {
     alternates: homepageAlternates
   }));
   for (const { meta, slug, englishBody } of products) {
-    const available = ['en', ...['es', 'ar', 'ru'].filter((language) => String(translations[slug]?.[language]?.title || '').trim() && String(translations[slug]?.[language]?.summary || '').trim() && String(translations[slug]?.[language]?.body || '').trim())];
-    if (available.length !== 4) throw new Error(slug + ': complete es/ar/ru translations are required');
+    const localizedProducts = Object.fromEntries(['es', 'ar', 'ru'].map((language) => [
+      language, getLocalizedProduct(meta, slug, language, translations)
+    ]));
+    const available = ['en', ...['es', 'ar', 'ru'].filter((language) => {
+      const localized = localizedProducts[language];
+      return localized.title && localized.summary && localized.body;
+    })];
+    if (available.length !== 4) {
+      const missing = ['es', 'ar', 'ru'].filter((language) => {
+        const localized = localizedProducts[language];
+        return !localized.title || !localized.summary || !localized.body;
+      });
+      throw new Error(slug + ': complete translations required for ' + missing.join(', ') + '. Fill them in the product editor.');
+    }
     for (const language of available) {
       const config = LANGUAGES[language];
-      const localized = language === 'en' ? null : translations[slug][language];
+      const localized = language === 'en' ? null : localizedProducts[language];
       const title = language === 'en' ? String(meta.title || '').trim() : String(localized.title).trim();
       const body = language === 'en' ? englishBody : String(localized.body).trim();
       const pageBody = `${body}\n\n## ${CUSTOMIZATION_NOTES[language].title}\n\n${CUSTOMIZATION_NOTES[language].body}`;
@@ -431,7 +455,7 @@ async function main() {
     slug,
     Object.fromEntries(['en', 'es', 'ar', 'ru'].map((language) => [
       language,
-      language === 'en' ? String(meta.title || '') : String(translations[slug]?.[language]?.title || '')
+      language === 'en' ? String(meta.title || '') : getLocalizedProduct(meta, slug, language, translations)?.title || ''
     ]))
   ]));
   const translationsMarker = '<!-- PRODUCT_TITLE_TRANSLATIONS_DATA -->';
