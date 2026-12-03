@@ -48,7 +48,33 @@ collections:
       - { label: "Model (型号，如有)", name: "model", widget: "string", required: false }
       - { label: "Short Summary (简短介绍，可选)", name: "summary", widget: "text", required: false, hint: "One or two factual sentences. Leave blank if not ready." }
       - { label: "Main Product Image (产品主图，可后续补充)", name: "image", widget: "image", required: false, hint: "Upload a real matching product photo only. This field can be left blank and completed later." }
-      - { label: "Product Description & Technical Details (产品介绍与详细资料)", name: "body", widget: "markdown", required: true, hint: "Paste the supplied product description, features and technical parameter table. Keep source values and confirmation notes; do not guess missing specifications." }
+      - { label: "Product Description & Technical Details (English)", name: "body", widget: "markdown", required: true, hint: "Enter the English product description and technical details." }
+      - label: "Translations (其他语言翻译)"
+        name: "translations"
+        widget: "object"
+        collapsed: true
+        fields:
+          - label: "Spanish (Español)"
+            name: "es"
+            widget: "object"
+            fields:
+              - { label: "Product Name", name: "title", widget: "string", required: true }
+              - { label: "Short Summary", name: "summary", widget: "text", required: true }
+              - { label: "Product Description & Details", name: "body", widget: "markdown", required: true }
+          - label: "Arabic (العربية)"
+            name: "ar"
+            widget: "object"
+            fields:
+              - { label: "Product Name", name: "title", widget: "string", required: true }
+              - { label: "Short Summary", name: "summary", widget: "text", required: true }
+              - { label: "Product Description & Details", name: "body", widget: "markdown", required: true }
+          - label: "Russian (Русский)"
+            name: "ru"
+            widget: "object"
+            fields:
+              - { label: "Product Name", name: "title", widget: "string", required: true }
+              - { label: "Short Summary", name: "summary", widget: "text", required: true }
+              - { label: "Product Description & Details", name: "body", widget: "markdown", required: true }
       - label: "Optional Technical Parameters (可选技术参数；有资料再填写)"
         name: "specifications"
         widget: "object"
