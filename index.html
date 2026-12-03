@@ -1328,7 +1328,7 @@ const REPO_OWNER = 'aizgz';
     });
 
     // The script is at the end of the document, so initialize synchronously.
-    // This applies the route language before the first paint and avoids a late text reflow.
+    // Apply the route language before DOMContentLoaded instead of after the initial layout.
     initializeSite();
   </script>
 </body>
