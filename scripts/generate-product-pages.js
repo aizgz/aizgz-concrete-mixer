@@ -499,7 +499,7 @@ async function main() {
     const localized = updatedHomepage
       .replace(markerPattern, `${startMarker}\n${localizedCards}\n        ${endMarker}`)
       .replace('<html lang="en" class="scroll-smooth">', `<html lang="${config.htmlLang}"${language === 'ar' ? ' dir="rtl"' : ''} class="scroll-smooth">`)
-      .replace(/<title>[^<]*<\\/title>/, `<title>${config.title}</title>`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${config.title}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${config.description}">`)
       .replace('<link rel="canonical" href="https://www.aizgz.com/">', `<link rel="canonical" href="${SITE_URL}/${language}/">`)
       .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${config.title}">`)
@@ -508,8 +508,8 @@ async function main() {
       .replace('<meta property="og:locale" content="en_US">', `<meta property="og:locale" content="${config.ogLocale}">`)
       .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${config.title}">`)
       .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${config.description}">`)
-      .replace(/(<h1 id="hero-title"[^>]*>)[\\s\\S]*?(<\\/h1>)/, `$1${config.heroTitle}$2`)
-      .replace(/(<p id="hero-subtitle"[^>]*>)[\\s\\S]*?(<\\/p>)/, `$1${config.heroSubtitle}$2`)
+      .replace(/(<h1 id="hero-title"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${config.heroTitle}$2`)
+      .replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/, `$1${config.heroSubtitle}$2`)
       .replaceAll('href="/custom-machinery-solutions/"', `href="/${language}/custom-machinery-solutions/"`);
     const outputDir = path.join(ROOT, language);
     await mkdir(outputDir, { recursive: true });
