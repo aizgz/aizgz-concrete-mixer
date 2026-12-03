@@ -14,6 +14,21 @@ const LANGUAGES = {
   ar: { htmlLang: 'ar', ogLocale: 'ar_AR', dir: 'rtl', label: 'العربية', home: 'الرئيسية', products: 'المنتجات', inquiry: 'طلب عرض سعر', back: 'العودة إلى كتالوج المنتجات', footer: 'تخضع معلومات المنتج وتكوينه للتأكيد.', titleKey: 'title_ar', bodyKey: 'body_ar' },
   ru: { htmlLang: 'ru', ogLocale: 'ru_RU', dir: 'ltr', label: 'Русский', home: 'Главная', products: 'Продукция', inquiry: 'Запросить предложение', back: 'Вернуться в каталог продукции', footer: 'Информация о продукте и его конфигурация подлежат подтверждению.', titleKey: 'title_ru', bodyKey: 'body_ru' }
 };
+const SEO_TITLE_OVERRIDES = {
+  '100000-tpy-pre-mixed-mortar-production-line': {
+    es: 'Línea de mortero seco 100.000 t/año | AIZGZ',
+    ru: 'Линия сухих смесей 100 000 т/год | AIZGZ'
+  },
+  '300000-tpy-pre-mixed-mortar-production-line': {
+    es: 'Línea de mortero seco 300.000 t/año | AIZGZ',
+    ru: 'Линия сухих смесей 300 000 т/год | AIZGZ'
+  },
+  'automatic-weighing-valve-bagging-machine': {
+    es: 'Envasadora-pesadora automática de sacos con válvula',
+    ru: 'Автоматический весовой фасовщик клапанных мешков | AIZGZ'
+  }
+};
+
 const CUSTOMIZATION_NOTES = {
   en: {
     title: 'Customization & Project Configuration',
@@ -393,7 +408,7 @@ async function main() {
       alternates.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}/products/${slug}/">`);
       const html = fillTemplate(template, {
         HTML_LANG: config.htmlLang, OG_LOCALE: config.ogLocale, DIR: config.dir,
-        TITLE: escapeHtml(`${title} | AIZGZ`),
+        TITLE: escapeHtml(SEO_TITLE_OVERRIDES[slug]?.[language] || `${title} | AIZGZ`),
         DESCRIPTION: escapeHtml(description), CANONICAL: canonical,
         ALTERNATES: alternates.join('\n  '), OG_TITLE: escapeHtml(title),
         OG_DESCRIPTION: escapeHtml(description), OG_URL: canonical,
