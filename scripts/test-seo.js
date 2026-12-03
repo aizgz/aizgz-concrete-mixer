@@ -40,6 +40,10 @@ async function collectProductPages() {
 }
 
 const homepage = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const productTemplate = await readFile(path.join(ROOT, 'templates/product.html'), 'utf8');
+assert.ok(!/粘贴的图像/.test(productTemplate), 'Product template must not reject valid Chinese upload filenames');
+assert.ok(productTemplate.includes("image.dataset.originalFallback !== '1'"), 'CMS image refresh must retry the original upload before removing the image');
+assert.ok(productTemplate.includes("const imageUrl = `${imagePath}?v=${revision}`"), 'CMS image refresh must use the deployed upload path');
 assert.match(homepage, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
 assert.match(homepage, /<meta\s+name="description"\s+content="[^"]+">/i, 'Homepage must have a meta description');
 assert.ok(homepage.includes('<link rel="canonical" href="' + SITE_URL + '/">'), 'Homepage canonical must point to the production URL');
