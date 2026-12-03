@@ -99,9 +99,9 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
     assert.equal(twitterTitle, title, file + ': Twitter title must match the localized title');
     assert.equal(twitterDescription, description, file + ': Twitter description must match the localized description');
     const focusTerms = {
-      es: /maquinaria industrial|fabricación|equipos a medida/i,
-      ar: /المعدات الصناعية|تصنيع|حسب الطلب/,
-      ru: /промышленного оборудования|производит|на заказ/i
+      es: /maquinaria industrial|abastecimiento|suministro|equipos a medida/i,
+      ar: /المعدات الصناعية|توريد|حسب الطلب/,
+      ru: /промышленного оборудования|поставка|закупать|на заказ/i
     };
     assert.match(title + ' ' + description, focusTerms[language], file + ': localized SEO metadata must reflect the current dry-mortar and powder-equipment focus');
   }
@@ -113,10 +113,10 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
 assert.match(homepage, /navigator\.languages/, 'First-visit language must use browser preferred languages');
 assert.ok(!homepage.includes('countryLanguageChoice'), 'Country-based language override must not replace browser language');
 const homepageUiTranslations = {
-  en: { title: 'Industrial Machinery Manufacturer & Custom Equipment Solutions', dry: 'Dry Mortar Production Systems', packaging: 'Packaging Equipment', mixing: 'Mixing & Blending Equipment' },
-  es: { title: 'Fabricante de maquinaria industrial y equipos a medida', dry: 'Sistemas de producción de mortero seco', packaging: 'Equipos de envasado', mixing: 'Equipos de mezcla y homogeneización' },
-  ar: { title: 'مصنّع المعدات الصناعية والحلول المخصصة', dry: 'أنظمة إنتاج الملاط الجاف', packaging: 'معدات التعبئة', mixing: 'معدات الخلط والمزج' },
-  ru: { title: 'Производитель промышленного оборудования и решений на заказ', dry: 'Линии производства сухих смесей', packaging: 'Фасовочное оборудование', mixing: 'Оборудование для смешивания' }
+  en: { title: 'Industrial Machinery Sourcing & Custom Solutions', dry: 'Dry Mortar Production Systems', packaging: 'Packaging Equipment', mixing: 'Mixing & Blending Equipment' },
+  es: { title: 'Suministro de maquinaria industrial y soluciones a medida', dry: 'Sistemas de producción de mortero seco', packaging: 'Equipos de envasado', mixing: 'Equipos de mezcla y homogeneización' },
+  ar: { title: 'توريد المعدات الصناعية والحلول المخصصة', dry: 'أنظمة إنتاج الملاط الجاف', packaging: 'معدات التعبئة', mixing: 'معدات الخلط والمزج' },
+  ru: { title: 'Поставка промышленного оборудования и индивидуальные решения', dry: 'Линии производства сухих смесей', packaging: 'Фасовочное оборудование', mixing: 'Оборудование для смешивания' }
 };
 for (const [language, labels] of Object.entries(homepageUiTranslations)) {
   const route = homepageRoutes[language];
