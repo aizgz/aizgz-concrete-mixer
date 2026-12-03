@@ -47,7 +47,7 @@ assert.match(productTemplateSource, /currentImagePath === imagePath/, 'CMS image
 assert.ok(productTemplateSource.includes('const preload = new Image();') && productTemplateSource.includes('preload.onload = () => {') && productTemplateSource.includes('image.src = imageUrl;'), 'CMS image refresh must preload a changed image before swapping it into the visible page');
 assert.ok(productTemplateSource.includes('preload.onerror = () => {') && productTemplateSource.includes('A failed CMS refresh must not remove a working server-rendered image.'), 'A failed CMS image refresh must preserve the existing image');
 assert.ok(generatorSource.includes('function responsiveImageSource(image, sizes)'), 'Product generator must check responsive image variants before emitting srcset');
-assert.ok(productTemplateSource.includes('const supportsResponsiveWebp = /\\.(?:jpe?g|png)$/i.test(imagePath);'), 'CMS image refresh must not request responsive variants for AVIF or WebP originals');
+assert.ok(!productTemplateSource.includes('source.srcset =') && productTemplateSource.includes("targetPicture.querySelector('source[type=\"image/webp\"]')?.remove()"), 'CMS image refresh must swap to a preloaded original without requesting stale responsive variants');
 assert.ok(!/粘贴的图像/.test(productTemplateSource), 'Product template must not reject valid Chinese upload filenames');
 assert.ok(productTemplateSource.includes("image.dataset.originalFallback !== '1'"), 'CMS image refresh must retry the original upload before removing the image');
 assert.ok(productTemplateSource.includes("const imageUrl = `${imagePath}?v=${revision}`"), 'CMS image refresh must use the deployed upload path');
