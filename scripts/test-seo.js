@@ -43,6 +43,9 @@ async function collectProductPages() {
 const homepage = await readFile(path.join(ROOT, 'index.html'), 'utf8');
 const generatorSource = await readFile(path.join(ROOT, 'scripts/generate-product-pages.js'), 'utf8');
 const productTemplateSource = await readFile(path.join(ROOT, 'templates/product.html'), 'utf8');
+assert.match(productTemplateSource, /currentImagePath === imagePath/, 'CMS image refresh must not reload an image that the server already rendered');
+assert.match(productTemplateSource, /const preload = new Image\\(\\)[\\s\\S]*?preload\\.onload[\\s\\S]*?image\\.src = imageUrl/, 'CMS image refresh must preload a changed image before swapping it into the visible page');
+assert.match(productTemplateSource, /preload\\.onerror = \\(\\) => \\{[\\s\\S]*?must not remove a working server-rendered image/, 'A failed CMS image refresh must preserve the existing image');
 assert.ok(generatorSource.includes('function responsiveImageSource(image, sizes)'), 'Product generator must check responsive image variants before emitting srcset');
 assert.ok(productTemplateSource.includes('const supportsResponsiveWebp = /\\.(?:jpe?g|png)$/i.test(imagePath);'), 'CMS image refresh must not request responsive variants for AVIF or WebP originals');
 assert.ok(!/粘贴的图像/.test(productTemplateSource), 'Product template must not reject valid Chinese upload filenames');
