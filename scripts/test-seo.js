@@ -104,6 +104,12 @@ for (const [language, route] of Object.entries(homepageRoutes)) {
       ru: /промышленного оборудования|поставка|закупать|на заказ/i
     };
     assert.match(title + ' ' + description, focusTerms[language], file + ': localized SEO metadata must reflect the current dry-mortar and powder-equipment focus');
+    assert.notEqual(title, 'Industrial Machinery Sourcing & Custom Solutions | AIZGZ Machinery', file + ': localized homepage title must not remain in English');
+    const heroTitle = html.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.trim() || '';
+    const heroSubtitle = html.match(/<p id="hero-subtitle"[^>]*>([\s\S]*?)<\/p>/i)?.[1]?.trim() || '';
+    assert.ok(heroTitle && heroSubtitle, file + ': localized static hero title and subtitle are required');
+    assert.ok(!/fabricamos|نصنع|تقوم AIZGZ Machinery بتصنيع|мы производим/i.test(heroSubtitle), file + ': localized hero must not describe AIZGZ as the equipment manufacturer');
+
   }
   const alternates = matchAll(html, /<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*>/gi)
     .map((match) => ({ language: match[1], url: match[2] }));
@@ -123,6 +129,14 @@ for (const [language, labels] of Object.entries(homepageUiTranslations)) {
   const file = path.join(ROOT, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
   const html = await readFile(file, 'utf8');
   assert.ok(html.includes('"hero_title":"' + labels.title + '"'), file + ': hero title translation must match the current equipment focus');
+  const expectedLocalizedHero = {
+    en: 'Industrial Machinery Sourcing &amp; Custom Solutions',
+    es: 'Suministro de maquinaria industrial y soluciones a medida',
+    ar: 'توريد المعدات الصناعية والحلول المخصصة',
+    ru: 'Поставка промышленного оборудования и индивидуальные решения'
+  }[language];
+  if (language !== 'en') assert.ok(html.includes('<h1 id="hero-title"') && html.includes('>' + expectedLocalizedHero + '</h1>'), file + ': static hero heading must be localized');
+
   for (const [key, value] of [['filter_dry_systems', labels.dry], ['filter_packaging', labels.packaging], ['filter_mixing', labels.mixing]]) {
     assert.ok(html.includes('"' + key + '":"' + value + '"'), file + ': localized category filter ' + key + ' is required');
   }
