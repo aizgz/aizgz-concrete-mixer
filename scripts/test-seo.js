@@ -193,7 +193,7 @@ assert.match(homepage, /parsed\.meta\.specifications\s*&&\s*typeof parsed\.meta\
 assert.match(homepage, /productTitleTranslations\[slug\]\?\.\[language\]/, 'Dynamic homepage catalog must use the shared product translation records');
 assert.match(homepage, /meta\.supply_status/, 'Dynamic homepage cards must render the supplied supply status');
 assert.match(homepage, /font-size:clamp\(1\.875rem,4vw,3\.75rem\)/, 'Hero heading must scale progressively across viewport sizes');
-assert.match(homepage, /industrial machinery|maquinaria industrial|المعدات الصناعية|промышленного оборудования/i, 'Homepage must identify AIZGZ as an industrial machinery manufacturer');
+assert.match(homepage, /industrial machinery sourcing|sourcing and solutions provider|maquinaria industrial|توريد المعدات الصناعية|поставка промышленного оборудования/i, 'Homepage must identify AIZGZ as an industrial machinery sourcing and solutions provider');
 const customMachineryPages = [];
 for (const language of LANGUAGES) {
   const route = language === 'en' ? '/custom-machinery-solutions/' : '/' + language + '/custom-machinery-solutions/';
@@ -217,7 +217,14 @@ for (const language of LANGUAGES) {
     assert.ok(!html.includes('<a href="/#products">'), file + ': localized pages must not send product navigation to the English homepage');
   }
   assert.match(html, /Machinery|Maquinaria|المعدات|оборудования/i, file + ': localized page content is required');
-  assert.match(html, /manufactur|fabric|تصنيع|производ/i, file + ': custom page must describe AIZGZ manufacturing capability');
+  assert.match(html, /supplier network|red de proveedores|شبكة الموردين|сеть поставщиков/i, file + ': custom page must describe the supplier-network sourcing model');
+  const manufacturerClaims = {
+    en: /AIZGZ\\s+(?:manufactures|produces)|manufactured by AIZGZ|our manufacturing/i,
+    es: /AIZGZ\\s+(?:fabrica|produce)|fabricada por AIZGZ|nuestra gama de fabricación/i,
+    ar: /تصنع AIZGZ|تقوم AIZGZ بتصنيع|التي تصنعها AIZGZ/i,
+    ru: /AIZGZ производит|производства AIZGZ|нашего производства/i
+  };
+  assert.ok(!manufacturerClaims[language].test(html), file + ': AIZGZ must not be presented as the equipment manufacturer');
   assert.match(html, /drawings|planos|الرسومات|чертеж/i, file + ': custom page must include the drawing/design stage');
   assert.match(html, /<section id="inquiry"/, file + ': an on-page inquiry section is required');
   assert.match(html, /<form id="custom-inquiry-form"/, file + ': an on-page inquiry form is required');
