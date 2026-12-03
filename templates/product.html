@@ -187,12 +187,14 @@
           else document.querySelector('.content')?.before(targetPicture);
         }
         if (!targetPicture) return;
+        const supportsResponsiveWebp = /\.(?:jpe?g|png)$/i.test(imagePath);
         let source = targetPicture.querySelector('source[type="image/webp"]');
-        if (!source) {
+        if (supportsResponsiveWebp && !source) {
           source = document.createElement('source');
           source.type = 'image/webp';
           targetPicture.appendChild(source);
         }
+        if (!supportsResponsiveWebp) source?.remove();
         let image = targetPicture.querySelector('.product-image');
         if (!image) {
           image = document.createElement('img');
@@ -202,13 +204,15 @@
           image.decoding = 'async';
           targetPicture.appendChild(image);
         }
-        source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
-        source.sizes = '(min-width: 1132px) 1100px, calc(100vw - 32px)';
+        if (source) {
+          source.srcset = `${variant('.400.webp')} 400w, ${variant('.800.webp')} 800w`;
+          source.sizes = '(min-width: 1132px) 1100px, calc(100vw - 32px)';
+        }
         image.dataset.originalSrc = imageUrl;
         image.onerror = () => {
           if (image.dataset.originalFallback !== '1') {
             image.dataset.originalFallback = '1';
-            source.remove();
+            source?.remove();
             image.src = image.dataset.originalSrc;
             return;
           }

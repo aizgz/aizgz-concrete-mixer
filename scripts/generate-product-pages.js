@@ -1,4 +1,5 @@
 import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { escapeHtml } from './lib/html.js';
 import { fileURLToPath } from 'node:url';
@@ -155,6 +156,14 @@ function safeImagePath(value) {
   const image = String(value || '').trim();
   return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') ? image : '';
 }
+function responsiveImageSource(image, sizes) {
+  if (!image) return '';
+  const sourcePath = path.join(ROOT, image.slice(1));
+  const small = `${sourcePath}.400.webp`;
+  const large = `${sourcePath}.800.webp`;
+  if (!existsSync(small) || !existsSync(large)) return '';
+  return `<source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="${sizes}">`;
+}
 function renderInline(markdown) {
   let html = escapeHtml(markdown);
   html = html.replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>');
@@ -255,7 +264,7 @@ function renderHomepageProductCard(meta, slug, language = 'en', translations = {
     : `/${language}/products/${slug}/`;
   const image = safeImagePath(meta.image);
   const imageHtml = image
-    ? `<picture class="block"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" data-original-src="${escapeHtml(image)}" class="h-full w-full object-cover" onerror="if(this.dataset.originalFallback!=='1'){this.dataset.originalFallback='1';this.closest('picture')?.querySelectorAll('source').forEach((source)=>source.remove());const original=this.getAttribute('data-original-src');if(original){this.src=original;return;}}this.closest('picture')?.remove();"></picture>`
+    ? `<picture class="block">${responsiveImageSource(image, "(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)") }<img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async" data-original-src="${escapeHtml(image)}" class="h-full w-full object-cover" onerror="if(this.dataset.originalFallback!=='1'){this.dataset.originalFallback='1';this.closest('picture')?.querySelectorAll('source').forEach((source)=>source.remove());const original=this.getAttribute('data-original-src');if(original){this.src=original;return;}}this.closest('picture')?.remove();"></picture>`
     : '';
   const labels = {
     en: { model: 'Model', capacity: 'Capacity', internal: 'Internal Capacity', supply: 'Supply Status' },
@@ -415,7 +424,7 @@ async function main() {
         OG_IMAGE: image ? `<meta property="og:image" content="${SITE_URL}${escapeHtml(image)}">` : '',
         TWITTER_IMAGE: image ? `<meta name="twitter:image" content="${SITE_URL}${escapeHtml(image)}">` : '',
         PRODUCT_TITLE: escapeHtml(title),
-        PRODUCT_IMAGE: image ? `<picture class="product-picture"><source type="image/webp" srcset="${escapeHtml(image)}.400.webp 400w, ${escapeHtml(image)}.800.webp 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)"><img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" fetchpriority="high" data-original-src="${escapeHtml(image)}" onerror="if(this.dataset.originalFallback!=='1'){this.dataset.originalFallback='1';this.closest('picture')?.querySelectorAll('source').forEach((source)=>source.remove());const original=this.getAttribute('data-original-src');if(original){this.src=original;return;}}this.closest('picture')?.remove();"></picture>` : '',
+        PRODUCT_IMAGE: image ? `<picture class="product-picture">${responsiveImageSource(image, "(min-width: 1132px) 1100px, calc(100vw - 32px)") }<img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" fetchpriority="high" data-original-src="${escapeHtml(image)}" onerror="if(this.dataset.originalFallback!=='1'){this.dataset.originalFallback='1';this.closest('picture')?.querySelectorAll('source').forEach((source)=>source.remove());const original=this.getAttribute('data-original-src');if(original){this.src=original;return;}}this.closest('picture')?.remove();"></picture>` : '',
         SUMMARY: (language === 'en' ? meta.summary : localized.summary) ? `<p class="summary">${escapeHtml(language === 'en' ? meta.summary : localized.summary)}</p>` : '',
         SPECS: renderSpecs(meta, language), BODY: renderMarkdown(pageBody),
         LANGUAGE_LINKS: renderLanguageLinks(slug, available, language),
