@@ -1327,7 +1327,9 @@ const REPO_OWNER = 'aizgz';
       }
     });
 
-    document.addEventListener('DOMContentLoaded', initializeSite, { once: true });
+    // The script is at the end of the document, so initialize synchronously.
+    // Apply the route language before DOMContentLoaded instead of after the initial layout.
+    initializeSite();
   </script>
 </body>
 </html>
