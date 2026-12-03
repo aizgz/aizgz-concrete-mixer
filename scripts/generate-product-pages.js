@@ -153,8 +153,7 @@ function escapeXml(value) {
 }
 function safeImagePath(value) {
   const image = String(value || '').trim();
-  const isPlaceholder = /粘贴的图像/.test(image);
-  return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') && !isPlaceholder ? image : '';
+  return image.startsWith('/') && !image.startsWith('//') && !image.includes('..') ? image : '';
 }
 function renderInline(markdown) {
   let html = escapeHtml(markdown);
