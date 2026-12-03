@@ -38,7 +38,7 @@
     .spec{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.6rem;padding:.8rem 1rem}
     .spec dt{font-size:.75rem;color:#64748b;font-weight:700}.spec dd{margin:.15rem 0 0;font-weight:600;overflow-wrap:anywhere}
     .actions{display:flex;flex-wrap:wrap;gap:1rem;padding:0 2rem 2rem}.button{display:inline-block;border:0;cursor:pointer;font:inherit;background:#f59e0b;color:#0f172a;padding:.8rem 1.2rem;border-radius:.55rem;font-weight:700}
-    .button.secondary{background:#e2e8f0}.languages{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0;font-size:.875rem}.languages a[aria-current=page]{font-weight:800;color:#0f172a;text-decoration:underline}
+    .button.secondary{background:#e2e8f0}.button.whatsapp{background:#16a34a;color:#fff}.whatsapp-button[hidden]{display:none}.languages{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0;font-size:.875rem}.languages a[aria-current=page]{font-weight:800;color:#0f172a;text-decoration:underline}
     footer{background:#0f172a;color:#cbd5e1;padding:1.5rem 1rem;text-align:center;font-size:.85rem}
     .inquiry-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(15,23,42,.72)}.inquiry-overlay[hidden]{display:none}.inquiry-dialog{position:relative;width:min(640px,100%);max-height:90vh;overflow-y:auto;border-radius:1rem;background:#fff;padding:1.5rem;box-shadow:0 24px 80px #0005;color:#1e293b}.inquiry-dialog h2{margin:0 2.5rem 1rem 0;color:#0f172a;font-size:1.5rem}.inquiry-close{position:absolute;top:1rem;right:1rem;border:0;background:transparent;color:#64748b;font-size:1.8rem;line-height:1;cursor:pointer}.inquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.inquiry-field{display:flex;flex-direction:column;gap:.3rem}.inquiry-field.full{grid-column:1/-1}.inquiry-field label{font-size:.85rem;font-weight:700;color:#334155}.inquiry-field input,.inquiry-field textarea{width:100%;border:1px solid #cbd5e1;border-radius:.5rem;padding:.7rem .8rem;font:inherit;color:#0f172a;background:#fff}.inquiry-field textarea{min-height:110px;resize:vertical}.inquiry-submit{grid-column:1/-1;border:0;cursor:pointer;font:inherit}.inquiry-submit:disabled{opacity:.6;cursor:wait}.inquiry-status{grid-column:1/-1;margin:0;text-align:center;font-size:.9rem}.inquiry-status.success{color:#047857}.inquiry-status.error{color:#be123c}.inquiry-note{grid-column:1/-1;margin:0;color:#64748b;font-size:.75rem;text-align:center}html[dir=rtl] .inquiry-dialog h2{margin:0 0 1rem 2.5rem}html[dir=rtl] .inquiry-close{right:auto;left:1rem}.inquiry-close:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
     html[dir=rtl] body{text-align:right}
@@ -54,7 +54,7 @@
       {{PRODUCT_IMAGE}}
       <dl class="specs">{{SPECS}}</dl>
       <div class="content">{{BODY}}</div>
-      <div class="actions"><button class="button" type="button" data-product-title="{{PRODUCT_TITLE}}" onclick="openInquiryModal(this)">{{INQUIRY_LABEL}}</button><a class="button secondary" href="{{HOME_URL}}/#products">{{BACK_LABEL}}</a></div>
+      <div class="actions"><button class="button" type="button" data-product-title="{{PRODUCT_TITLE}}" onclick="openInquiryModal(this)">{{INQUIRY_LABEL}}</button><a id="product-whatsapp-link" class="button whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><a class="button secondary" href="{{HOME_URL}}/#products">{{BACK_LABEL}}</a></div>
     </article>
     <nav class="languages" aria-label="Available languages">{{LANGUAGE_LINKS}}</nav>
   </main>
@@ -78,10 +78,10 @@
   </div>
   <script>
     const inquiryTranslations = {
-      en:{title:'Request a quotation',name:'Your name *',email:'Email address *',phone:'WhatsApp / Phone',product:'Equipment',message:'Your requirements *',submit:'Send inquiry',sending:'Sending…',success:'Thank you. Your inquiry has been sent.',error:'We could not send your inquiry. Please try again.',missing:'The inquiry form is not configured yet.',note:'Please do not include passwords or payment card details.',close:'Close inquiry form'},
-      es:{title:'Solicitar presupuesto',name:'Nombre *',email:'Correo electrónico *',phone:'WhatsApp / teléfono',product:'Equipo',message:'Sus requisitos *',submit:'Enviar consulta',sending:'Enviando…',success:'Gracias. Su consulta ha sido enviada.',error:'No se pudo enviar su consulta. Inténtelo de nuevo.',missing:'El formulario de consulta aún no está configurado.',note:'No incluya contraseñas ni datos de tarjetas de pago.',close:'Cerrar formulario'},
-      ar:{title:'طلب عرض سعر',name:'الاسم *',email:'البريد الإلكتروني *',phone:'واتساب / الهاتف',product:'المعدة',message:'متطلباتك *',submit:'إرسال الاستفسار',sending:'جارٍ الإرسال…',success:'شكرًا لك. تم إرسال استفسارك.',error:'تعذر إرسال استفسارك. يرجى المحاولة مرة أخرى.',missing:'لم يتم إعداد نموذج الاستفسار بعد.',note:'يرجى عدم إدخال كلمات المرور أو بيانات بطاقات الدفع.',close:'إغلاق نموذج الاستفسار'},
-      ru:{title:'Запросить предложение',name:'Ваше имя *',email:'Электронная почта *',phone:'WhatsApp / телефон',product:'Оборудование',message:'Ваши требования *',submit:'Отправить запрос',sending:'Отправка…',success:'Спасибо. Ваш запрос отправлен.',error:'Не удалось отправить запрос. Попробуйте ещё раз.',missing:'Форма запроса ещё не настроена.',note:'Не указывайте пароли и данные банковских карт.',close:'Закрыть форму'}
+      en:{title:'Request a quotation',name:'Your name *',email:'Email address *',phone:'WhatsApp / Phone',product:'Equipment',message:'Your requirements *',submit:'Send inquiry',sending:'Sending…',success:'Thank you. Your inquiry has been sent.',error:'We could not send your inquiry. Please try again.',missing:'The inquiry form is not configured yet.',note:'Please do not include passwords or payment card details.',close:'Close inquiry form',whatsapp:'Chat on WhatsApp'},
+      es:{title:'Solicitar presupuesto',name:'Nombre *',email:'Correo electrónico *',phone:'WhatsApp / teléfono',product:'Equipo',message:'Sus requisitos *',submit:'Enviar consulta',sending:'Enviando…',success:'Gracias. Su consulta ha sido enviada.',error:'No se pudo enviar su consulta. Inténtelo de nuevo.',missing:'El formulario de consulta aún no está configurado.',note:'No incluya contraseñas ni datos de tarjetas de pago.',close:'Cerrar formulario',whatsapp:'Contactar por WhatsApp'},
+      ar:{title:'طلب عرض سعر',name:'الاسم *',email:'البريد الإلكتروني *',phone:'واتساب / الهاتف',product:'المعدة',message:'متطلباتك *',submit:'إرسال الاستفسار',sending:'جارٍ الإرسال…',success:'شكرًا لك. تم إرسال استفسارك.',error:'تعذر إرسال استفسارك. يرجى المحاولة مرة أخرى.',missing:'لم يتم إعداد نموذج الاستفسار بعد.',note:'يرجى عدم إدخال كلمات المرور أو بيانات بطاقات الدفع.',close:'إغلاق نموذج الاستفسار',whatsapp:'تواصل عبر واتساب'},
+      ru:{title:'Запросить предложение',name:'Ваше имя *',email:'Электронная почта *',phone:'WhatsApp / телефон',product:'Оборудование',message:'Ваши требования *',submit:'Отправить запрос',sending:'Отправка…',success:'Спасибо. Ваш запрос отправлен.',error:'Не удалось отправить запрос. Попробуйте ещё раз.',missing:'Форма запроса ещё не настроена.',note:'Не указывайте пароли и данные банковских карт.',close:'Закрыть форму',whatsapp:'Написать в WhatsApp'}
     };
     const inquiryLanguage = (document.documentElement.lang || 'en').slice(0,2).toLowerCase();
     const inquiryText = inquiryTranslations[inquiryLanguage] || inquiryTranslations.en;
@@ -94,6 +94,21 @@
       if (!inquirySettingsPromise) inquirySettingsPromise = fetch('/api/content/?collection=settings').then(r => { if(!r.ok) throw new Error('Settings unavailable'); return r.json(); }).then(data => data.settings || {}).catch(error => { inquirySettingsPromise = null; throw error; });
       return inquirySettingsPromise;
     }
+    async function setupProductWhatsApp() {
+      const link = document.getElementById('product-whatsapp-link');
+      try {
+        const settings = await getInquirySettings();
+        const number = String(settings.whatsapp_number || '').replace(/[^\\d]/g, '');
+        if (!number) return;
+        link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent('Hello, I am interested in ' + (document.querySelector('h1')?.textContent || 'your industrial equipment') + '.');
+        link.textContent = inquiryText.whatsapp;
+        link.hidden = false;
+      } catch (error) {
+        // Keep the WhatsApp action hidden if the current contact setting cannot be loaded.
+        console.warn('Could not load the WhatsApp contact setting:', error);
+      }
+    }
+    setupProductWhatsApp();
     function openInquiryModal(button) {
       inquiryPreviousFocus = button;
       document.getElementById('quote-product').value = button.getAttribute('data-product-title') || '';
