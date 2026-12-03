@@ -328,6 +328,9 @@ for (const page of pages) {
   assert.equal(breadcrumb.itemListElement?.[1]?.item, localizedHome + '#products', page.file + ': breadcrumb product catalogue must use the current language');
   assert.ok(html.includes('<a class="brand" href="' + localizedHome + '">'), page.file + ': brand link must remain in the current language');
   assert.ok(html.includes('id="product-whatsapp-link"'), page.file + ': product detail must include a WhatsApp contact action');
+  assert.ok(html.includes('id="product-whatsapp-link"') && html.includes('fixed bottom-6 right-6 z-40'), page.file + ': WhatsApp action must use the homepage fixed floating position');
+  assert.ok(html.includes('id="product-whatsapp-label"'), page.file + ': floating WhatsApp action must retain its visible label');
+  assert.ok(html.includes('#product-whatsapp-link{right:auto;left:1.5rem}'), page.file + ': floating WhatsApp action must move to the left in RTL layouts');
   assert.ok(html.includes("https://wa.me/' + number"), page.file + ': product WhatsApp action must use the configured international WhatsApp URL');
   assert.ok(html.includes("settings.whatsapp_number"), page.file + ': product WhatsApp action must read the number from CMS settings');
   assert.ok(html.includes("inquiryText.whatsapp"), page.file + ': product WhatsApp action must use the current language translation');
