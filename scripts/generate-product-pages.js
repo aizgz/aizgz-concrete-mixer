@@ -192,7 +192,7 @@ function renderMarkdown(markdown) {
     if (!line.trim()) { flushParagraph(); flushList(); continue; }
     if (heading) {
       flushParagraph(); flushList();
-      const level = Math.min(heading[1].length + 1, 6);
+      const level = Math.min(Math.max(heading[1].length, 2), 6);
       output.push('<h' + level + '>' + renderInline(heading[2]) + '</h' + level + '>');
     } else if (item) {
       flushParagraph(); list.push(item[1]);
