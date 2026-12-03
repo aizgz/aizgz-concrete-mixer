@@ -257,6 +257,11 @@ const expectedStructuredSpecs = {
   'horizontal-ribbon-mixer': ['HJJ300–HJJ5000', '300–5,000 kg/batch'],
   'twin-shaft-gravity-free-mixing-production-line': ['3–5 tons/hour', '18.5 kW main drive']
 };
+const expectedProductImages = {
+  '100000-tpy-pre-mixed-mortar-production-line': '/uploads/粘贴的图像.png',
+  'horizontal-ploughshare-mixer': '/uploads/粘贴的图像-2-.png',
+  'pneumatic-valve-bagging-machine': '/uploads/粘贴的图像-3-.png'
+};
 const productGroups = new Map();
 for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
@@ -273,6 +278,11 @@ for (const page of pages) {
     for (const value of expectedStructuredSpecs[page.slug]) {
       assert.ok(html.includes(value), page.file + ': structured key specification "' + value + '" must be rendered from product data');
     }
+  }
+  if (page.language === 'en' && expectedProductImages[page.slug]) {
+    const expectedImage = expectedProductImages[page.slug];
+    assert.ok(html.includes('src="' + expectedImage + '"'), page.file + ': uploaded image filename must be accepted as a local asset path');
+    assert.ok(html.includes('alt="' + html.match(/<h1[^>]*>([^<]+)<\\/h1>/i)?.[1] + '"'), page.file + ': image alternative text must use the product title, not the local filename');
   }
   if (page.slug === 'pneumatic-valve-bagging-machine' && page.language === 'en') {
     assert.ok(html.includes('Ultrasonic Valve Bagging Machine'), page.file + ': ultrasonic product title must be rendered');
