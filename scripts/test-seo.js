@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
@@ -40,6 +41,8 @@ async function collectProductPages() {
 }
 
 const homepage = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+assert.match(homepage, /responsiveImageSource\(image,/, 'Homepage generator must only emit existing responsive image variants');
+assert.match(productTemplateSource, /supportsResponsiveWebp = \/\\\\\.\(?:jpe\?g\|png\)\$\/i/, 'CMS image refresh must not request responsive variants for AVIF or WebP originals');
 const productTemplateSource = await readFile(path.join(ROOT, 'templates/product.html'), 'utf8');
 assert.ok(!/粘贴的图像/.test(productTemplateSource), 'Product template must not reject valid Chinese upload filenames');
 assert.ok(productTemplateSource.includes("image.dataset.originalFallback !== '1'"), 'CMS image refresh must retry the original upload before removing the image');
@@ -269,6 +272,14 @@ const expectedProductImages = {
 const productGroups = new Map();
 for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
+  const responsiveSources = matchAll(html, /<source\\s+type="image\\/webp"\\s+srcset="([^"]+)"/gi);
+  for (const source of responsiveSources) {
+    for (const candidate of source[1].split(',').map((item) => item.trim().split(/\\s+/)[0])) {
+      const assetPath = path.join(ROOT, candidate.replace(/^\\//, ''));
+      assert.ok(existsSync(assetPath), page.file + ': responsive image source must reference an existing asset: ' + candidate);
+    }
+  }
+
   if (productTranslations[page.slug] && page.language !== 'en') {
     const translated = productTranslations[page.slug][page.language];
     assert.ok(translated && html.includes(translated.title), page.file + ': localized product title must be rendered');
