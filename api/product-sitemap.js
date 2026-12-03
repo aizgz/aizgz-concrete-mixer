@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseLocalizedTranslations } from './lib/product-translations.js';
 
 const OWNER='aizgz', REPO='aizgz-concrete-mixer', BRANCH='main', SITE='https://www.aizgz.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
