@@ -73,7 +73,6 @@ try {
   assert.equal(previewAuth.statusCode, 302);
   const previewAuthorizeUrl = new URL(previewAuth.redirectLocation);
   assert.equal(previewAuthorizeUrl.searchParams.get('redirect_uri'), 'https://aizgz-mixer-git-cms-test-aimr2.vercel.app/api/callback');
-  const previewState = cookieValue(previewAuth.headers['set-cookie']);
   const previewCallback = await invoke(callbackHandler, {
     query: { code: 'preview-code', state: '0'.repeat(64) }
   });
