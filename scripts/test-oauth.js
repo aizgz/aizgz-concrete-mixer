@@ -7,6 +7,7 @@ const originalEnv = {
   CMS_ORIGIN: process.env.CMS_ORIGIN,
   VERCEL_ENV: process.env.VERCEL_ENV,
   VERCEL_GIT_COMMIT_REF: process.env.VERCEL_GIT_COMMIT_REF,
+  VERCEL_BRANCH_URL: process.env.VERCEL_BRANCH_URL,
   OAUTH_CLIENT_ID: process.env.OAUTH_CLIENT_ID,
   OAUTH_CLIENT_SECRET: process.env.OAUTH_CLIENT_SECRET
 };
@@ -66,14 +67,22 @@ try {
   assert.equal(wrongAuthMethod.headers.allow, 'GET');
 
   process.env.VERCEL_ENV = 'preview';
+  process.env.VERCEL_GIT_COMMIT_REF = 'cms-test';
+  process.env.VERCEL_BRANCH_URL = 'aizgz-mixer-git-cms-test-aimr2.vercel.app';
   const previewAuth = await invoke(authHandler);
-  assert.equal(previewAuth.statusCode, 403);
-  assert.equal(previewAuth.redirectLocation, undefined);
+  assert.equal(previewAuth.statusCode, 302);
+  const previewAuthorizeUrl = new URL(previewAuth.redirectLocation);
+  assert.equal(previewAuthorizeUrl.searchParams.get('redirect_uri'), 'https://aizgz-mixer-git-cms-test-aimr2.vercel.app/api/callback');
+  const previewState = cookieValue(previewAuth.headers['set-cookie']);
   const previewCallback = await invoke(callbackHandler, {
     query: { code: 'preview-code', state: '0'.repeat(64) }
   });
-  assert.equal(previewCallback.statusCode, 403);
+  assert.equal(previewCallback.statusCode, 400);
+  process.env.VERCEL_GIT_COMMIT_REF = 'another-preview-branch';
+  const unrelatedPreviewAuth = await invoke(authHandler);
+  assert.equal(unrelatedPreviewAuth.statusCode, 403);
   process.env.VERCEL_ENV = 'production';
+  process.env.VERCEL_GIT_COMMIT_REF = 'main';
 
   const authOne = await invoke(authHandler);
   assert.equal(authOne.statusCode, 302);
@@ -179,6 +188,18 @@ try {
   assert.match(success.body, /event\.source !== opener/);
   assert.match(success.body, /event\.origin !== allowedOrigin/);
   assert.match(success.body, /mock-access-token/);
+
+  process.env.VERCEL_ENV = 'preview';
+  process.env.VERCEL_GIT_COMMIT_REF = 'cms-test';
+  process.env.VERCEL_BRANCH_URL = 'aizgz-mixer-git-cms-test-aimr2.vercel.app';
+  const previewSuccess = await invoke(callbackHandler, {
+    query: { code: 'preview-auth-code', state: previewState },
+    cookie: STATE_COOKIE + '=' + previewState
+  });
+  assert.equal(previewSuccess.statusCode, 200);
+  assert.match(previewSuccess.body, /https:\/\/aizgz-mixer-git-cms-test-aimr2\.vercel\.app/);
+  process.env.VERCEL_ENV = 'production';
+  process.env.VERCEL_GIT_COMMIT_REF = 'main';
 
   globalThis.fetch = async () => ({
     ok: true,

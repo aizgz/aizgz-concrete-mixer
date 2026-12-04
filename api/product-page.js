@@ -4,7 +4,7 @@ import { parseLocalizedTranslations } from './lib/product-translations.js';
 
 const OWNER = 'aizgz';
 const REPO = 'aizgz-concrete-mixer';
-const BRANCH = 'main';
+const BRANCH = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'cms-test' ? 'cms-test' : 'main';
 const SITE = 'https://aizgz.com';
 const LANG = {
   en:{html:'en',dir:'ltr',locale:'en_US',home:'Home',products:'Products',inquiry:'Request a quotation',back:'Back to product catalogue',footer:'Product information and configuration are subject to confirmation.'},

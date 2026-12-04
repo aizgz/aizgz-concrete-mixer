@@ -3,18 +3,20 @@ import { timingSafeEqual } from 'node:crypto';
 const DEFAULT_CMS_ORIGIN = 'https://aizgz.com';
 const STATE_COOKIE = 'aizgz_oauth_state';
 
-function isProductionDeployment() {
-  return process.env.VERCEL_ENV === 'production'
-    && process.env.VERCEL_GIT_COMMIT_REF === 'main';
+function isCmsDeployment() {
+  const environment = process.env.VERCEL_ENV;
+  const branch = process.env.VERCEL_GIT_COMMIT_REF;
+  return (environment === 'production' && branch === 'main')
+    || (environment === 'preview' && branch === 'cms-test');
 }
 
 function getCmsOrigin() {
-  const configured = DEFAULT_CMS_ORIGIN;
-  const url = new URL(configured);
-  if (url.protocol !== 'https:' || url.origin !== configured.replace(/\/$/, '')) {
-    throw new Error('CMS_ORIGIN must be an HTTPS origin without a trailing path.');
+  if (process.env.VERCEL_ENV === 'production') return DEFAULT_CMS_ORIGIN;
+  const branchUrl = String(process.env.VERCEL_BRANCH_URL || '');
+  if (!branchUrl || !/^[a-z0-9.-]+$/i.test(branchUrl)) {
+    throw new Error('The CMS test branch URL is unavailable.');
   }
-  return url.origin;
+  return new URL('https://' + branchUrl).origin;
 }
 
 function readCookie(req, name) {
@@ -39,8 +41,8 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'GET');
     return res.status(405).send('Method not allowed');
   }
-  if (!isProductionDeployment()) {
-    return res.status(403).send('CMS authorization is available only on the production deployment.');
+  if (!isCmsDeployment()) {
+    return res.status(403).send('CMS authorization is available only on the production site or the isolated CMS test branch.');
   }
   const code = typeof req.query.code === 'string' ? req.query.code : '';
   const returnedState = typeof req.query.state === 'string' ? req.query.state : '';
