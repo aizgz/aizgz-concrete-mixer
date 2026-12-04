@@ -10,8 +10,9 @@ export default function handler(req, res) {
   const environment = String(process.env.VERCEL_ENV || 'unknown');
   const branch = String(process.env.VERCEL_GIT_COMMIT_REF || '');
   const isProduction = environment === 'production' && branch === 'main';
+  const isCmsTest = environment === 'preview' && branch === 'cms-test';
 
-  if (!isProduction) {
+  if (!isProduction && !isCmsTest) {
     return res.status(403).send('CMS configuration is not available on this deployment.');
   }
 
