@@ -9,6 +9,7 @@ const source = `---
 title: Test CMS Product
 url_slug: test-cms-product
 summary: English product summary.
+image: /uploads/test-product.jpg
 translations:
   es:
     title: Producto de prueba CMS
@@ -42,6 +43,7 @@ assert.equal(parsed.ru.title, 'Тестовый продукт CMS');
 assert.deepEqual(parseLocalizedTranslations('---\ntitle: Legacy\n---\nBody'), {});
 
 const originalFetch = globalThis.fetch;
+let includeResponsiveVariants = true;
 globalThis.fetch = async (url) => {
   const value = String(url);
   if (value.includes('/git/trees/main?recursive=1')) {
@@ -50,7 +52,14 @@ globalThis.fetch = async (url) => {
       json: async () => ({
         sha: revision,
         truncated: false,
-        tree: [{ type: 'blob', path: 'content/products/' + slug + '.md' }]
+        tree: [
+          { type: 'blob', path: 'content/products/' + slug + '.md' },
+          { type: 'blob', path: 'uploads/test-product.jpg' },
+          ...(includeResponsiveVariants ? [
+            { type: 'blob', path: 'uploads/test-product.jpg.400.webp' },
+            { type: 'blob', path: 'uploads/test-product.jpg.800.webp' }
+          ] : [])
+        ]
       })
     };
   }
@@ -86,7 +95,17 @@ try {
     assert.ok(res.body.includes(expectedTitle), language + ' title should come from the CMS product record');
     assert.ok(res.body.includes(expectedBody), language + ' body should come from the CMS product record');
     assert.equal(res.headers['x-content-revision'], revision);
+    assert.ok(res.body.includes('test-product.jpg.400.webp') && res.body.includes('test-product.jpg.800.webp'),
+      language + ' should use responsive WebP sources when both variants exist');
   }
+
+  includeResponsiveVariants = false;
+  const originalOnly = response();
+  await productPageHandler({ method: 'GET', query: { slug, language: 'en' } }, originalOnly);
+  assert.equal(originalOnly.statusCode, 200);
+  assert.ok(originalOnly.body.includes('test-product.jpg?v=' + revision), 'original image should remain available');
+  assert.ok(!originalOnly.body.includes('test-product.jpg.400.webp') && !originalOnly.body.includes('test-product.jpg.800.webp'),
+    'missing responsive variants must not be requested');
 
   const sitemap = response();
   await productSitemapHandler({ method: 'GET', query: {} }, sitemap);

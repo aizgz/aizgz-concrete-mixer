@@ -57,9 +57,10 @@ async function loadProducts(){
  const r=await fetch(api,{headers:{Accept:'application/vnd.github+json','User-Agent':'AIZGZ-product-pages'}});if(!r.ok)throw new Error('GitHub tree HTTP '+r.status);
  const tree=await r.json();if(!Array.isArray(tree.tree)||tree.truncated)throw new Error('Invalid GitHub content tree');
  const revision=tree.sha, prefix='content/products/';
+ const assetPaths=new Set(tree.tree.filter(x=>x.type==='blob').map(x=>x.path));
  const entries=tree.tree.filter(x=>x.type==='blob'&&x.path.startsWith(prefix)&&/\.md$/i.test(x.path));
  const files=await Promise.all(entries.map(async e=>{const raw=await fetch('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/'+e.path+'?v='+revision);if(!raw.ok)throw new Error('Product source unavailable');return {slug:path.basename(e.path,'.md'),source:await raw.text()};}));
- return {files,revision};
+ return {files,revision,assetPaths};
 }
 export default async function handler(req,res){
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).send('Method not allowed');}
@@ -89,7 +90,9 @@ export default async function handler(req,res){
   const specs=FIELDS.filter(([k])=>meta[k]!==undefined&&meta[k]!==null&&String(meta[k]).trim()).map(([k,l])=>'<div class="spec"><dt>'+esc(labels[k]||l)+'</dt><dd>'+esc(meta[k])+'</dd></div>').join('\n');
   const alternates=available.map(l=>'<link rel="alternate" hreflang="'+LANG[l].html+'" href="'+SITE+(l==='en'?'':'/'+l)+'/products/'+slug+'/">');alternates.push('<link rel="alternate" hreflang="x-default" href="'+SITE+'/products/'+slug+'/">');
   const rawImage=image?'https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+image+'?v='+live.revision:'';
-  const imageHtml=image?'<picture class="product-picture"><source type="image/webp" srcset="'+esc(rawImage.replace('?v=','.400.webp?v='))+' 400w, '+esc(rawImage.replace('?v=','.800.webp?v='))+' 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)"><img class="product-image" src="'+esc(rawImage)+'" alt="'+esc(title)+'" loading="eager" fetchpriority="high" decoding="async"></picture>':'';
+  const hasResponsiveVariants=image&&live.assetPaths.has(image.slice(1)+'.400.webp')&&live.assetPaths.has(image.slice(1)+'.800.webp');
+  const responsiveSource=hasResponsiveVariants?'<source type="image/webp" srcset="'+esc(rawImage.replace('?v=','.400.webp?v='))+' 400w, '+esc(rawImage.replace('?v=','.800.webp?v='))+' 800w" sizes="(min-width: 1132px) 1100px, calc(100vw - 32px)">':'';
+  const imageHtml=image?'<picture class="product-picture">'+responsiveSource+'<img class="product-image" src="'+esc(rawImage)+'" alt="'+esc(title)+'" loading="eager" fetchpriority="high" decoding="async"></picture>':'';
   const json=JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'Product','@id':canonical+'#product',name:title,description:desc,url:canonical,mainEntityOfPage:canonical,...(image?{image:SITE+image}:{}),...(meta.model?{sku:String(meta.model)}:{}),...(meta.category?{category:String(meta.category)}:{}),brand:{'@type':'Brand',name:'AIZGZ Machinery'}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:cfg.home,item:SITE+(language==='en'?'/':'/'+language+'/')},{'@type':'ListItem',position:2,name:cfg.products,item:SITE+(language==='en'?'/':'/'+language+'/')+'#products'},{'@type':'ListItem',position:3,name:title}]}]}).replace(/</g,'\\u003c');
   const values={HTML_LANG:cfg.html,OG_LOCALE:cfg.locale,DIR:cfg.dir,TITLE:esc(title+' | AIZGZ'),DESCRIPTION:esc(desc),CANONICAL:canonical,ALTERNATES:alternates.join('\n  '),OG_TITLE:esc(title),OG_DESCRIPTION:esc(desc),OG_URL:canonical,OG_IMAGE:image?'<meta property="og:image" content="'+esc(SITE+image)+'">':'',TWITTER_IMAGE:image?'<meta name="twitter:image" content="'+esc(SITE+image)+'">':'',PRODUCT_TITLE:esc(title),PRODUCT_IMAGE:imageHtml,SUMMARY:summary?'<p class="summary">'+esc(summary)+'</p>':'',SPECS:specs,BODY:renderMarkdown(body),LANGUAGE_LINKS:available.map(l=>'<a href="'+(l==='en'?'':'/'+l)+'/products/'+slug+'/"'+(l===language?' aria-current="page"':'')+'>'+({en:'English',es:'Español',ar:'العربية',ru:'Русский'}[l])+'</a>').join('\n'),HOME_URL:language==='en'?SITE:SITE+'/'+language,HOME_LABEL:cfg.home,PRODUCTS_LABEL:cfg.products,INQUIRY_LABEL:cfg.inquiry,BACK_LABEL:cfg.back,FOOTER_NOTE:cfg.footer,INQUIRY_URL:SITE+'/#contact',PRODUCT_JSON:json};
   const html=template.replace(/\{\{([A-Z_]+)\}\}/g,(_,k)=>values[k]??'');
