@@ -20,11 +20,13 @@
         if (!response.ok) throw new Error('Runtime environment unavailable');
         const runtime = await response.json();
         const isProduction = runtime.environment === 'production' && runtime.branch === 'main';
-        if (!isProduction) {
-          status.textContent = 'The content manager is available only on the production website.';
+        const isCmsTest = runtime.environment === 'preview' && runtime.branch === 'cms-test';
+        if (!isProduction && !isCmsTest) {
+          status.textContent = 'The content manager is available only on the production website or the isolated CMS test branch.';
           return;
         }
-        status.textContent = 'Loading content manager…';
+        if (isCmsTest) status.textContent = 'Isolated CMS test environment — changes are saved only to the cms-test branch.';
+        else status.textContent = 'Loading content manager…';
         const script = document.createElement('script');
         script.src = 'https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js';
         script.async = true;
