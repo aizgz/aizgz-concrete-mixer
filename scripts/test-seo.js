@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const SITE_URL = 'https://www.aizgz.com';
+const SITE_URL = 'https://aizgz.com';
 const LANGUAGES = ['en', 'es', 'ar', 'ru'];
 const PRODUCT_ROOTS = [
   ['en', path.join(ROOT, 'products')],
@@ -350,6 +350,7 @@ for (const page of pages) {
 }
 
 const sitemap = await readFile(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(!sitemap.includes('www.aizgz.com'), 'Sitemap must use the apex canonical host');
 assert.match(sitemap, /<urlset[^>]+xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/, 'Sitemap must declare the XHTML namespace');
 const sitemapEntries = matchAll(sitemap, /<url>([\s\S]*?)<\/url>/gi).map((match) => {
   const loc = match[1].match(/<loc>([^<]+)<\/loc>/i)?.[1] || '';
@@ -410,6 +411,7 @@ assert.match(dynamicProductPage, /PRODUCT_JSON:json/, 'Dynamic product pages mus
 assert.match(productTemplate, /application\/ld\+json/, 'Product template must expose JSON-LD structured data');
 assert.match(dynamicProductPage, /X-Content-Revision/, 'Dynamic product pages must expose the source content revision');
 const dynamicProductSitemap = await readFile(path.join(ROOT, 'api', 'product-sitemap.js'), 'utf8');
+  assert.ok(dynamicProductSitemap.includes("SITE='https://aizgz.com'") || dynamicProductSitemap.includes('SITE="https://aizgz.com"'), 'Dynamic sitemap must use the apex canonical host');
 assert.match(dynamicProductSitemap, /catalog_visible:\\s\*false/, 'Dynamic sitemap must exclude hidden products');
 assert.match(dynamicProductSitemap, /x-default/, 'Dynamic product sitemap must preserve x-default language alternates');
 assert.match(dynamicProductSitemap, /s-maxage=20/, 'Dynamic product sitemap must use the short content cache');
