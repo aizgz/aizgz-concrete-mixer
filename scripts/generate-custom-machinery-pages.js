@@ -4,7 +4,7 @@ import { escapeHtml } from './lib/html.js';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_URL = 'https://www.aizgz.com';
+const SITE_URL = 'https://aizgz.com';
 const DATA_PATH = path.join(ROOT, 'content', 'custom-machinery-solutions.json');
 const HOMEPAGE_PATH = path.join(ROOT, 'index.html');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
