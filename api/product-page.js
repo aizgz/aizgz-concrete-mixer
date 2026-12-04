@@ -57,6 +57,7 @@ async function loadProducts(){
  const r=await fetch(api,{headers:{Accept:'application/vnd.github+json','User-Agent':'AIZGZ-product-pages'}});if(!r.ok)throw new Error('GitHub tree HTTP '+r.status);
  const tree=await r.json();if(!Array.isArray(tree.tree)||tree.truncated)throw new Error('Invalid GitHub content tree');
  const revision=tree.sha, prefix='content/products/';
+ const assetPaths=new Set(tree.tree.filter(x=>x.type==='blob').map(x=>x.path));
  const entries=tree.tree.filter(x=>x.type==='blob'&&x.path.startsWith(prefix)&&/\.md$/i.test(x.path));
  const files=await Promise.all(entries.map(async e=>{const raw=await fetch('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/'+e.path+'?v='+revision);if(!raw.ok)throw new Error('Product source unavailable');return {slug:path.basename(e.path,'.md'),source:await raw.text()};}));
  return {files,revision,assetPaths};
