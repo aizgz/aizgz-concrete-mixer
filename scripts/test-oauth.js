@@ -81,7 +81,7 @@ try {
   assert.equal(authorizeUrl.origin + authorizeUrl.pathname, 'https://github.com/login/oauth/authorize');
   assert.equal(authorizeUrl.searchParams.get('client_id'), 'test-client-id');
   assert.equal(authorizeUrl.searchParams.get('scope'), 'public_repo read:user');
-  assert.equal(authorizeUrl.searchParams.get('redirect_uri'), 'https://www.aizgz.com/api/callback');
+  assert.equal(authorizeUrl.searchParams.get('redirect_uri'), 'https://aizgz.com/api/callback');
   const stateOne = cookieValue(authOne.headers['set-cookie']);
   assert.equal(authorizeUrl.searchParams.get('state'), stateOne);
   assert.match(authOne.headers['set-cookie'], /HttpOnly/);
@@ -138,9 +138,9 @@ try {
   process.env.OAUTH_CLIENT_SECRET = 'test-client-secret';
 
   process.env.CMS_ORIGIN = 'http://aizgz.vercel.app';
-  const invalidOrigin = await invoke(authHandler);
-  assert.equal(invalidOrigin.statusCode, 500);
-  assert.equal(invalidOrigin.redirectLocation, undefined);
+  const staleOriginAuth = await invoke(authHandler);
+  assert.equal(staleOriginAuth.statusCode, 302);
+  assert.equal(new URL(staleOriginAuth.redirectLocation).searchParams.get('redirect_uri'), 'https://aizgz.com/api/callback');
   process.env.CMS_ORIGIN = 'https://www.aizgz.com';
 
   let exchangeRequest;
@@ -175,7 +175,7 @@ try {
   assert.equal(success.headers['referrer-policy'], 'no-referrer');
   assert.match(success.headers['content-security-policy'], /frame-ancestors 'none'/);
   assert.match(success.headers['content-type'], /text\/html/);
-  assert.match(success.body, /https:\/\/www\.aizgz\.com/);
+  assert.match(success.body, /https:\/\/aizgz\.com/);
   assert.match(success.body, /event\.source !== opener/);
   assert.match(success.body, /event\.origin !== allowedOrigin/);
   assert.match(success.body, /mock-access-token/);

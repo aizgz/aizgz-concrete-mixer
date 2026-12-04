@@ -2,7 +2,7 @@ backend:
   name: github
   repo: aizgz/aizgz-concrete-mixer
   branch: main
-  base_url: https://www.aizgz.com
+  base_url: https://aizgz.com
   auth_endpoint: /api/auth
 
 media_folder: "uploads"
