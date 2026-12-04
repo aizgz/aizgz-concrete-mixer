@@ -5,7 +5,7 @@ summary: Horizontal ribbon mixer with inner and outer spiral ribbons. The
   figures, 95% mixing uniformity and a 5–10 minute mixing time; model mapping
   and test conditions should be confirmed.
 catalog_visible: true
-title: Dry Powder Mixer
+title: Horizontal Ribbon Mixer
 url_slug: horizontal-ribbon-mixer
 category: Mixing & Blending Equipment
 image: /uploads/微信图片_20261030041029_70_812.jpg.webp
