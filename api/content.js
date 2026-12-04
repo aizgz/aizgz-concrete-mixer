@@ -4,7 +4,7 @@ import path from 'node:path';
 const OWNER = 'aizgz';
 const REPOSITORY = 'aizgz-concrete-mixer';
 const BRANCH = 'main';
-const ALLOWED_COLLECTIONS = new Set(['products', 'videos']);
+const ALLOWED_COLLECTIONS = new Set(['products', 'videos', 'cases']);
 const GITHUB_API = `https://api.github.com/repos/${OWNER}/${REPOSITORY}`;
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPOSITORY}/${BRANCH}`;
 
@@ -42,7 +42,14 @@ async function loadBundledFallback(collection) {
     return { settings: JSON.parse(raw) };
   }
   const directory = path.join(process.cwd(), 'content', collection);
-  const names = (await readdir(directory)).filter((name) => /\.md$/i.test(name)).sort();
+  let names;
+  try {
+    names = (await readdir(directory)).filter((name) => /\.md$/i.test(name)).sort();
+  } catch (error) {
+    // The cases section is optional until the site has published case studies.
+    if (collection !== 'cases' || error.code !== 'ENOENT') throw error;
+    names = [];
+  }
   const files = await Promise.all(names.map(async (name) => ({
     name,
     content: await readFile(path.join(directory, name), 'utf8')

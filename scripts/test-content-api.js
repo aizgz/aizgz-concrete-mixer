@@ -75,11 +75,14 @@ try {
   assert.equal(videos.statusCode, 200);
   assert.equal(videos.body.files.length, 1);
 
-  for (const unsupportedCollection of ['cases', '../settings']) {
-    const unsupported = await request('GET', unsupportedCollection);
-    assert.equal(unsupported.statusCode, 400);
-    assert.deepEqual(unsupported.body, { error: 'Unsupported content collection' });
-  }
+  const cases = await request('GET', 'cases');
+  assert.equal(cases.statusCode, 200);
+  assert.deepEqual(cases.body.files, []);
+  assert.equal(cases.body.revision, revision);
+
+  const unsupported = await request('GET', '../settings');
+  assert.equal(unsupported.statusCode, 400);
+  assert.deepEqual(unsupported.body, { error: 'Unsupported content collection' });
 
   const wrongMethod = await request('POST', 'products');
   assert.equal(wrongMethod.statusCode, 405);
@@ -93,7 +96,12 @@ try {
   assert.equal(unavailable.body.source, 'deployment-fallback');
   assert.ok(Array.isArray(unavailable.body.files));
 
-  console.log('Live content API checks passed: current Git tree, dynamic product/video/settings reads, revision metadata, cache policy, unsupported collections, methods, and upstream failures.');
+  const casesFallback = await request('GET', 'cases');
+  assert.equal(casesFallback.statusCode, 200);
+  assert.deepEqual(casesFallback.body.files, []);
+  assert.equal(casesFallback.body.source, 'deployment-fallback');
+
+  console.log('Live content API checks passed: current Git tree, product/video/case/settings reads, empty optional cases, revision metadata, cache policy, unsupported collections, methods, and upstream failures.');
 } finally {
   globalThis.fetch = originalFetch;
 }
