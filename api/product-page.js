@@ -5,7 +5,7 @@ import { parseLocalizedTranslations } from './lib/product-translations.js';
 const OWNER = 'aizgz';
 const REPO = 'aizgz-concrete-mixer';
 const BRANCH = 'main';
-const SITE = 'https://www.aizgz.com';
+const SITE = 'https://aizgz.com';
 const LANG = {
   en:{html:'en',dir:'ltr',locale:'en_US',home:'Home',products:'Products',inquiry:'Request a quotation',back:'Back to product catalogue',footer:'Product information and configuration are subject to confirmation.'},
   es:{html:'es',dir:'ltr',locale:'es_ES',home:'Inicio',products:'Productos',inquiry:'Solicitar presupuesto',back:'Volver al catálogo de productos',footer:'La información y configuración del producto están sujetas a confirmación.'},
