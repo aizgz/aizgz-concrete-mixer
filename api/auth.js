@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 
-const DEFAULT_CMS_ORIGIN = 'https://www.aizgz.com';
+const DEFAULT_CMS_ORIGIN = 'https://aizgz.com';
 const STATE_COOKIE = 'aizgz_oauth_state';
 
 function isProductionDeployment() {
@@ -9,7 +9,7 @@ function isProductionDeployment() {
 }
 
 function getCmsOrigin() {
-  const configured = process.env.CMS_ORIGIN || DEFAULT_CMS_ORIGIN;
+  const configured = DEFAULT_CMS_ORIGIN;
   const url = new URL(configured);
   if (url.protocol !== 'https:' || url.origin !== configured.replace(/\/$/, '')) {
     throw new Error('CMS_ORIGIN must be an HTTPS origin without a trailing path.');
