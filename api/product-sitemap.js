@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseLocalizedTranslations } from './lib/product-translations.js';
 
-const OWNER='aizgz', REPO='aizgz-concrete-mixer', BRANCH='main', SITE='https://www.aizgz.com';
+const OWNER='aizgz', REPO='aizgz-concrete-mixer', BRANCH='main', SITE='https://aizgz.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 async function liveProducts(){
  const api='https://api.github.com/repos/'+OWNER+'/'+REPO+'/git/trees/'+BRANCH+'?recursive=1';
