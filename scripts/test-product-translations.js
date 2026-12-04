@@ -111,7 +111,7 @@ try {
   await productSitemapHandler({ method: 'GET', query: {} }, sitemap);
   assert.equal(sitemap.statusCode, 200);
   for (const language of ['es', 'ar', 'ru']) {
-    assert.ok(sitemap.body.includes('https://www.aizgz.com/' + language + '/products/' + slug + '/'),
+    assert.ok(sitemap.body.includes('https://aizgz.com/' + language + '/products/' + slug + '/'),
       language + ' product URL should be included in the dynamic sitemap');
   }
 
