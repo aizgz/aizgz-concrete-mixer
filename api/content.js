@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const OWNER = 'aizgz';
 const REPOSITORY = 'aizgz-concrete-mixer';
-const BRANCH = 'main';
+const BRANCH = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'cms-test' ? 'cms-test' : 'main';
 const ALLOWED_COLLECTIONS = new Set(['products', 'videos', 'cases']);
 const GITHUB_API = `https://api.github.com/repos/${OWNER}/${REPOSITORY}`;
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPOSITORY}/${BRANCH}`;
