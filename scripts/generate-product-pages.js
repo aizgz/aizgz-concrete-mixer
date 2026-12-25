@@ -433,18 +433,6 @@ async function main() {
           '@context': 'https://schema.org',
           '@graph': [
             {
-              '@type': 'Product',
-              '@id': `${canonical}#product`,
-              name: title,
-              description,
-              url: canonical,
-              mainEntityOfPage: canonical,
-              ...(image ? { image: `${SITE_URL}${image}` } : {}),
-              ...(meta.model ? { sku: String(meta.model).trim() } : {}),
-              ...(meta.category ? { category: String(meta.category).trim() } : {}),
-              brand: { '@type': 'Brand', name: 'AIZGZ Machinery' }
-            },
-            {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: config.home, item: `${SITE_URL}${language === 'en' ? '/' : `/${language}/`}` },

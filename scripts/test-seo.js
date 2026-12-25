@@ -318,9 +318,10 @@ for (const page of pages) {
   assert.ok(description.trim(), page.file + ': meta description is required');
   const expectedCanonical = SITE_URL + (page.language === 'en' ? '' : '/' + page.language) + '/products/' + page.slug + '/';
   assert.equal(canonical, expectedCanonical, page.file + ': canonical must match its language route');
-  assert.match(html, /<script\s+type="application\/ld\+json">[\s\S]*?"@type":"Product"[\s\S]*?<\/script>/i, page.file + ': Product structured data is required');
+  assert.match(html, /<script\s+type="application\/ld\+json">[\s\S]*?"@type":"BreadcrumbList"[\s\S]*?<\/script>/i, page.file + ': BreadcrumbList structured data is required');
   const schemaText = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] || '';
   const schema = JSON.parse(schemaText);
+  assert.ok(!schema['@graph']?.some((item) => item['@type'] === 'Product'), page.file + ': inquiry-only products must not claim Google Product rich-result eligibility');
   const breadcrumb = schema['@graph']?.find((item) => item['@type'] === 'BreadcrumbList');
   const localizedHome = SITE_URL + (page.language === 'en' ? '/' : '/' + page.language + '/');
   assert.ok(breadcrumb, page.file + ': BreadcrumbList structured data is required');
@@ -407,7 +408,8 @@ const dynamicProductPage = await readFile(path.join(ROOT, 'api', 'product-page.j
 assert.match(dynamicProductPage, /Cache-Control.*s-maxage=20/, 'Dynamic product pages must use the short content cache');
 assert.match(dynamicProductPage, /catalog_visible===false/, 'Hidden products must not be served as public detail pages');
 const productTemplate = await readFile(path.join(ROOT, 'templates', 'product.html'), 'utf8');
-assert.match(dynamicProductPage, /PRODUCT_JSON:json/, 'Dynamic product pages must inject current product structured data');
+assert.match(dynamicProductPage, /const SITE = 'https:\/\/aizgz\.de5\.net'/, 'Dynamic product pages must use the canonical production domain');
+assert.doesNotMatch(dynamicProductPage, /'@type':'Product'/, 'Dynamic inquiry-only product pages must not emit Product rich-result markup');
 assert.match(productTemplate, /application\/ld\+json/, 'Product template must expose JSON-LD structured data');
 assert.match(dynamicProductPage, /X-Content-Revision/, 'Dynamic product pages must expose the source content revision');
 const dynamicProductSitemap = await readFile(path.join(ROOT, 'api', 'product-sitemap.js'), 'utf8');
