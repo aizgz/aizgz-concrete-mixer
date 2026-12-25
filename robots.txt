@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aizgz.com/sitemap.xml
+Sitemap: https://aizgz.de5.net/sitemap.xml
